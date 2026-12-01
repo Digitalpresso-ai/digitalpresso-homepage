@@ -1,0 +1,47 @@
+/* 소식(/news) 페이지의 NewsFilterBar 탭과 같은 스타일 */
+.tabList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+}
+
+.tab {
+  padding: 4px 0;
+  font-family: var(--font-pretendard), sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: #6a7282;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.tab:hover {
+  color: #1e2939;
+}
+
+.tabActive {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: #dbeafe;
+  font-family: var(--font-pretendard), sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 28px;
+  color: #1e2939;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.count {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 28px;
+  color: #2b7fff;
+}

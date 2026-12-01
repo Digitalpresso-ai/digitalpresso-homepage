@@ -41,6 +41,7 @@ export async function POST(req: NextRequest, { params }: Params) {
     }
 
     revalidatePath('/[locale]/news', 'page');
+    revalidatePath('/[locale]/blog', 'layout');
     return NextResponse.json<ApiResponse<typeof article>>({ success: true, data: article });
   } catch (e) {
     const error = e instanceof Error ? e.message : '서버 오류';

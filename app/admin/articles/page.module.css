@@ -32,6 +32,33 @@
   background: #1431a0;
 }
 
+.kindTabs {
+  display: flex;
+  gap: var(--spacing-2);
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.kindTab {
+  padding: var(--spacing-2) var(--spacing-4);
+  margin-bottom: -1px;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--color-body);
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.kindTab:hover {
+  color: var(--color-brand);
+}
+
+.kindTabActive {
+  color: var(--color-brand);
+  font-weight: 700;
+  border-bottom-color: var(--color-brand);
+}
+
 .filterBar {
   display: flex;
   align-items: center;

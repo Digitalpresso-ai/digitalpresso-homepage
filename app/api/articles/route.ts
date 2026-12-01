@@ -7,6 +7,7 @@ import {
 } from '@/backend/article/application/server-facade';
 import { CreateArticleSchema } from '@/backend/article/application/dtos/CreateArticleDto';
 import type { ApiResponse } from '@/backend/shared/types/ApiResponse';
+import { isUniqueViolation } from '@/backend/shared/db/errors';
 
 export async function GET(req: NextRequest) {
   const { searchParams } = req.nextUrl;
@@ -42,8 +43,15 @@ export async function POST(req: NextRequest) {
 
     const article = await createArticle(parsed.data);
     revalidatePath('/[locale]/news', 'page');
+    revalidatePath('/[locale]/blog', 'layout');
     return NextResponse.json<ApiResponse<typeof article>>({ success: true, data: article }, { status: 201 });
   } catch (e) {
+    if (isUniqueViolation(e)) {
+      return NextResponse.json<ApiResponse<never>>(
+        { success: false, error: '이미 사용 중인 URL 슬러그입니다. 다른 슬러그를 입력해주세요.' },
+        { status: 409 },
+      );
+    }
     const error = e instanceof Error ? e.message : '서버 오류';
     return NextResponse.json<ApiResponse<never>>({ success: false, error }, { status: 500 });
   }

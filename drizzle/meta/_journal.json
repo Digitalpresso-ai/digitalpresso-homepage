@@ -29,6 +29,13 @@
       "when": 1790052486579,
       "tag": "0003_lying_iron_man",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796019838353,
+      "tag": "0004_add_article_kind_slug",
+      "breakpoints": true
     }
   ]
 }
