@@ -4,6 +4,7 @@ import {
   text,
   integer,
   timestamp,
+  uniqueIndex,
 } from 'drizzle-orm/pg-core';
 import { relations } from 'drizzle-orm';
 
@@ -19,6 +20,10 @@ export const articles = pgTable('articles', {
   content_zh: text('content_zh').notNull().default(''),
   cover_img_url: text('cover_img_url'),
   category: text('category').notNull().default('company'),
+  // 'news' = 소식(/news), 'blog' = 블로그(/blog). 같은 어드민·번역·이미지 파이프라인을 공유한다.
+  kind: text('kind').notNull().default('news'),
+  // 블로그 글의 영문 URL 슬러그(/blog/{slug}). 뉴스는 null. 4개 언어가 같은 슬러그를 공유한다.
+  slug: text('slug'),
   // 'draft' = 임시저장(공개 안 됨), 'published' = 실서버 게시
   status: text('status').notNull().default('draft'),
   published_at: timestamp('published_at', { withTimezone: true }),
@@ -26,7 +31,9 @@ export const articles = pgTable('articles', {
   // 여러 고정글은 pinned_at 최신순으로 정렬된다.
   pinned_at: timestamp('pinned_at', { withTimezone: true }),
   created_at: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
-});
+}, (table) => [
+  uniqueIndex('articles_slug_unique').on(table.slug),
+]);
 
 export const articleImages = pgTable('article_images', {
   id: uuid('id').primaryKey().defaultRandom(),

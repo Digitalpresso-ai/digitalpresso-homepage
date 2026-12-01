@@ -7,6 +7,7 @@
         "aboutUs": "About Us",
         "references": "References",
         "news": "News",
+        "blog": "Blog",
         "productSub": {
           "renameDP": "RenameDP",
           "sigongtalk": "Sigongtalk",
@@ -1758,6 +1759,37 @@
     "detail": {
       "sourceLabel": "Source: ",
       "listButton": "List"
+    }
+  },
+  "blogPage": {
+    "meta": {
+      "title": "Blog",
+      "description": "Product introductions, how-to guides, and customer stories for RenameDP, Sigongtalk, and RenameDX on the digitalPresso blog."
+    },
+    "hero": {
+      "label": "Blog",
+      "heading": "Stories from the field, by Digital Presso",
+      "subtitle": "From product introductions to how-to guides and customer stories — insights to help construction and manufacturing sites go digital."
+    },
+    "tabs": {
+      "all": "All",
+      "service": "Products"
+    },
+    "countSuffix": "",
+    "featured": "Featured",
+    "readMore": "Read more",
+    "empty": "No posts yet.",
+    "author": "digitalPresso Team",
+    "readingTime": "{minutes} min read",
+    "detail": {
+      "toc": "Contents",
+      "share": "Copy link",
+      "copied": "Link copied",
+      "related": "You might also like",
+      "backToList": "Back to blog",
+      "ctaTitle": "Could this work on your site?",
+      "ctaDescription": "The digitalPresso team will walk you through the best way to get started — free of charge.",
+      "ctaButton": "Contact us"
     }
   },
   "contact": {

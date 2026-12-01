@@ -473,3 +473,71 @@
   float: left;
   height: 0;
 }
+
+/* ─── Blog slug ─── */
+.slugRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-3);
+}
+
+.slugField {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 320px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.slugLabel {
+  padding: var(--spacing-2) var(--spacing-3);
+  font-size: 0.8rem;
+  color: var(--color-heading);
+  background: #f8fafc;
+  border-right: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.slugPrefix {
+  padding-left: var(--spacing-3);
+  font-size: 0.875rem;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.slugInput {
+  flex: 1;
+  min-width: 0;
+  padding: var(--spacing-2) var(--spacing-3) var(--spacing-2) 2px;
+  border: none;
+  outline: none;
+  font-size: 0.875rem;
+  font-family: var(--font-geist-mono), monospace;
+  color: var(--color-heading);
+  background: transparent;
+}
+
+.slugGenerateBtn {
+  padding: var(--spacing-2) var(--spacing-3);
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 0.8rem;
+  color: var(--color-heading);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.slugGenerateBtn:hover:not(:disabled) {
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+
+.slugGenerateBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

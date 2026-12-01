@@ -7,6 +7,7 @@
         "aboutUs": "公司简介",
         "references": "客户案例",
         "news": "新闻",
+        "blog": "博客",
         "productSub": {
           "renameDP": "RenameDP",
           "sigongtalk": "施工聊",
@@ -1750,7 +1751,7 @@
       "searchPlaceholder": "请搜索新闻标题。",
       "viewButton": "确认",
       "empty": "暂无相关消息。",
-      "countSuffix": "狗",
+      "countSuffix": "篇",
       "pagination": {
         "prev": "上一页",
         "next": "下一页"
@@ -1759,6 +1760,37 @@
     "detail": {
       "sourceLabel": "查看原文： ",
       "listButton": "列表"
+    }
+  },
+  "blogPage": {
+    "meta": {
+      "title": "博客",
+      "description": "在digitalPresso博客了解RenameDP、施工聊、RenameDX的产品介绍、使用指南与客户案例。"
+    },
+    "hero": {
+      "label": "Blog",
+      "heading": "改变现场的Digital Presso故事",
+      "subtitle": "从产品介绍到使用指南与客户案例，为建筑与制造现场的数字化转型提供实用内容。"
+    },
+    "tabs": {
+      "all": "全部",
+      "service": "产品介绍"
+    },
+    "countSuffix": "篇",
+    "featured": "精选",
+    "readMore": "查看详情",
+    "empty": "暂无文章。",
+    "author": "digitalPresso团队",
+    "readingTime": "阅读约{minutes}分钟",
+    "detail": {
+      "toc": "目录",
+      "share": "复制链接",
+      "copied": "链接已复制",
+      "related": "相关推荐",
+      "backToList": "返回博客列表",
+      "ctaTitle": "我们的现场也能使用吗？",
+      "ctaDescription": "digitalPresso团队将免费为您介绍适合现场情况的导入方案。",
+      "ctaButton": "咨询导入"
     }
   },
   "contact": {

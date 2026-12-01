@@ -17,7 +17,7 @@ export default async function EditArticlePage({ params }: Props) {
   return (
     <div className={styles.page}>
       <div className={styles.pageHeader}>
-        <h1 className={styles.title}>아티클 수정</h1>
+        <h1 className={styles.title}>{article.kind === 'blog' ? '블로그 글 수정' : '아티클 수정'}</h1>
         <DeleteArticleButton id={id} className={styles.deleteBtn} />
       </div>
       <ArticleEditor article={article} />

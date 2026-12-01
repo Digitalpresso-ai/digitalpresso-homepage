@@ -7,6 +7,7 @@
         "aboutUs": "会社紹介",
         "references": "導入事例",
         "news": "ニュース",
+        "blog": "ブログ",
         "productSub": {
           "renameDP": "RenameDP",
           "sigongtalk": "施工トーク",
@@ -1758,6 +1759,37 @@
     "detail": {
       "sourceLabel": "原文を見る：",
       "listButton": "一覧"
+    }
+  },
+  "blogPage": {
+    "meta": {
+      "title": "ブログ",
+      "description": "RenameDP・施工トーク・RenameDXのサービス紹介、活用ガイド、導入事例をdigitalPressoブログでご覧ください。"
+    },
+    "hero": {
+      "label": "Blog",
+      "heading": "現場を変えるDigital Pressoのストーリー",
+      "subtitle": "サービス紹介から活用ガイド、導入事例まで。建設・製造現場のデジタル化に役立つ記事をお届けします。"
+    },
+    "tabs": {
+      "all": "すべて",
+      "service": "サービス紹介"
+    },
+    "countSuffix": "件",
+    "featured": "おすすめ",
+    "readMore": "詳しく見る",
+    "empty": "まだ記事がありません。",
+    "author": "digitalPressoチーム",
+    "readingTime": "{minutes}分で読めます",
+    "detail": {
+      "toc": "目次",
+      "share": "リンクをコピー",
+      "copied": "リンクをコピーしました",
+      "related": "あわせて読みたい記事",
+      "backToList": "ブログ一覧へ",
+      "ctaTitle": "自社の現場にも導入できますか？",
+      "ctaDescription": "digitalPressoチームが現場に合った導入方法を無料でご案内します。",
+      "ctaButton": "導入のお問い合わせ"
     }
   },
   "contact": {
