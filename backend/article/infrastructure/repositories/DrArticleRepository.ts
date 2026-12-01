@@ -4,6 +4,7 @@ import type * as schema from '@/backend/shared/db/schema';
 import { articles } from '@/backend/shared/db/schema';
 import type { IArticleRepository, FindAllOptions, ArticleStatus } from '../../domain/repositories/IArticleRepository';
 import type { ArticleEntity } from '../../domain/entities/ArticleEntity';
+import type { ArticleKind } from '../../domain/articleKinds';
 
 type DB = PostgresJsDatabase<typeof schema>;
 
@@ -11,9 +12,10 @@ export class DrArticleRepository implements IArticleRepository {
   constructor(private readonly db: DB) {}
 
   async findAll(options: FindAllOptions = {}): Promise<ArticleEntity[]> {
-    const { category, limit, offset, status } = options;
+    const { kind, category, limit, offset, status } = options;
 
     const conditions = [
+      ...(kind ? [eq(articles.kind, kind)] : []),
       ...(category ? [eq(articles.category, category)] : []),
       ...(status ? [eq(articles.status, status)] : []),
     ];
@@ -32,6 +34,8 @@ export class DrArticleRepository implements IArticleRepository {
         content_zh: sql<string>`left(${articles.content_zh}, 500)`,
         cover_img_url: articles.cover_img_url,
         category: articles.category,
+        kind: articles.kind,
+        slug: articles.slug,
         status: articles.status,
         published_at: articles.published_at,
         pinned_at: articles.pinned_at,
@@ -50,6 +54,15 @@ export class DrArticleRepository implements IArticleRepository {
       .select()
       .from(articles)
       .where(eq(articles.id, id))
+      .limit(1);
+    return rows[0] ?? null;
+  }
+
+  async findBySlug(slug: string): Promise<ArticleEntity | null> {
+    const rows = await this.db
+      .select()
+      .from(articles)
+      .where(eq(articles.slug, slug))
       .limit(1);
     return rows[0] ?? null;
   }
@@ -113,8 +126,15 @@ export class DrArticleRepository implements IArticleRepository {
     return Number(rows[0]?.value ?? 0);
   }
 
-  async countByCategories(status?: ArticleStatus): Promise<Record<string, number>> {
-    const where = status ? eq(articles.status, status) : undefined;
+  async countByCategories(
+    status?: ArticleStatus,
+    kind?: ArticleKind,
+  ): Promise<Record<string, number>> {
+    const conditions = [
+      ...(status ? [eq(articles.status, status)] : []),
+      ...(kind ? [eq(articles.kind, kind)] : []),
+    ];
+    const where = conditions.length ? and(...conditions) : undefined;
     const rows = await this.db
       .select({ category: articles.category, value: drizzleCount() })
       .from(articles)
@@ -146,8 +166,8 @@ export class DrArticleRepository implements IArticleRepository {
   }
 
   async create(
-    data: Omit<ArticleEntity, 'id' | 'created_at' | 'status' | 'published_at' | 'pinned_at'> &
-      Partial<Pick<ArticleEntity, 'status' | 'published_at' | 'pinned_at'>>
+    data: Omit<ArticleEntity, 'id' | 'created_at' | 'status' | 'published_at' | 'pinned_at' | 'kind' | 'slug'> &
+      Partial<Pick<ArticleEntity, 'status' | 'published_at' | 'pinned_at' | 'kind' | 'slug'>>
   ): Promise<ArticleEntity> {
     const rows = await this.db.insert(articles).values(data).returning();
     return rows[0];

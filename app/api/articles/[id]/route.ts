@@ -9,6 +9,7 @@ import {
 } from '@/backend/article/application/server-facade';
 import { UpdateArticleSchema } from '@/backend/article/application/dtos/UpdateArticleDto';
 import type { ApiResponse } from '@/backend/shared/types/ApiResponse';
+import { isUniqueViolation } from '@/backend/shared/db/errors';
 
 interface Params {
   params: Promise<{ id: string }>;
@@ -58,8 +59,15 @@ export async function PUT(req: NextRequest, { params }: Params) {
     }
 
     revalidatePath('/[locale]/news', 'page');
+    revalidatePath('/[locale]/blog', 'layout');
     return NextResponse.json<ApiResponse<typeof article>>({ success: true, data: article });
   } catch (e) {
+    if (isUniqueViolation(e)) {
+      return NextResponse.json<ApiResponse<never>>(
+        { success: false, error: '이미 사용 중인 URL 슬러그입니다. 다른 슬러그를 입력해주세요.' },
+        { status: 409 },
+      );
+    }
     const error = e instanceof Error ? e.message : '서버 오류';
     return NextResponse.json<ApiResponse<never>>({ success: false, error }, { status: 500 });
   }
@@ -80,6 +88,7 @@ export async function DELETE(_req: NextRequest, { params }: Params) {
     }
 
     revalidatePath('/[locale]/news', 'page');
+    revalidatePath('/[locale]/blog', 'layout');
     return NextResponse.json<ApiResponse<{ id: string }>>({ success: true, data: { id } });
   } catch (e) {
     const error = e instanceof Error ? e.message : '서버 오류';

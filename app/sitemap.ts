@@ -1,7 +1,11 @@
 import type { MetadataRoute } from 'next';
 import { localizedPath, type AppLocale } from '@/lib/seo';
 import { getSiteUrl } from '@/lib/site-url';
-import { getPublishedArticles } from '@/backend/article/application/server-facade';
+import {
+  getPublishedArticles,
+  getPublishedBlogPosts,
+} from '@/backend/article/application/server-facade';
+import { articlePublicPath } from '@/backend/article/domain/articleKinds';
 
 const BASE_URL = getSiteUrl();
 const LOCALES: AppLocale[] = ['ko', 'en', 'ja', 'zh'];
@@ -11,6 +15,7 @@ const STATIC_PATHS = [
   '/about-us',
   '/references',
   '/news',
+  '/blog',
   '/contact',
   '/privacy-policy',
   '/terms-of-service',
@@ -50,6 +55,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const locale of LOCALES) {
       entries.push({
         url: toAbsoluteUrl(localizedPath(locale, articlePath)),
+        lastModified,
+        changeFrequency: 'monthly',
+        priority: 0.7,
+      });
+    }
+  }
+
+  const blogPosts = await getPublishedBlogPosts();
+
+  for (const post of blogPosts) {
+    const postPath = articlePublicPath(post);
+    const lastModified = parseCreatedAt(post.created_at);
+
+    for (const locale of LOCALES) {
+      entries.push({
+        url: toAbsoluteUrl(localizedPath(locale, postPath)),
         lastModified,
         changeFrequency: 'monthly',
         priority: 0.7,

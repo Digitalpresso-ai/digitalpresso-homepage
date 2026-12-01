@@ -1,58 +1,82 @@
+import { Fragment } from 'react';
 import Link from 'next/link';
 import { getAdminArticles } from '@/backend/article/application/server-facade';
 import PublishButton from '@/src/features/admin/components/PublishButton/PublishButton';
 import PinButton from '@/src/features/admin/components/PinButton/PinButton';
+import {
+  ARTICLE_KINDS,
+  CATEGORIES_BY_KIND,
+  articlePublicPath,
+  isArticleKind,
+  type ArticleKind,
+} from '@/backend/article/domain/articleKinds';
 import styles from './page.module.css';
 
 const CATEGORY_LABELS: Record<string, string> = {
   company: '회사소식',
   construction: '건설소식',
   technology: '기술소식',
+  service: '서비스 소개',
+};
+
+const KIND_LABELS: Record<ArticleKind, string> = {
+  news: '뉴스',
+  blog: '블로그',
 };
 
 interface Props {
-  searchParams: Promise<{ category?: string }>;
+  searchParams: Promise<{ kind?: string; category?: string }>;
 }
 
 export default async function ArticlesPage({ searchParams }: Props) {
-  const { category } = await searchParams;
-  const activeFilter = category ?? 'company';
-  const articles = await getAdminArticles({ category: activeFilter });
+  const { kind: kindParam, category } = await searchParams;
+  const activeKind: ArticleKind = isArticleKind(kindParam) ? kindParam : 'news';
+  const kindCategories = CATEGORIES_BY_KIND[activeKind];
+  const activeFilter =
+    category && kindCategories.includes(category as (typeof kindCategories)[number])
+      ? category
+      : kindCategories[0];
+  const articles = await getAdminArticles({ kind: activeKind, category: activeFilter });
+  const newHref = activeKind === 'blog' ? '/admin/articles/new?kind=blog' : '/admin/articles/new';
+  const newLabel = activeKind === 'blog' ? '+ 새 블로그 글' : '+ 새 아티클';
 
   return (
     <div className={styles.page}>
       <header className={styles.header}>
         <h1 className={styles.title}>아티클 관리</h1>
-        <Link href="/admin/articles/new" className={styles.newBtn}>+ 새 아티클</Link>
+        <Link href={newHref} className={styles.newBtn}>{newLabel}</Link>
       </header>
 
+      <div className={styles.kindTabs}>
+        {ARTICLE_KINDS.map((kind) => (
+          <Link
+            key={kind}
+            href={`/admin/articles?kind=${kind}`}
+            className={`${styles.kindTab} ${activeKind === kind ? styles.kindTabActive : ''}`}
+          >
+            {KIND_LABELS[kind]}
+          </Link>
+        ))}
+      </div>
+
       <div className={styles.filterBar}>
-        <Link
-          href="/admin/articles?category=company"
-          className={`${styles.filterBtn} ${activeFilter === 'company' ? styles.filterBtnActive : ''}`}
-        >
-          회사소식
-        </Link>
-        <span className={styles.filterDivider}>|</span>
-        <Link
-          href="/admin/articles?category=construction"
-          className={`${styles.filterBtn} ${activeFilter === 'construction' ? styles.filterBtnActive : ''}`}
-        >
-          건설소식
-        </Link>
-        <span className={styles.filterDivider}>|</span>
-        <Link
-          href="/admin/articles?category=technology"
-          className={`${styles.filterBtn} ${activeFilter === 'technology' ? styles.filterBtnActive : ''}`}
-        >
-          기술소식
-        </Link>
+        {kindCategories.map((value, index) => (
+          <Fragment key={value}>
+            {index > 0 && <span className={styles.filterDivider}>|</span>}
+            <Link
+              href={`/admin/articles?kind=${activeKind}&category=${value}`}
+              className={`${styles.filterBtn} ${activeFilter === value ? styles.filterBtnActive : ''}`}
+            >
+              {CATEGORY_LABELS[value]}
+            </Link>
+          </Fragment>
+        ))}
       </div>
 
       {articles.length === 0 ? (
         <div className={styles.empty}>
           <p>아직 아티클이 없습니다.</p>
-          <Link href="/admin/articles/new" className={styles.emptyLink}>첫 번째 아티클 작성하기 →</Link>
+          <Link href={newHref} className={styles.emptyLink}>첫 번째 글 작성하기 →</Link>
         </div>
       ) : (
         <div className={styles.tableWrapper}>
@@ -76,7 +100,7 @@ export default async function ArticlesPage({ searchParams }: Props) {
                       {isPinned && <span className={styles.pinMark} title="고정됨">📌</span>}
                       {isPublished ? (
                         <a
-                          href={`/news/article/${article.id}`}
+                          href={articlePublicPath(article)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className={styles.titleLink}

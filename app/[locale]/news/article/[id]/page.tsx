@@ -1,7 +1,7 @@
 // app/[locale]/news/article/[id]/page.tsx
 
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { NewsArticleDetail } from '@/src/features/news/components/NewsArticleDetail/NewsArticleDetail';
 import {
   getArticleById,
@@ -16,6 +16,7 @@ import {
 } from '@/lib/seo';
 import { getSiteUrl } from '@/lib/site-url';
 import type { ArticleEntity } from '@/backend/article/domain/entities/ArticleEntity';
+import { articlePublicPath } from '@/backend/article/domain/articleKinds';
 import type { NewsArticle } from '@/src/features/news/types/article.types';
 
 interface Props {
@@ -104,6 +105,12 @@ export default async function NewsArticlePage({ params }: Props) {
   }
 
   const safeLocale: AppLocale = isAppLocale(locale) ? locale : 'ko';
+
+  // 블로그 글은 /blog/{slug} 가 정식 주소다
+  if (entity.kind === 'blog') {
+    permanentRedirect(localizedPath(safeLocale, articlePublicPath(entity)));
+  }
+
   const article = mapCmsArticleToNewsArticle(entity, safeLocale);
   const { prev, next } = await getAdjacentArticles(id);
   const jsonLd = buildNewsArticleJsonLd(entity, article, safeLocale);

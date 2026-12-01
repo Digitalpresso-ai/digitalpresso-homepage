@@ -30,6 +30,7 @@ export default function Header() {
     { href: '/about-us', label: t('nav.aboutUs') },
     { href: '/references', label: t('nav.references') },
     { href: '/news', label: t('nav.news') },
+    { href: '/blog', label: t('nav.blog') },
   ] as const;
   const productSubLinks = [
     { href: '/', label: t('nav.productSub.renameDP'), external: false },

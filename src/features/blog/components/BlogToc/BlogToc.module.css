@@ -1,0 +1,71 @@
+.toc {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 24px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #f9fafb;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-pretendard), sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #101828;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sub {
+  padding-left: 14px;
+}
+
+.link {
+  display: block;
+  font-family: var(--font-pretendard), sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #4a5565;
+  text-decoration: none;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  transition: color 0.15s ease;
+}
+
+.link:hover {
+  color: #193cb8;
+}
+
+/* 데스크톱 사이드바에서만 "읽는 중" 강조를 보여준다 */
+@media (min-width: 1280px) {
+  .toc {
+    padding: 0 0 0 20px;
+    border: none;
+    border-left: 1px solid #e5e7eb;
+    border-radius: 0;
+    background: none;
+  }
+
+  .active {
+    color: #193cb8;
+    font-weight: 600;
+  }
+}
+
+:global(.locale-ja) .link {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+:global(.locale-zh) .link {
+  word-break: normal;
+}

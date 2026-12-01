@@ -13,11 +13,37 @@ import { useRef, useState, useTransition, type ChangeEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient as createBrowserClient } from '@/lib/supabase/client';
 import { useCreateArticle, useUpdateArticle, usePublishArticle } from '@/src/hooks/mutations/useArticleMutations';
-import type { ArticleEntity, NewsCategory } from '@/src/features/news/types/article.types';
+import type { ArticleEntity } from '@/src/features/news/types/article.types';
+import {
+  CATEGORIES_BY_KIND,
+  SLUG_PATTERN,
+  type ArticleKind,
+} from '@/backend/article/domain/articleKinds';
 import styles from './ArticleEditor.module.css';
 
 interface Props {
   article?: ArticleEntity;
+  /** 새 글 작성 시 종류. 기존 글은 article.kind 를 따른다. */
+  kind?: ArticleKind;
+}
+
+const CATEGORY_OPTION_LABELS: Record<string, string> = {
+  company: '회사소식',
+  construction: '건설소식',
+  technology: '기술소식',
+  service: '서비스 소개',
+};
+
+/** 영문 제목 → URL 슬러그 (예: "Meet RenameDP!" → "meet-renamedp") */
+function slugify(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80)
+    .replace(/-+$/g, '');
 }
 
 type EditorLocale = 'ko' | 'en' | 'ja' | 'zh';
@@ -81,8 +107,11 @@ function pasteMarkdown(view: EditorView, event: ClipboardEvent): boolean {
   return true;
 }
 
-export default function ArticleEditor({ article }: Props) {
+export default function ArticleEditor({ article, kind: kindProp }: Props) {
   const isEdit = !!article;
+  const kind: ArticleKind = article?.kind === 'blog' ? 'blog' : (kindProp ?? 'news');
+  const isBlog = kind === 'blog';
+  const categoryOptions = CATEGORIES_BY_KIND[kind];
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
   const [serverError, setServerError] = useState<string | null>(null);
@@ -105,9 +134,16 @@ export default function ArticleEditor({ article }: Props) {
   const [activeLocale, setActiveLocale] = useState<EditorLocale>('ko');
   const [isTranslating, setIsTranslating] = useState(false);
   const [translateError, setTranslateError] = useState<string | null>(null);
-  const [category, setCategory] = useState<NewsCategory>(
-    (article?.category as NewsCategory) ?? 'company'
+  const [category, setCategory] = useState<string>(
+    article?.category ?? categoryOptions[0]
   );
+  // 블로그 URL 슬러그 (/blog/{slug}). 뉴스는 사용하지 않는다.
+  const [slug, setSlug] = useState<string>(article?.slug ?? '');
+  const trimmedSlug = slug.trim();
+  const slugError =
+    isBlog && trimmedSlug && !SLUG_PATTERN.test(trimmedSlug)
+      ? '영문 소문자, 숫자, 하이픈(-)만 사용할 수 있습니다.'
+      : null;
   // 게시일. 정렬·표시 기준인 created_at 을 조정한다. (새 글은 저장 시 오늘 날짜 자동)
   const [publishedDate, setPublishedDate] = useState<string>(
     toDateInputValue(article?.created_at),
@@ -415,6 +451,8 @@ export default function ArticleEditor({ article }: Props) {
     const content = editor?.getHTML() ?? '';
     if (!title.trim()) { setServerError('제목을 입력해주세요.'); return; }
     if (!content || content === '<p></p>') { setServerError('본문을 작성해주세요.'); return; }
+    if (isBlog && !trimmedSlug) { setServerError('URL 슬러그를 입력해주세요.'); return; }
+    if (slugError) { setServerError(`URL 슬러그: ${slugError}`); return; }
 
     setServerError(null);
     setPublishError(null);
@@ -448,6 +486,8 @@ export default function ArticleEditor({ article }: Props) {
         const created = await createArticleMutation.mutateAsync({
           title,
           category,
+          kind,
+          slug: isBlog && trimmedSlug ? trimmedSlug : null,
           title_en: '',
           title_ja: '',
           title_zh: '',
@@ -589,6 +629,7 @@ export default function ArticleEditor({ article }: Props) {
             content_zh: nextContentZh,
             cover_img_url: resolvedCoverUrl,
             category,
+            ...(isBlog ? { slug: trimmedSlug || null } : {}),
             // 값이 있을 때만 전송. 비우면 기존 게시일 유지(새 글은 생성 시 오늘 자동).
             ...(publishedDate ? { published_date: publishedDate } : {}),
           },
@@ -638,6 +679,7 @@ export default function ArticleEditor({ article }: Props) {
     const content = editor?.getHTML() ?? '';
     if (!title.trim()) { setServerError('제목을 입력해주세요.'); return; }
     if (!content || content === '<p></p>') { setServerError('본문을 작성해주세요.'); return; }
+    if (slugError) { setServerError(`URL 슬러그: ${slugError}`); return; }
 
     setServerError(null);
     startTransition(async () => {
@@ -655,12 +697,12 @@ export default function ArticleEditor({ article }: Props) {
         <div className={styles.meta}>
           <select
             value={category}
-            onChange={(e) => setCategory(e.target.value as NewsCategory)}
+            onChange={(e) => setCategory(e.target.value)}
             className={styles.select}
           >
-            <option value="company">회사소식</option>
-            <option value="construction">건설소식</option>
-            <option value="technology">기술소식</option>
+            {categoryOptions.map((value) => (
+              <option key={value} value={value}>{CATEGORY_OPTION_LABELS[value] ?? value}</option>
+            ))}
           </select>
           <label className={styles.dateField}>
             <span className={styles.dateLabel}>게시일</span>
@@ -743,6 +785,33 @@ export default function ArticleEditor({ article }: Props) {
           />
         </div>
       ))}
+
+      {isBlog && (
+        <div className={styles.slugRow}>
+          <label className={styles.slugField}>
+            <span className={styles.slugLabel}>URL 슬러그</span>
+            <span className={styles.slugPrefix}>/blog/</span>
+            <input
+              type="text"
+              value={slug}
+              onChange={(e) => setSlug(e.target.value.toLowerCase())}
+              placeholder="rename-dp-introduction"
+              className={styles.slugInput}
+              spellCheck={false}
+            />
+          </label>
+          <button
+            type="button"
+            className={styles.slugGenerateBtn}
+            onClick={() => setSlug(slugify(titleEn))}
+            disabled={!titleEn.trim()}
+            title={titleEn.trim() ? '영문 제목으로 슬러그를 만듭니다' : '영문(EN) 제목을 먼저 입력하거나 자동번역하세요'}
+          >
+            영문 제목으로 생성
+          </button>
+          {slugError && <span className={styles.errorMsg}>{slugError}</span>}
+        </div>
+      )}
 
       <div className={styles.coverSection}>
         <div className={styles.coverHeader}>

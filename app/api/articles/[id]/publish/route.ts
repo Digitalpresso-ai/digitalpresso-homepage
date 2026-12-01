@@ -44,6 +44,10 @@ export async function POST(req: NextRequest, { params }: Params) {
       if (!existing.cover_img_url?.trim()) {
         return NextResponse.json<ApiResponse<never>>({ success: false, error: '대표 이미지가 없어 게시할 수 없습니다.' }, { status: 400 });
       }
+      // 블로그 글은 검색 노출용 영문 URL(/blog/{slug})이 있어야 게시 가능
+      if (existing.kind === 'blog' && !existing.slug?.trim()) {
+        return NextResponse.json<ApiResponse<never>>({ success: false, error: 'URL 슬러그가 없어 게시할 수 없습니다.' }, { status: 400 });
+      }
       // 본문에 접속 불가능한(깨질) 이미지가 남아있으면 게시 차단.
       // MCP로 올라온 상대경로 이미지가 실서버에 그대로 노출되는 것을 원천 차단한다.
       if (
@@ -68,6 +72,7 @@ export async function POST(req: NextRequest, { params }: Params) {
     }
 
     revalidatePath('/[locale]/news', 'page');
+    revalidatePath('/[locale]/blog', 'layout');
     return NextResponse.json<ApiResponse<typeof article>>({ success: true, data: article });
   } catch (e) {
     const error = e instanceof Error ? e.message : '서버 오류';
