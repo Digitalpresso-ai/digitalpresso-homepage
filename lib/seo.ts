@@ -73,9 +73,12 @@ export function buildPageMetadata({
 }: PageMetadataInput): Metadata {
   const url = localizedPath(locale, path);
   const images = [{ url: image, alt: title }];
+  // 루트 layout 의 title.template("%s | digitalPresso")이 브랜드를 붙인다.
+  // 이미 브랜드명이 들어간 제목(예: "뉴스 | digitalPresso")은 그대로 써서 중복을 막는다.
+  const hasBrand = /digitalpresso|디지털프레소/i.test(title);
 
   return {
-    title,
+    title: hasBrand ? { absolute: title } : title,
     description,
     alternates: {
       canonical: url,
