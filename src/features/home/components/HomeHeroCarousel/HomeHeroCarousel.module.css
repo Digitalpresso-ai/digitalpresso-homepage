@@ -18,9 +18,11 @@
    the logo/heading/button stack had no breathing room top and bottom. Each
    tier below sets an explicit height instead. */
 .viewport {
+  /* 티어별 기본 높이. en/ja 는 이 값을 최소 높이로 쓰고 글이 길면 늘어난다 (파일 하단). */
+  --hero-height: 518px;
   position: relative;
   width: 100%;
-  height: 518px;
+  height: var(--hero-height);
   overflow: hidden;
 }
 
@@ -251,7 +253,7 @@
    clamp(800px-value, vw-slope, 1280px-value). */
 @media (max-width: 1280px) {
   .viewport {
-    height: clamp(330px, 18.75vw + 180px, 420px);
+    --hero-height: clamp(330px, 18.75vw + 180px, 420px);
   }
 
   .inner {
@@ -335,7 +337,7 @@
 /* ─── Mobile (320px – 799px) ────────────────────────────── */
 @media (max-width: 799px) {
   .viewport {
-    height: clamp(168px, 39.87vw + 40.4px, 359px);
+    --hero-height: clamp(168px, 39.87vw + 40.4px, 359px);
   }
 
   /* Left/right padding clears the 32px nav buttons (16px gutter + 32px
@@ -436,4 +438,24 @@
 :global(.locale-zh) .heading,
 :global(.locale-zh) .subtext {
   word-break: normal;
+}
+
+/* en/ja: 번역문이 한국어보다 길어 헤딩·보조문이 여러 줄로 늘어나면 고정 높이에서
+   위아래가 잘린다. 이 두 언어는 티어 높이를 최소값으로만 쓰고, 가장 긴 슬라이드의
+   글 높이에 맞춰 배너가 늘어나게 한다. 트랙의 flex stretch 로 세 슬라이드가 같은
+   높이를 가지므로 슬라이드가 바뀔 때 배너 높이가 출렁이지 않는다. */
+:global(.locale-en) .viewport,
+:global(.locale-ja) .viewport {
+  height: auto;
+}
+
+:global(.locale-en) .track,
+:global(.locale-ja) .track {
+  height: auto;
+  min-height: var(--hero-height);
+}
+
+:global(.locale-en) .slide,
+:global(.locale-ja) .slide {
+  height: auto;
 }
