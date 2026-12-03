@@ -9,7 +9,7 @@ interface BlogTocProps {
   title: string;
 }
 
-/** 본문 소제목 목차. 데스크톱에서는 우측에 고정되고, 읽고 있는 섹션을 강조한다. */
+/** 본문 소제목 목차. 데스크톱에서는 왼쪽에 고정되고, 읽고 있는 섹션을 강조한다. */
 export function BlogToc({ items, title }: BlogTocProps) {
   const [activeId, setActiveId] = useState<string | null>(items[0]?.id ?? null);
 

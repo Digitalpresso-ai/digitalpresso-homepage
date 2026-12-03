@@ -1,4 +1,4 @@
-/* 본문은 가독성을 위해 760px 단일 컬럼. 데스크톱(≥1280px)에서는 목차가 오른쪽 여백에 붙는다. */
+/* 본문은 가독성을 위해 760px 단일 컬럼. 데스크톱(≥1280px)에서는 목차가 왼쪽 여백에 붙는다. */
 .article {
   width: 100%;
   max-width: 800px;
@@ -71,20 +71,6 @@
 .author {
   font-weight: 600;
   color: #364153;
-}
-
-/* ─── Cover ─── */
-.cover {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: 16px;
-  background: #f3f4f6;
-}
-
-.coverImage {
-  object-fit: cover;
 }
 
 /* ─── Body + TOC ─── */
@@ -205,7 +191,7 @@
   border-top: 1px solid #e5e7eb;
 }
 
-/* ─── Footer: CTA, related, back ─── */
+/* ─── Footer: related, back ─── */
 .footer {
   display: flex;
   flex-direction: column;
@@ -249,7 +235,7 @@
   color: #193cb8;
 }
 
-/* ─── Desktop: 목차를 본문 오른쪽 여백에 고정 ─── */
+/* ─── Desktop: 목차를 본문 왼쪽 여백에 고정 ─── */
 @media (min-width: 1280px) {
   .layoutWithToc {
     position: relative;
@@ -259,7 +245,7 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    left: calc(100% + 20px);
+    right: calc(100% + 20px);
     width: 200px;
   }
 
@@ -281,10 +267,6 @@
 
   .meta {
     font-size: 14px;
-  }
-
-  .cover {
-    border-radius: 12px;
   }
 
   .content {
