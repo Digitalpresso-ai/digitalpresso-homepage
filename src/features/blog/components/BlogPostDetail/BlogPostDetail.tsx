@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import type { ArticleEntity } from '@/backend/article/domain/entities/ArticleEntity';
@@ -14,7 +13,6 @@ import {
 } from '../../lib/blogContent';
 import { BlogToc } from '../BlogToc/BlogToc';
 import { BlogShareButton } from '../BlogShareButton/BlogShareButton';
-import { BlogCta } from '../BlogCta/BlogCta';
 import { BlogPostCard } from '../BlogPostCard/BlogPostCard';
 import styles from './BlogPostDetail.module.css';
 
@@ -66,19 +64,6 @@ export async function BlogPostDetail({ post, related, locale }: BlogPostDetailPr
         </div>
       </header>
 
-      {post.cover_img_url && (
-        <div className={styles.cover}>
-          <Image
-            src={post.cover_img_url}
-            alt={title}
-            fill
-            priority
-            className={styles.coverImage}
-            sizes="(max-width: 1279px) 100vw, 1080px"
-          />
-        </div>
-      )}
-
       <div className={`${styles.layout} ${showToc ? styles.layoutWithToc : ''}`}>
         {showToc && (
           <aside className={styles.tocColumn}>
@@ -89,8 +74,6 @@ export async function BlogPostDetail({ post, related, locale }: BlogPostDetailPr
       </div>
 
       <div className={styles.footer}>
-        <BlogCta />
-
         {related.length > 0 && (
           <section className={styles.related}>
             <h2 className={styles.relatedTitle}>{t('detail.related')}</h2>

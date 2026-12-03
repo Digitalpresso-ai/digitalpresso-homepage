@@ -1787,10 +1787,7 @@
       "share": "复制链接",
       "copied": "链接已复制",
       "related": "相关推荐",
-      "backToList": "返回博客列表",
-      "ctaTitle": "我们的现场也能使用吗？",
-      "ctaDescription": "digitalPresso团队将免费为您介绍适合现场情况的导入方案。",
-      "ctaButton": "咨询导入"
+      "backToList": "返回博客列表"
     }
   },
   "contact": {
