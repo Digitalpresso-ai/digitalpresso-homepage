@@ -1,0 +1,328 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  background: #050b16;
+  min-height: clamp(560px, 41.7vw, 800px);
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(5, 11, 22, 0.55) 0%, rgba(5, 11, 22, 0) 55%);
+}
+
+.bgImg {
+  object-fit: cover;
+  object-position: right center;
+  transform: scale(1.08);
+  transition: transform 2.4s var(--ease);
+}
+
+[data-loaded] .bgImg {
+  transform: scale(1);
+}
+
+@media (hover: hover) {
+  [data-loaded] .hero:hover .bgImg {
+    transform: scale(1.04);
+    transition-duration: 1.2s;
+  }
+}
+
+.scan {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0, rgba(90, 162, 255, 0.12) 50%, transparent 100%);
+  height: 30%;
+  animation: scan 7s linear infinite;
+  mix-blend-mode: screen;
+  opacity: 0.6;
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-120%);
+  }
+  100% {
+    transform: translateY(420%);
+  }
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(56px, 5vw, 96px) var(--pad);
+  max-width: calc(var(--pad) * 2 + 900px);
+  color: #fff;
+}
+
+.title {
+  margin: clamp(20px, 1.6vw, 30px) 0 0;
+  font-weight: 700;
+  font-size: clamp(40px, 3.4vw, 66px);
+  line-height: 1.27;
+  letter-spacing: -0.035em;
+}
+
+/* Each line is its own mask for the slide-up entrance. Korean fits on one
+   line at every width; longer locales (en) may wrap inside the copy column. */
+.line {
+  display: block;
+  overflow: hidden;
+}
+
+.line > span {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 1s var(--ease);
+  transition-delay: var(--d);
+}
+
+[data-loaded] .line > span {
+  transform: none;
+}
+
+.desc {
+  margin: clamp(22px, 1.8vw, 34px) 0 0;
+  font-size: clamp(17px, 1.45vw, 28px);
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.cta {
+  margin-top: clamp(28px, 2.6vw, 50px);
+}
+
+@media (max-width: 1024px) {
+  .hero {
+    min-height: 560px;
+  }
+
+  .bgImg {
+    object-position: 72% center;
+  }
+
+  .bg::after {
+    background: linear-gradient(
+      90deg,
+      rgba(5, 11, 22, 0.85) 0%,
+      rgba(5, 11, 22, 0.45) 55%,
+      rgba(5, 11, 22, 0.1) 100%
+    );
+  }
+
+  .title {
+    font-size: 44px;
+  }
+
+  .desc {
+    font-size: 19px;
+  }
+}
+
+/* Mobile: the photo becomes its own block on top (right side of the image =
+   graphic + worker, no face crop); copy sits below. */
+@media (max-width: 768px) {
+  .hero {
+    min-height: auto;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bg {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    aspect-ratio: 5 / 4;
+    overflow: hidden;
+  }
+
+  .bgImg {
+    object-position: 100% 30%;
+  }
+
+  .bg::after {
+    background: linear-gradient(180deg, rgba(5, 11, 22, 0) 55%, rgba(5, 11, 22, 0.7) 82%, #050b16 100%);
+  }
+
+  .inner {
+    position: relative;
+    z-index: 1;
+    margin-top: -56px;
+    padding-top: 0;
+    padding-bottom: 48px;
+  }
+
+  .title {
+    font-size: 40px;
+  }
+
+  .desc {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bg {
+    aspect-ratio: 1 / 1;
+  }
+
+  .inner {
+    margin-top: -40px;
+    padding-bottom: 36px;
+  }
+
+  .title {
+    font-size: 29px;
+    line-height: 1.32;
+  }
+
+  .desc {
+    font-size: 15.5px;
+  }
+
+  .desc br {
+    display: none;
+  }
+}
+
+/* ─── Sub-page variants (PageHero): about / news / blog ─── */
+.inner .subChip {
+  font-size: clamp(14px, 0.95vw, 18px);
+}
+
+.about {
+  min-height: clamp(480px, 36.5vw, 700px);
+}
+
+.about .bgImg {
+  object-position: center 60%;
+}
+
+.about .bg::after {
+  background: linear-gradient(90deg, rgba(5, 11, 22, 0.6) 0%, rgba(5, 11, 22, 0.15) 60%, rgba(5, 11, 22, 0) 100%);
+}
+
+.news,
+.blog {
+  min-height: clamp(420px, 31.25vw, 600px);
+}
+
+.news .bgImg {
+  object-position: center;
+}
+
+.news .bg::after {
+  background: linear-gradient(90deg, rgba(5, 11, 22, 0.72) 0%, rgba(5, 11, 22, 0.35) 50%, rgba(5, 11, 22, 0.05) 100%);
+}
+
+.blog .bgImg {
+  object-position: center 40%;
+}
+
+.blog .bg::after {
+  background: linear-gradient(90deg, rgba(5, 11, 22, 0.72) 0%, rgba(5, 11, 22, 0.4) 40%, rgba(5, 11, 22, 0) 70%);
+}
+
+@media (max-width: 1024px) {
+  .about {
+    min-height: clamp(480px, 36.5vw, 700px);
+  }
+
+  .news,
+  .blog {
+    min-height: 420px;
+  }
+
+  .news .bgImg,
+  .blog .bgImg {
+    object-position: 62% center;
+  }
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+  .blog .bg::after {
+    background: linear-gradient(90deg, rgba(5, 11, 22, 0.88) 0%, rgba(5, 11, 22, 0.6) 50%, rgba(5, 11, 22, 0.15) 100%);
+  }
+}
+
+@media (max-width: 768px) {
+  .about,
+  .news,
+  .blog {
+    min-height: auto;
+  }
+
+  .about .bg {
+    aspect-ratio: 16 / 10;
+  }
+
+  .about .bgImg {
+    object-position: 72% 60%;
+  }
+
+  .about .inner {
+    margin-top: -60px;
+  }
+
+  .news .bg,
+  .blog .bg {
+    aspect-ratio: 16 / 8;
+  }
+
+  .news .bgImg,
+  .blog .bgImg {
+    object-position: 70% center;
+  }
+
+  .news .inner,
+  .blog .inner {
+    margin-top: -48px;
+    padding-top: 0;
+  }
+
+  .news .bg::after,
+  .blog .bg::after {
+    background: linear-gradient(180deg, rgba(5, 11, 22, 0) 45%, rgba(5, 11, 22, 0.75) 82%, #050b16 100%);
+  }
+}
+
+@media (max-width: 480px) {
+  .about .bg,
+  .news .bg,
+  .blog .bg {
+    aspect-ratio: 4 / 3;
+  }
+
+  .about .bgImg {
+    object-position: 78% 60%;
+  }
+
+  .about .inner {
+    margin-top: -40px;
+  }
+
+  .news .bgImg,
+  .blog .bgImg {
+    object-position: 72% center;
+  }
+
+  .news .inner,
+  .blog .inner {
+    margin-top: -32px;
+  }
+}

@@ -1,0 +1,328 @@
+/* Element resets use :where() so they never out-rank a component class.
+
+   Shared tokens and atoms for the main landing page (Figma 1078:8074).
+   Tokens live on .root (not :root) so they never leak into other pages. */
+.root {
+  --blue: #2f7bff;
+  --blue-d: #1f4fc9;
+  --blue-l: #5aa2ff;
+  --blue-xl: #e9f1ff;
+  --brand: #0f3591;
+  --ink: #0d1726;
+  --sub: #4f5b6b;
+  --mute: #8a94a3;
+  --line: #e3e8ef;
+  --bg: #f2f4f7;
+  --navy: #09111e;
+  --r-xl: 28px;
+  --r-lg: 22px;
+  --gut: 24px; /* outer frame gap around rounded panels */
+  --pad: clamp(40px, 5vw, 96px); /* inner horizontal padding of panels */
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+
+  color: var(--ink);
+  background: #fff;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+:where(.root) img {
+  display: block;
+  max-width: 100%;
+}
+
+:where(.root) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.root) button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+:where(.root) :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.frame {
+  padding: var(--gut) var(--gut) 0;
+  max-width: 1920px;
+  margin: 0 auto;
+}
+
+.frameFlush {
+  padding-top: 0;
+}
+
+.ico {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+
+/* ─── Chip ─── */
+.chip {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px 10px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: clamp(15px, 1.05vw, 20px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.chip::before {
+  content: "";
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 0 rgba(47, 123, 255, 0.5);
+  animation: pulse 2.4s infinite;
+}
+
+.chipDark {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.chipLight {
+  background: #fff;
+  color: var(--ink);
+  font-size: clamp(14px, 0.95vw, 18px);
+}
+
+.chipGray {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(47, 123, 255, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(47, 123, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(47, 123, 255, 0);
+  }
+}
+
+/* ─── Buttons ─── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: clamp(48px, 3.1vw, 60px);
+  padding: 0 clamp(20px, 1.3vw, 26px);
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: clamp(15px, 1vw, 19px);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s,
+    transform 0.25s var(--ease),
+    box-shadow 0.25s;
+}
+
+.btn .ico {
+  transition: transform 0.3s var(--ease);
+}
+
+.btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+.btn:hover .down {
+  transform: translateY(3px);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btnPrimary {
+  background: var(--blue-l);
+  color: var(--ink);
+}
+
+.btnPrimary:hover {
+  background: #7ab5ff;
+  box-shadow: 0 10px 30px -8px rgba(90, 162, 255, 0.7);
+}
+
+.root .btnGhost {
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  color: #fff;
+}
+
+.root .btnGhost:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+.btnBlue {
+  background: var(--blue);
+  color: #fff;
+}
+
+.btnBlue:hover {
+  background: #1f63e0;
+  box-shadow: 0 10px 30px -10px rgba(47, 123, 255, 0.7);
+}
+
+/* ─── Section heading ─── */
+.secHead {
+  text-align: center;
+}
+
+.secTitle {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(28px, 1.9vw, 36px);
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}
+
+.secTitle em {
+  font-style: normal;
+  color: var(--blue);
+}
+
+.secHead .chip + .secTitle {
+  margin-top: clamp(28px, 2.1vw, 40px);
+}
+
+.secDesc {
+  margin: 16px 0 0;
+  color: var(--sub);
+  font-size: clamp(16px, 1.35vw, 26px);
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+}
+
+/* ─── Gradient text ─── */
+.grad {
+  background: linear-gradient(90deg, #6db4ff 0%, #2f8cff 60%, #5aa2ff 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s ease-in-out infinite;
+}
+
+@keyframes shine {
+  0%,
+  100% {
+    background-position: 0 0;
+  }
+  50% {
+    background-position: 100% 0;
+  }
+}
+
+/* ─── Scroll reveal (driven by LandingMotion) ─── */
+/* Reveal animates `transform`; card hover lifts animate the separate
+   `translate` property, so the two never fight over one transition. */
+.root [data-r] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s var(--ease) var(--d, 0s),
+    transform 0.8s var(--ease) var(--d, 0s),
+    translate 0.4s var(--ease),
+    box-shadow 0.4s,
+    background 0.4s,
+    border-color 0.4s;
+}
+
+.root [data-r][data-in] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ─── Entrance fade (hero, after first paint) ─── */
+.fadeUp {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+
+.root[data-loaded] .fadeUp {
+  opacity: 1;
+  transform: none;
+}
+
+/* ─── Breakpoints (same as the reference HTML) ─── */
+@media (max-width: 1024px) {
+  .root {
+    --gut: 16px;
+    --r-xl: 24px;
+    --r-lg: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .root {
+    --pad: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .root {
+    --gut: 12px;
+    --pad: 22px;
+    --r-xl: 20px;
+    --r-lg: 16px;
+  }
+
+  .chip {
+    font-size: 13px;
+    padding: 8px 12px 8px 10px;
+    gap: 8px;
+  }
+
+  .btn {
+    height: 50px;
+    font-size: 15px;
+  }
+
+  .secDesc {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .root [data-r],
+  .root .fadeUp {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

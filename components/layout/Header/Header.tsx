@@ -1,4 +1,7 @@
 // components/layout/Header/Header.tsx
+// Global header — same structure and behaviour as the reference HTML
+// (Figma "Header" 1076:7865): product dropdown, language selector,
+// hide-on-scroll-down, and a full-screen drawer at ≤1024px.
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
@@ -7,505 +10,347 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { trackEvent } from '@/lib/analytics/gtag';
 import { routing, type Locale } from '@/i18n/routing';
+import { Flag } from './Flag';
 import styles from './Header.module.css';
 
 const CTA_HREF = '/contact';
+const DRAWER_ID = 'site-drawer';
+const DESKTOP_MIN_WIDTH = 1025;
+const HIDE_AFTER_PX = 240;
+
+/** Each language is listed in its own script, as in the reference HTML. */
+const NATIVE_LANGUAGE_NAMES: Record<Locale, string> = {
+  ko: '한국어',
+  en: 'English',
+  ja: '日本語',
+  zh: '中文',
+};
+
+function ChevronIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+      <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function isActive(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export default function Header() {
   const t = useTranslations('common.header');
   const locale = useLocale() as Locale;
   const router = useRouter();
   const pathname = usePathname();
-  const dropdownId = 'header-language-dropdown';
-  const languageRef = useRef<HTMLDivElement>(null);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isLanguageMenuOpen, setIsLanguageMenuOpen] = useState(false);
-  const [isProductMenuOpen, setIsProductMenuOpen] = useState(false);
-  const [isMobileProductOpen, setIsMobileProductOpen] = useState(false);
-  const [isHidden, setIsHidden] = useState(false);
-  const lastScrollY = useRef(0);
-  const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const productMenuRef = useRef<HTMLLIElement>(null);
+
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
+  const [productOpen, setProductOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  /** After a scroll, hover alone must not reopen the menu until the pointer re-enters. */
+  const [hoverSuppressed, setHoverSuppressed] = useState(false);
+
+  const langRef = useRef<HTMLDivElement>(null);
+  const productRef = useRef<HTMLDivElement>(null);
+  const menuOpenRef = useRef(false);
+
+  const productLinks = [
+    { href: '/products/construction', label: t('nav.productSub.renameDP'), desc: t('nav.productSub.renameDPDesc') },
+    { href: '/products/manufacturing', label: t('nav.productSub.renameDX'), desc: t('nav.productSub.renameDXDesc') },
+  ];
   const navLinks = [
     { href: '/about-us', label: t('nav.aboutUs') },
-    { href: '/references', label: t('nav.references') },
     { href: '/news', label: t('nav.news') },
     { href: '/blog', label: t('nav.blog') },
-  ] as const;
-  const productSubLinks = [
-    { href: '/', label: t('nav.productSub.renameDP'), external: false },
-    { href: 'https://sigongtalk.com', label: t('nav.productSub.sigongtalk'), external: true },
-    { href: '/products/manufacturing', label: t('nav.productSub.renameDX'), external: false },
-  ] as const;
-  const languageOptions = routing.locales.map((item) => ({
-    locale: item,
-    code: t(`language.short.${item}`),
-    name: t(`language.options.${item}`),
-    flagSrc: `/images/flags/${item}.svg`,
-  }));
+  ];
+  const productActive = productLinks.some(({ href }) => isActive(pathname, href));
 
-  const selectedLanguage =
-    languageOptions.find((item) => item.locale === locale) ?? languageOptions[0];
-
-  const toggleMobileMenu = () => setIsMobileMenuOpen((prev) => !prev);
-  const closeMobileMenu = () => {
-    setIsMobileMenuOpen(false);
-    setIsMobileProductOpen(false);
-  };
-  const toggleLanguageMenu = () => setIsLanguageMenuOpen((prev) => !prev);
-  const closeLanguageMenu = () => setIsLanguageMenuOpen(false);
-  const closeProductMenu = () => setIsProductMenuOpen(false);
-
-  const handleLocaleChange = (nextLocale: Locale) => {
-    if (nextLocale !== locale) {
-      router.replace(pathname, { locale: nextLocale });
-    }
-    closeLanguageMenu();
+  const closeMenu = () => {
+    menuOpenRef.current = false;
+    setMenuOpen(false);
   };
 
+  const toggleMenu = () => {
+    const next = !menuOpenRef.current;
+    menuOpenRef.current = next;
+    setMenuOpen(next);
+    if (next) setHidden(false);
+  };
+
+  const changeLocale = (next: Locale) => {
+    setLangOpen(false);
+    closeMenu();
+    if (next !== locale) router.replace(pathname, { locale: next });
+  };
+
+  // Shadow once scrolled; hide while scrolling down past 240px, show on scroll up.
   useEffect(() => {
-    const HIDE_THRESHOLD = 80;
-    const SHOW_DELAY = 800;
-
-    const handleScroll = () => {
-      const currentY = window.scrollY;
-      const scrollingDown = currentY > lastScrollY.current;
-      lastScrollY.current = currentY;
-
-      if (hideTimer.current) {
-        clearTimeout(hideTimer.current);
-        hideTimer.current = null;
+    let lastY = window.scrollY;
+    let ticking = false;
+    const update = () => {
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      // Scrolling closes the dropdowns; drop focus too, or :focus-within
+      // would keep the product menu open.
+      if (y !== lastY) {
+        setProductOpen(false);
+        setHoverSuppressed(true);
+        setLangOpen(false);
+        const active = document.activeElement;
+        if (
+          active instanceof HTMLElement &&
+          (productRef.current?.contains(active) || langRef.current?.contains(active))
+        ) {
+          active.blur();
+        }
       }
-
-      if (scrollingDown && currentY > HIDE_THRESHOLD) {
-        setIsHidden(true);
-      } else if (!scrollingDown) {
-        setIsHidden(false);
-      }
-
-      // 스크롤 멈추면 SHOW_DELAY ms 후 헤더 다시 표시
-      hideTimer.current = setTimeout(() => {
-        setIsHidden(false);
-      }, SHOW_DELAY);
+      if (!menuOpenRef.current) setHidden(y > lastY && y > HIDE_AFTER_PX);
+      lastY = y;
+      ticking = false;
     };
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
+  // Outside click closes the dropdowns; Escape closes everything.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (!langRef.current?.contains(target)) setLangOpen(false);
+      if (!productRef.current?.contains(target)) setProductOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setLangOpen(false);
+      setProductOpen(false);
+      menuOpenRef.current = false;
+      setMenuOpen(false);
+    };
+    const onResize = () => {
+      if (window.innerWidth >= DESKTOP_MIN_WIDTH) {
+        menuOpenRef.current = false;
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener('click', onClick);
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-      if (hideTimer.current) clearTimeout(hideTimer.current);
+      document.removeEventListener('click', onClick);
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
     };
   }, []);
 
-  // 데스크톱 크기로 돌아가면 모바일 메뉴 자동 닫기
+  // Lock page scroll behind the open drawer. Lock <html>, not <body>: globals.css
+  // gives <html> `overflow-x: clip`, so `overflow: hidden` on <body> would turn
+  // the body into its own scroll box and the sticky header would scroll away
+  // (taking the close button with it).
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 1280) {
-        setIsMobileMenuOpen(false);
-      }
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  useEffect(() => {
-    if (!isProductMenuOpen) return;
-    const handlePointerDown = (event: MouseEvent) => {
-      if (!productMenuRef.current?.contains(event.target as Node)) {
-        closeProductMenu();
-      }
-    };
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') closeProductMenu();
-    };
-    document.addEventListener('mousedown', handlePointerDown);
-    document.addEventListener('keydown', handleEscape);
+    if (!menuOpen) return;
+    const root = document.documentElement;
+    const prev = root.style.overflow;
+    root.style.overflow = 'hidden';
     return () => {
-      document.removeEventListener('mousedown', handlePointerDown);
-      document.removeEventListener('keydown', handleEscape);
+      root.style.overflow = prev;
     };
-  }, [isProductMenuOpen]);
+  }, [menuOpen]);
 
-  useEffect(() => {
-    if (!isLanguageMenuOpen) {
-      return;
-    }
-
-    const handlePointerDown = (event: MouseEvent) => {
-      if (!languageRef.current?.contains(event.target as Node)) {
-        closeLanguageMenu();
-      }
-    };
-
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        closeLanguageMenu();
-      }
-    };
-
-    document.addEventListener('mousedown', handlePointerDown);
-    document.addEventListener('keydown', handleEscape);
-
-    return () => {
-      document.removeEventListener('mousedown', handlePointerDown);
-      document.removeEventListener('keydown', handleEscape);
-    };
-  }, [isLanguageMenuOpen]);
+  const headerClass = [
+    styles.header,
+    hidden ? styles.hidden : '',
+    scrolled ? styles.scrolled : '',
+    menuOpen ? styles.menuOpen : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <header className={`${styles.header} ${isHidden ? styles.headerHidden : ''}`}>
-      <div className={styles.inner}>
-        <Link href="/" className={styles.logoLink} onClick={closeMobileMenu}>
-          <Image
-            src="/images/logos/dp_logo_eng_navy.svg"
-            alt={t('logoAlt')}
-            width={156}
-            height={55}
-            className={styles.logo}
-            priority
-          />
-        </Link>
+    <>
+      <header className={headerClass}>
+        <div className={styles.inner}>
+          <Link href="/" className={styles.logo} aria-label={t('logoAlt')} onClick={closeMenu}>
+            <Image
+              src="/images/logos/dp_logo_eng_navy.webp"
+              alt="DIGITAL PRESSO"
+              width={600}
+              height={175}
+              sizes="160px"
+              preload
+            />
+          </Link>
 
-        {/* 데스크탑 / 태블릿 네비게이션 */}
-        <nav className={styles.desktopNav} aria-label={t('aria.mainNav')}>
-          <ul className={styles.navList}>
-            <li className={styles.productMenuItem} ref={productMenuRef}>
+          <nav className={styles.nav} aria-label={t('aria.mainNav')}>
+            <div
+              ref={productRef}
+              className={[
+                styles.navItem,
+                productOpen ? styles.open : '',
+                hoverSuppressed ? styles.noHover : '',
+              ]
+                .filter(Boolean)
+                .join(' ')}
+              onPointerEnter={() => setHoverSuppressed(false)}
+              onPointerLeave={() => setHoverSuppressed(false)}
+            >
               <button
                 type="button"
-                className={styles.navLink}
-                aria-expanded={isProductMenuOpen}
+                className={`${styles.navLink}${productActive ? ` ${styles.current}` : ''}`}
                 aria-haspopup="true"
-                onClick={() => setIsProductMenuOpen((prev) => !prev)}
+                aria-expanded={productOpen}
+                onClick={() => {
+                  setHoverSuppressed(false);
+                  setProductOpen((v) => !v);
+                }}
               >
                 {t('nav.product')}
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className={`${styles.productChevron} ${isProductMenuOpen ? styles.productChevronOpen : ''}`}
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M6 9L12 15L18 9"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                <ChevronIcon className={styles.chevron} />
               </button>
-              {isProductMenuOpen && (
-                <ul className={styles.productDropdown}>
-                  {productSubLinks.map(({ href, label, external }) => (
-                    <li key={label}>
-                      {external ? (
-                        <a
-                          href={href}
-                          className={styles.productDropdownLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={closeProductMenu}
-                        >
-                          {label}
-                        </a>
-                      ) : (
-                        <Link href={href} className={styles.productDropdownLink} onClick={closeProductMenu}>
-                          {label}
-                        </Link>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-            {navLinks.map(({ label, href }) => (
-              <li key={href}>
-                <Link href={href} className={styles.navLink}>
+              <div className={styles.dropdown} role="menu">
+                {productLinks.map(({ href, label, desc }) => {
+                  const active = isActive(pathname, href);
+                  return (
+                    <Link
+                      key={href}
+                      href={href}
+                      role="menuitem"
+                      className={active ? styles.current : undefined}
+                      aria-current={active ? 'page' : undefined}
+                      onClick={() => setProductOpen(false)}
+                    >
+                      <b>{label}</b>
+                      <span>{desc}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+            {navLinks.map(({ href, label }) => {
+              const active = isActive(pathname, href);
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  className={`${styles.navLink}${active ? ` ${styles.current}` : ''}`}
+                  aria-current={active ? 'page' : undefined}
+                >
                   {label}
                 </Link>
-              </li>
-            ))}
-          </ul>
-          <Link href={CTA_HREF} className={styles.ctaButton} onClick={() => trackEvent('cta_click', { location: 'header_desktop' })}>
-            {t('cta')}
-          </Link>
-          <div className={styles.languageDropdown} ref={languageRef}>
-            <span className={styles.languageLabel}>{t('language.label')}</span>
-            <button
-              type="button"
-              className={styles.languageButton}
-              aria-expanded={isLanguageMenuOpen}
-              aria-controls={dropdownId}
-              aria-haspopup="listbox"
-              aria-label={t('language.aria.button')}
-              onClick={toggleLanguageMenu}
+              );
+            })}
+          </nav>
+
+          <div className={styles.actions}>
+            <Link
+              href={CTA_HREF}
+              className={styles.cta}
+              onClick={() => trackEvent('cta_click', { location: 'header_desktop' })}
             >
-              <span className={styles.languageButtonContent}>
-                <Image
-                  src={selectedLanguage.flagSrc}
-                  alt=""
-                  width={36}
-                  height={24}
-                  className={styles.languageFlag}
-                />
-                <span className={styles.languageCode}>{selectedLanguage.code}</span>
-              </span>
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className={`${styles.languageChevron} ${
-                  isLanguageMenuOpen ? styles.languageChevronOpen : ''
-                }`}
-                aria-hidden="true"
-              >
-                <path
-                  d="M6 9L12 15L18 9"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
-
-            {isLanguageMenuOpen && (
-              <ul
-                id={dropdownId}
-                className={styles.languageList}
-                role="listbox"
-                aria-label={t('language.aria.list')}
-              >
-                {languageOptions.map((item) => (
-                  <li key={item.locale}>
-                    <button
-                      type="button"
-                      className={`${styles.languageOption} ${
-                        item.locale === locale ? styles.languageOptionActive : ''
-                      }`}
-                      role="option"
-                      aria-selected={item.locale === locale}
-                      onClick={() => handleLocaleChange(item.locale)}
-                    >
-                      <Image
-                        src={item.flagSrc}
-                        alt=""
-                        width={36}
-                        height={24}
-                        className={styles.languageFlag}
-                      />
-                      <span className={styles.languageCode}>{item.code}</span>
-                      <span className={styles.srOnly}>{item.name}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </nav>
-
-        {/* 태블릿·모바일: CTA + 햄버거 */}
-        <div className={styles.mobileActions}>
-          <Link href={CTA_HREF} className={styles.mobileCtaInline} onClick={() => { closeMobileMenu(); trackEvent('cta_click', { location: 'header_mobile' }); }}>
-            {t('cta')}
-          </Link>
-          <button
-            className={styles.hamburger}
-            onClick={toggleMobileMenu}
-            aria-label={isMobileMenuOpen ? t('aria.menuClose') : t('aria.menuOpen')}
-            aria-expanded={isMobileMenuOpen}
-            aria-controls="mobile-menu"
-          >
-            {isMobileMenuOpen ? (
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <path
-                  d="M18 6L6 18M6 6L18 18"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            ) : (
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <path
-                  d="M3 12H21M3 6H21M3 18H21"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            )}
-          </button>
-        </div>
-      </div>
-
-      {/* 모바일 드롭다운 메뉴 */}
-      {isMobileMenuOpen && (
-        <nav
-          id="mobile-menu"
-          className={styles.mobileNav}
-          aria-label={t('aria.mobileNav')}
-        >
-          <div className={styles.mobileMenuContent}>
-            <ul className={styles.mobileNavList}>
-              <li>
-                <button
-                  type="button"
-                  className={styles.mobileNavLink}
-                  onClick={() => setIsMobileProductOpen((prev) => !prev)}
-                  aria-expanded={isMobileProductOpen}
-                >
-                  {t('nav.product')}
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    className={`${styles.productChevron} ${isMobileProductOpen ? styles.productChevronOpen : ''}`}
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M6 9L12 15L18 9"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </button>
-                {isMobileProductOpen && (
-                  <ul className={styles.mobileProductSubList}>
-                    {productSubLinks.map(({ href, label, external }) => (
-                      <li key={label}>
-                        {external ? (
-                          <a
-                            href={href}
-                            className={styles.mobileProductSubLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={closeMobileMenu}
-                          >
-                            {label}
-                          </a>
-                        ) : (
-                          <Link href={href} className={styles.mobileProductSubLink} onClick={closeMobileMenu}>
-                            {label}
-                          </Link>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-              {navLinks.map(({ label, href }) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    className={styles.mobileNavLink}
-                    onClick={closeMobileMenu}
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <div className={styles.mobileLanguageDropdown} ref={languageRef}>
-              <span className={styles.mobileLanguageLabel}>{t('language.label')}</span>
+              {t('cta')}
+            </Link>
+            <div ref={langRef} className={`${styles.lang}${langOpen ? ` ${styles.open}` : ''}`}>
               <button
                 type="button"
-                className={styles.mobileLanguageButton}
-                aria-expanded={isLanguageMenuOpen}
+                className={styles.langButton}
+                data-label={t('language.label')}
                 aria-haspopup="listbox"
+                aria-expanded={langOpen}
                 aria-label={t('language.aria.button')}
-                onClick={toggleLanguageMenu}
+                onClick={() => setLangOpen((v) => !v)}
               >
-                <span className={styles.languageButtonContent}>
-                  <Image
-                    src={selectedLanguage.flagSrc}
-                    alt=""
-                    width={36}
-                    height={24}
-                    className={styles.languageFlag}
-                  />
-                  <span className={styles.languageCode}>{selectedLanguage.code}</span>
-                </span>
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className={`${styles.languageChevron} ${
-                    isLanguageMenuOpen ? styles.languageChevronOpen : ''
-                  }`}
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M6 9L12 15L18 9"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                <Flag locale={locale} className={styles.flag} />
+                <span>{t(`language.short.${locale}`)}</span>
+                <ChevronIcon className={styles.chevron} />
               </button>
-
-              {isLanguageMenuOpen && (
-                <ul
-                  className={styles.mobileLanguageList}
-                  role="listbox"
-                  aria-label={t('language.aria.list')}
-                >
-                  {languageOptions.map((item) => (
-                    <li key={item.locale}>
-                      <button
-                        type="button"
-                        className={`${styles.languageOption} ${
-                          item.locale === locale ? styles.languageOptionActive : ''
-                        }`}
-                        role="option"
-                        aria-selected={item.locale === locale}
-                        onClick={() => handleLocaleChange(item.locale)}
-                      >
-                        <Image
-                          src={item.flagSrc}
-                          alt=""
-                          width={36}
-                          height={24}
-                          className={styles.languageFlag}
-                        />
-                        <span className={styles.languageCode}>{item.code}</span>
-                        <span className={styles.srOnly}>{item.name}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <div className={styles.langMenu} role="listbox" aria-label={t('language.aria.list')}>
+                {routing.locales.map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    role="option"
+                    aria-selected={item === locale}
+                    lang={item}
+                    onClick={() => changeLocale(item)}
+                  >
+                    <Flag locale={item} className={styles.flag} />
+                    {NATIVE_LANGUAGE_NAMES[item]}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
-        </nav>
-      )}
-    </header>
+
+          <button
+            type="button"
+            className={styles.burger}
+            aria-label={menuOpen ? t('aria.menuClose') : t('aria.menuOpen')}
+            aria-expanded={menuOpen}
+            aria-controls={DRAWER_ID}
+            onClick={toggleMenu}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
+      </header>
+
+      {/* Sibling of <header>: its backdrop-filter would otherwise become the
+          containing block of this fixed drawer. */}
+      <nav
+        id={DRAWER_ID}
+        className={`${styles.drawer}${menuOpen ? ` ${styles.drawerOpen}` : ''}`}
+        aria-label={t('aria.mobileNav')}
+        aria-hidden={!menuOpen}
+        inert={!menuOpen}
+      >
+        <details className={styles.drawerGroup} open={productActive || undefined}>
+          <summary>
+            {t('nav.product')}
+            <ChevronIcon className={styles.chevron} />
+          </summary>
+          {productLinks.map(({ href, label }) => (
+            <Link key={href} href={href} onClick={closeMenu}>
+              {label}
+            </Link>
+          ))}
+        </details>
+        {navLinks.map(({ href, label }) => (
+          <Link key={href} href={href} onClick={closeMenu}>
+            {label}
+          </Link>
+        ))}
+        <div className={styles.drawerLang} role="listbox" aria-label={t('language.aria.list')}>
+          {routing.locales.map((item) => (
+            <button
+              key={item}
+              type="button"
+              role="option"
+              aria-selected={item === locale}
+              onClick={() => changeLocale(item)}
+            >
+              {t(`language.short.${item}`)}
+            </button>
+          ))}
+        </div>
+        <Link
+          href={CTA_HREF}
+          className={styles.drawerCta}
+          onClick={() => {
+            closeMenu();
+            trackEvent('cta_click', { location: 'header_mobile' });
+          }}
+        >
+          {t('cta')}
+        </Link>
+      </nav>
+    </>
   );
 }

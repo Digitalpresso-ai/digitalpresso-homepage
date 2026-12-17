@@ -12,6 +12,8 @@ const LOCALES: AppLocale[] = ['ko', 'en', 'ja', 'zh'];
 
 const STATIC_PATHS = [
   '/',
+  '/products/construction',
+  '/products/manufacturing',
   '/about-us',
   '/references',
   '/news',

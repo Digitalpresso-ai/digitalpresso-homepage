@@ -1,0 +1,112 @@
+/* 문의하기 panel — ported from the reference HTML (".ct"). */
+
+.section {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  background: #050b16;
+  color: #fff;
+  isolation: isolate;
+  margin-bottom: var(--gut);
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 11, 22, 0.82) 0%, rgba(5, 11, 22, 0.45) 45%, rgba(5, 11, 22, 0.3) 100%),
+    radial-gradient(40% 60% at 85% 100%, rgba(47, 123, 255, 0.28), transparent 70%);
+}
+
+.bgImg {
+  object-fit: cover;
+  object-position: 60% center;
+  transform: scale(1.06);
+  transition: transform 2.4s var(--ease);
+}
+
+[data-loaded] .bgImg {
+  transform: scale(1);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 5vw, 96px);
+  align-items: center;
+  padding: clamp(64px, 6vw, 112px) var(--pad);
+  max-width: 1720px;
+  margin: 0 auto;
+}
+
+.grid > div:first-child > .chip {
+  font-size: clamp(14px, 0.95vw, 18px);
+}
+
+.grid .title {
+  margin-top: clamp(20px, 1.6vw, 30px);
+}
+
+.lead {
+  margin: clamp(18px, 1.4vw, 26px) 0 0;
+  font-size: clamp(17px, 1.35vw, 26px);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: -0.02em;
+}
+
+.meta {
+  list-style: none;
+  margin: clamp(36px, 3.4vw, 64px) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.meta li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(15px, 1.05vw, 20px);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.metaIcon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  color: var(--blue-l);
+}
+
+.meta a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .bg::after {
+    background: linear-gradient(180deg, rgba(5, 11, 22, 0.8) 0%, rgba(5, 11, 22, 0.55) 40%, rgba(5, 11, 22, 0.7) 100%);
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    padding: 48px 16px;
+  }
+
+  .lead br {
+    display: none;
+  }
+}

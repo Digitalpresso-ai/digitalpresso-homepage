@@ -1,0 +1,17 @@
+.content {
+  padding-bottom: 80px;
+}
+
+.bar {
+  scroll-margin-top: 24px;
+}
+
+.pager {
+  margin-top: 48px;
+}
+
+@media (max-width: 1279px) {
+  .content {
+    padding-bottom: 64px;
+  }
+}

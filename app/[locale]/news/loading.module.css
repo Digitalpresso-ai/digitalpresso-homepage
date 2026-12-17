@@ -25,8 +25,13 @@
 
 /* ─── Hero skeleton ────────────────────────────────────── */
 .hero {
-  padding: 80px 64px;
-  border-radius: 0;
+  /* Matches the rounded hero panel (24px frame gap, 28px radius). */
+  margin: 24px 24px 0;
+  min-height: clamp(420px, 31.25vw, 600px);
+  padding: 80px clamp(40px, 5vw, 96px);
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
 }
 
 .heroInner {
@@ -122,7 +127,10 @@
 /* ─── Tablet (800px – 1279px) ───────────────────────────── */
 @media (min-width: 800px) and (max-width: 1279px) {
   .hero {
+    margin: 16px 16px 0;
+    min-height: 420px;
     padding: 64px 40px;
+    border-radius: 24px;
   }
 
   .filterBar {
@@ -141,7 +149,10 @@
 /* ─── Mobile (≤ 799px) ──────────────────────────────────── */
 @media (max-width: 799px) {
   .hero {
+    margin: 12px 12px 0;
+    min-height: 360px;
     padding: 48px 20px;
+    border-radius: 20px;
   }
 
   .filterBar {
