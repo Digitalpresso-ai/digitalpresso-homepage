@@ -5,29 +5,23 @@
       "nav": {
         "product": "Product",
         "aboutUs": "About Us",
-        "references": "References",
         "news": "News",
         "blog": "Blog",
         "productSub": {
-          "renameDP": "RenameDP",
-          "sigongtalk": "Sigongtalk",
-          "renameDX": "RenameDX"
+          "renameDP": "Rename DP",
+          "renameDPDesc": "Construction field record automation",
+          "renameDX": "Rename DX",
+          "renameDXDesc": "Manufacturing records & standardization"
         }
       },
       "cta": "Contact Us",
       "language": {
         "label": "Language",
-        "options": {
-          "ko": "Korean",
-          "ja": "Japanese",
-          "en": "English",
-          "zh": "Chinese"
-        },
         "short": {
           "ko": "KR",
+          "en": "EN",
           "ja": "JP",
-          "en": "ENG",
-          "zh": "CHN"
+          "zh": "CN"
         },
         "aria": {
           "button": "Select language",
@@ -43,1275 +37,45 @@
     },
     "footer": {
       "logoAlt": "digitalPresso logo",
-      "copyright": "Copyright ⓒ 2025 Digitalpresso All rights reserved.",
+      "copyright": "Copyright ⓒ 2025 <br></br>Digitalpresso <br></br>All rights reserved.",
       "aria": {
-        "nav": "Footer navigation"
+        "nav": "Footer navigation",
+        "social": "Social channels",
+        "mail": "Email",
+        "youtube": "YouTube",
+        "linkedin": "LinkedIn"
       },
-      "nav": {
+      "hq": {
+        "title": "Headquarters",
+        "addressLabel": "Add.",
+        "address": "815 Daewangpangyo-ro, Sujeong-gu, Seongnam-si, Gyeonggi-do, Korea",
+        "mailLabel": "Mail."
+      },
+      "service": {
+        "title": "Services",
+        "renameDP": "Rename DP",
+        "renameDX": "Rename DX",
+        "sigongtalk": "Sigongtalk"
+      },
+      "shortcuts": {
+        "title": "Quick links",
+        "home": "Home",
         "aboutUs": "About Us",
-        "references": "References",
         "news": "News",
+        "blog": "Blog",
         "termsOfService": "Terms of Service",
         "privacyPolicy": "Privacy Policy"
-      }
+      },
+      "contact": "Contact Us"
+    },
+    "pager": {
+      "label": "Pages",
+      "prev": "Previous page",
+      "next": "Next page"
     }
   },
   "home": {
-    "hero": {
-      "logoAlt": "RENAME DP logo",
-      "headingRow1": ": Win back the",
-      "headingRow2Lead": "",
-      "headingRow2Accent": "build time",
-      "headingRow2Tail": " lost in records.",
-      "body": "We remove repetitive manual work from photos to reports,\nclearing bottlenecks and shortening your schedule.",
-      "cta": "Contact Us",
-      "shots": {
-        "glassesAlt": "Smart glasses capturing and auto-tagging a rebar inspection photo from a single voice command",
-        "detectionAlt": "AI detecting column rebar, slab rebar and sleeves in a site photo and logging them with location and category",
-        "reportAlt": "A daily work report generated automatically from site records in RENAME DP"
-      }
-    },
-    "heroCarousel": {
-      "label": "Latest news",
-      "prevSlide": "Previous slide",
-      "nextSlide": "Next slide",
-      "slides": {
-        "didimdol": {
-          "row1Plain": "2026",
-          "row1Accent": "Startup Growth Technology Development Program",
-          "row2Accent1": "(Didimdol)",
-          "row2Plain": "Phase 3 Plan",
-          "row2Gold": "Selected",
-          "subtext": "Even with gloves on, even where connectivity drops on site —\nwe're building AI that records by voice alone.",
-          "logoAlt": "TIPA Korea Technology and Information Promotion Agency for SMEs · digitalPresso",
-          "button": "Learn more"
-        },
-        "gmep": {
-          "row1Plain": "2026",
-          "row1Accent": "Global Accelerating Program",
-          "row2Accent1": "(GMEP)",
-          "row2Gold": "Selected",
-          "subtext": "Through an accelerating program led by KAIA,\nwe're knocking on the door of European construction sites.",
-          "logoAlt": "KAIA Korea Agency for Infrastructure Technology Advancement · digitalPresso",
-          "button": "Learn more"
-        }
-      }
-    },
-    "impact": {
-      "heading": "Standardized evidence data builds <accent>operational trust</accent>,<br></br>and systemizes <accent>post-verification and dispute response</accent>.",
-      "cards": {
-        "reportTime": {
-          "title": "Reporting time reduction",
-          "value": "70",
-          "suffix": "%",
-          "description": "Automating paperwork frees the field to focus on quality control"
-        },
-        "disputeLeadTime": {
-          "title": "Dispute response lead time cut",
-          "value": "80",
-          "suffix": "%",
-          "description": "Structured evidence data enables fast, clear accountability"
-        },
-        "fastOnboarding": {
-          "title": "Ultra-fast field onboarding",
-          "value": "1",
-          "suffix": "day",
-          "description": "A messenger/photo-album-style UX minimizes the learning curve"
-        }
-      }
-    },
-    "product": {
-      "features": {
-        "0": {
-          "subtitle": "Preventing serious industrial accidents",
-          "title": "Safety Inspection Checklist",
-          "body1": "Pre-inspect key hazards on each site to prevent serious accidents.",
-          "body2": "Risk assessment records are managed with digital signatures for legal proof, and the process for reporting and responding to hazards is streamlined.",
-          "imageAlt": "Safety inspection checklist feature screen"
-        },
-        "1": {
-          "subtitle": "Track construction and defect records on drawings",
-          "title": "Project Management",
-          "body1": "Review and update detailed task records and photo logs, and systematically manage photo information by structure.",
-          "body2": "Real-time drawing access lets you view construction records and defect repair history at a glance.",
-          "imageAlt": "Drawing-based project management feature screen"
-        }
-      }
-    },
-    "news": {
-      "headingPart1": "Field Digital Transformation",
-      "headingPart2a": " is no longer ",
-      "headingPart2b": "an option but ",
-      "headingPart3": "a survival strategy",
-      "headingPart4": ".",
-      "subHeadingPart1": "The challenge is ",
-      "subHeadingPart2": "resources for regulatory response",
-      "subHeadingPart3": ".",
-      "bodyLine1": "With tighter regulations and mandatory video recording and monitoring, sites now need far more documentation and response work.",
-      "bodyLine2": "RENAME DP organizes photos, videos, and records generated in the field so teams can manage regulatory and reporting information at a glance.",
-      "bodyLine3": "This reduces repetitive tasks and helps teams focus on project flow and critical information.",
-      "cards": {
-        "0": {
-          "title": "Construction sites over KRW 10 billion face mandatory video recording... who bears the cost?",
-          "date": "2023.03",
-          "imageAlt": "Apartment construction site under development"
-        },
-        "1": {
-          "title": "MOLIT pushes mandatory construction site video recording and monitoring framework",
-          "date": "2024.04",
-          "imageAlt": "Construction site being filmed by a camera"
-        },
-        "2": {
-          "title": "Lee administration tightens industrial safety regulations... construction sector on alert",
-          "date": "2025.08",
-          "imageAlt": "Construction site with a warning sign for fall hazards"
-        }
-      }
-    },
-    "upload": {
-      "subtitle": "Record work items by process step",
-      "title": "Process-based Capture & Upload",
-      "body1": "Capture photos and details along each process flow to systematically manage construction status and quality.",
-      "body2": "Quickly identify and respond when defects occur in a specific process step.",
-      "imageAlt": "App screen showing process-based capture and upload"
-    },
-    "defect": {
-      "subtitle": "Resolving defect disputes with transparency",
-      "title": "Defect Repair Request Management",
-      "body1": "Transparent defect records based on location and time metadata prevent substandard construction at its source.",
-      "body2": "VLM reads text and field information in photos in real time and converts it into data, shortening the process of drafting defect repair reports.",
-      "imageAlt": "App screen showing defect repair request management"
-    },
-    "messenger": {
-      "subtitle": "Automatically organizing on-site conversations",
-      "title": "AI Messenger",
-      "body1": "Record and share TBM content and key updates for each process directly from the field.",
-      "body2": "Field conversations are automatically organized and delivered in a daily report format.",
-      "imageAlt": "AI messenger SigongTalk app screen capture",
-      "logoAlt": "SigongTalk"
-    },
-    "dashboard": {
-      "subtitle": "A complete view of project status",
-      "title": "Cash Flow & Schedule",
-      "body1": "Visualize cash flow based on project document data to support decision-making.",
-      "body2": "A structured schedule centered on trade and process work lets you see major milestones and remaining tasks at a glance.",
-      "imageAlt": "Cash flow and schedule screen capture"
-    },
-    "blueprint": {
-      "subtitle": "Browse site information by location",
-      "title": "Project Drawing Management",
-      "body1": "Track drawing versions and revisions, and send location-tagged construction records, defect updates, and messages.",
-      "body2": "Project drawing management that integrates region-based marker navigation with simple lookup.",
-      "imageAlt": "Project drawing management screen capture"
-    },
-    "documents": {
-      "subtitle": "Fill in without tedious manual entry",
-      "title": "Project Document Management",
-      "body1": "Systematically manage critical documents such as construction ledgers and progress invoices.",
-      "body2": "Automate document-based data entry with AI to maximize the efficiency and accuracy of paperwork.",
-      "imageAlt": "Project document management screen"
-    },
-    "workReports": {
-      "subtitle": "Automatically generated from collected data",
-      "title": "Auto-generated Daily Work Reports",
-      "body1": "AI analyzes accumulated data and automatically completes reports.",
-      "body2": "Users can customize content and formats by setting fields directly or attaching files.",
-      "imageAlt": "Auto-generated daily work report screen capture"
-    },
-    "contactSection": {
-      "headingLine1": "Consulting for RENAME DP adoption,",
-      "headingLine2": "contact us now",
-      "cta": "Contact Us Now",
-      "imageAlt": "RENAME DP app mockup"
-    },
-    "partners": {
-      "label": "Partners and affiliations",
-      "names": {
-        "kaia": "KAIA",
-        "kict": "KICT",
-        "nvidia": "NVIDIA Inception Program",
-        "kova": "Korea Venture Business Association",
-        "kosme": "KOSME",
-        "betahaus": "betahaus",
-        "vertical": "vertical",
-        "corporation": "Korea Industrial Complex Corporation"
-      }
-    },
-    "problem": {
-      "headingLine1": "The later field records arrive,",
-      "headingHighlight": "situation awareness and safety response",
-      "headingLine2Post": " fall behind with them.",
-      "steps": [
-        [
-          "Issue occurs",
-          "Work or inspection issue arises"
-        ],
-        [
-          "Records scatter",
-          "Paper, Excel, photos, messengers"
-        ],
-        [
-          "Late collation",
-          "Manual cleanup after hours"
-        ],
-        [
-          "Delayed response",
-          "Slow awareness and evidence"
-        ]
-      ],
-      "cards": [
-        {
-          "title": "Scattered data",
-          "desc": "Records spread across tools, so field status is understood too late.",
-          "bullets": [
-            "Checklists, reports, and photos split across paper/Excel/messengers",
-            "No real-time sharing between site and head office",
-            "Evidence re-collected after an incident"
-          ],
-          "imageAlt": "A site manager entering records from stacks of paper documents in an office"
-        },
-        {
-          "title": "Hands-free bottleneck",
-          "desc": "When input is blocked, records are delayed and missed.",
-          "bullets": [
-            "Phone input is impractical in helmets or at height",
-            "Underground and tunnel dead zones limit use",
-            "Fewer reports leads to gaps and higher incident risk"
-          ],
-          "imageAlt": "A worker checking records on a phone at a tunnel construction site"
-        }
-      ]
-    },
-    "platform": {
-      "h1a": "It ",
-      "h1b": "sees, hears, and understands",
-      "h2a": "the site, then ",
-      "h2b": "completes the records",
-      "h2c": " and work for you.",
-      "left": {
-        "title": "Field touchpoints",
-        "desc": "Hands-free capture of field data",
-        "devices": [
-          {
-            "label": "Smart glasses",
-            "alt": "Smart glasses device"
-          },
-          {
-            "label": "Mobile device",
-            "alt": "Mobile device"
-          }
-        ],
-        "items": [
-          "Worker voice, site conversation",
-          "Photos, video, CCTV",
-          "Drawings, BOQ, checklists",
-          "Work location, time, owner",
-          "Construction and defect history"
-        ]
-      },
-      "center": {
-        "suffix": "Field AI",
-        "logoAlt": "RENAME DP logo",
-        "flow": "Recognize data → judge site context → run work functions",
-        "cards": [
-          {
-            "title": "On-device AI",
-            "desc": "Interprets voice on-device\nWorks offline, unstable connectivity"
-          },
-          {
-            "title": "VLM · OCR",
-            "desc": "Reads photos, drawings, documents\nStructures equipment, trade, hazard, action"
-          },
-          {
-            "title": "AI copilot",
-            "desc": "Analyzes regulations, drawings, records\nSuggests content, supports decisions"
-          }
-        ]
-      },
-      "right": {
-        "title": "Automation and integration",
-        "groups": [
-          {
-            "title": "Document automation",
-            "items": [
-              "Automated daily work logs",
-              "Construction and defect records",
-              "Safety inspections and risk checks",
-              "Preparation and evidence reports",
-              "Supervision logs and approvals"
-            ]
-          },
-          {
-            "title": "Field operations",
-            "items": [
-              "Schedule, workforce, safety dashboards",
-              "Hazard and omission alerts",
-              "Drawing-anchored history",
-              "Real-time sharing with partners",
-              "ERP and system integration",
-              "Evidence for audits, disputes"
-            ]
-          }
-        ]
-      }
-    },
-    "blueprintDemo": {
-      "title": "Project drawing management",
-      "desc": "Drawing versions and change tracking, plus location-tagged construction records, defect handling, and messaging in one place.",
-      "steps": [
-        {
-          "name": "Change history",
-          "desc": "Version tracking keeps everyone on the same drawing"
-        },
-        {
-          "name": "Location tags",
-          "desc": "Location-based records and defect-repair requests"
-        },
-        {
-          "name": "Page markers",
-          "desc": "Jump straight to the page for that area"
-        }
-      ],
-      "ui": {
-        "breadcrumb": [
-          "Projects",
-          "Project management",
-          "Drawings"
-        ],
-        "projectName": "DP Apartment Building 101",
-        "status": "Active",
-        "manageBtn": "Manage",
-        "versionBtn": "Versions",
-        "listTitle": "Tags and markers",
-        "tabTag": "Location tags",
-        "tabMarker": "Page markers",
-        "searchPlaceholder": "Search tag names",
-        "fileName": "101_typical-floor_structural-plan.pdf",
-        "infoLabel": "View drawing info",
-        "nav": [
-          "Home",
-          "Projects",
-          "Safety",
-          "Org"
-        ],
-        "projectMenu": "Project management",
-        "logout": "Log out",
-        "pages": [
-          "Basement 1 plan",
-          "Level 1 plan",
-          "Level 3 typical plan"
-        ],
-        "blueprintAlt": "Typical floor structural plan for Building 101",
-        "searchMarkerPlaceholder": "Search marker names",
-        "startHint": "Try clicking a location tag."
-      },
-      "modal": {
-        "title": "Drawing info",
-        "nameLabel": "File name",
-        "timeLabel": "Activated",
-        "reasonLabel": "Reason",
-        "reason": "Reflects the revised wall layout on the level 3 typical floor (structural change approval 2026-118)",
-        "confirm": "OK",
-        "close": "Close",
-        "time": "2026-05-31 11:38"
-      },
-      "tags": [
-        {
-          "name": "Unit 903 bathroom",
-          "page": "Level 3 typical plan"
-        },
-        {
-          "name": "Unit 901 living room",
-          "page": "Level 3 typical plan"
-        },
-        {
-          "name": "Unit 902 kitchen",
-          "page": "Level 3 typical plan"
-        }
-      ],
-      "tagCard": {
-        "addedBy": "Added by",
-        "author": "J. Hong",
-        "record": "Construction record",
-        "repair": "Repair request",
-        "trade": "View trades"
-      },
-      "markerCard": {
-        "move": "Go to ‘{page}’"
-      },
-      "markers": [
-        {
-          "name": "Stair core detail, Block A",
-          "target": "Level 1 plan"
-        },
-        {
-          "name": "Machine room enlarged detail",
-          "target": "Basement 1 plan"
-        }
-      ]
-    },
-    "safetyDemo": {
-      "title": "Safety inspection checklist",
-      "desc": "Inspect hazards and raise transparency with electronic signatures and real-time photos.",
-      "steps": [
-        {
-          "name": "Item checks",
-          "desc": "Results structured as pass / fail / not applicable"
-        },
-        {
-          "name": "Field photos",
-          "desc": "Real-time capture for verifiable evidence"
-        },
-        {
-          "name": "Electronic signature",
-          "desc": "Signature history strengthens accountability"
-        }
-      ],
-      "ui": {
-        "breadcrumb": [
-          "Projects",
-          "Project management",
-          "Assigned inspections",
-          "New inspection"
-        ],
-        "sub": "Add a safety inspection assignment.",
-        "name": "Week 1 February daily inspection (L3 frame)",
-        "status": "Assigned",
-        "cancel": "Cancel",
-        "register": "Register inspection",
-        "infoTitle": "Assignment details",
-        "formLabel": "Inspection form",
-        "formValue": "Daily safety checklist (frame work)",
-        "assignLabel": "Assigned",
-        "assignValue": "2026-08-14",
-        "writeTitle": "Inspection entry",
-        "writeDesc": "Review each item and select the matching result.",
-        "photo": "Attach photo",
-        "detailLabel": "Details",
-        "detailPlaceholder": "Enter details.",
-        "actionLabel": "Action taken",
-        "actionPlaceholder": "Enter the action taken.",
-        "hint": "Attach a photo to have the content written for you.",
-        "nav": [
-          "Home",
-          "Projects",
-          "Safety",
-          "Org"
-        ],
-        "projectMenu": "Project management",
-        "logout": "Log out",
-        "startHint": "Try choosing an inspection result."
-      },
-      "options": [
-        "Pass",
-        "Fail",
-        "N/A"
-      ],
-      "groups": [
-        {
-          "title": "Personal protective equipment",
-          "items": [
-            "Helmet, safety boots, and harness worn",
-            "Toolbox meeting completed for new workers"
-          ]
-        },
-        {
-          "title": "Work at height and fall prevention",
-          "items": [
-            "Working platforms and guardrails properly installed",
-            "Openings and edges covered and protected"
-          ]
-        }
-      ],
-      "upload": {
-        "crumb": "Attach photo",
-        "title": "Attach inspection photos",
-        "desc": "Attach evidence photos for the selected item.",
-        "itemLabel": "Inspection item",
-        "dropText": "Drag files here, or choose them directly.",
-        "formats": "(Supported: pdf, jpg)",
-        "pick": "Choose file",
-        "files": [
-          "site-record-photo.jpg",
-          "site-record-photo.jpg"
-        ],
-        "cancel": "Cancel",
-        "confirm": "OK"
-      },
-      "ai": {
-        "askTitle": "Fill in the details and action automatically?",
-        "askDesc": "AI can write the details and action from the photos. Anything you already entered will be replaced.",
-        "manual": "Enter manually",
-        "auto": "Write with AI",
-        "loadingTitle": "Writing content…",
-        "loadingDesc": "AI is filling in the inspection content…\nThis will only take a moment.",
-        "detail": "On the east opening of the level 3 frame, the top guardrail has come loose and the toe board is missing. Parts of the working platform are also poorly fixed.",
-        "action": "Work in the area was suspended; the top guardrail was reinstalled and the toe board reinforced. All platform fixings were inspected and re-secured."
-      },
-      "sign": {
-        "title": "Register this inspection entry.",
-        "desc": "Content cannot be edited after signing. Review the entry, then sign to register it.",
-        "hint": "Tap here to sign.",
-        "resign": "Sign again",
-        "cancel": "Cancel",
-        "confirm": "OK"
-      }
-    },
-    "recordDemo": {
-      "title": "Construction records",
-      "desc": "Location and time metadata prevents undocumented work, and AI photo analysis drafts the record for you.",
-      "steps": [
-        {
-          "name": "On-site capture",
-          "desc": "Location and time recorded with every photo"
-        },
-        {
-          "name": "AI-written content",
-          "desc": "A record draft written from the photos (LLM)"
-        }
-      ],
-      "ui": {
-        "breadcrumb": [
-          "Projects",
-          "Project management",
-          "Drawings",
-          "Records",
-          "New record"
-        ],
-        "sub": "Add a construction record to the project.",
-        "path": [
-          "DP Apartment Building 101",
-          "Level 3, zone B-04",
-          "3F rebar placement"
-        ],
-        "stepNames": [
-          "Record photos",
-          "Record details"
-        ],
-        "photoTitle": "Record photos",
-        "photoDesc": "Choose the work type and upload the record photos.",
-        "stateLabel": "Work status",
-        "statePlaceholder": "Select a work type.",
-        "dropText": "Drag files here, or choose them directly.",
-        "formats": "(Supported: pdf, jpg)",
-        "pick": "Choose file",
-        "files": [
-          "site-record-photo.jpg",
-          "site-record-photo.jpg"
-        ],
-        "cancel": "Cancel",
-        "next": "Next",
-        "prev": "Back",
-        "add": "Add record",
-        "infoTitle": "Record details",
-        "infoDesc": "Enter the details for this record.",
-        "nav": [
-          "Home",
-          "Projects",
-          "Safety",
-          "Org"
-        ],
-        "projectMenu": "Project management",
-        "logout": "Log out",
-        "startHint": "Try choosing a work status."
-      },
-      "states": [
-        "Before work",
-        "In progress",
-        "Completed",
-        "Material delivery",
-        "Equipment on site"
-      ],
-      "fields": {
-        "name": "Record name",
-        "content": "Record content",
-        "note": "Notes",
-        "notePlaceholder": "Enter any notes.",
-        "item": "Material",
-        "equip": "Equipment",
-        "spec": "Spec",
-        "unit": "Unit",
-        "qty": "Quantity"
-      },
-      "loading": {
-        "title": "Writing record details…",
-        "desc": "AI is filling in the record details…\nThis will only take a moment."
-      },
-      "mock": [
-        {
-          "name": "3F B-04 pre-placement condition",
-          "content": "Checked floor cleaning and layout marking before slab rebar placement in zone B-04. Formwork level is sound and debris has been cleared."
-        },
-        {
-          "name": "3F B-04 rebar placement in progress",
-          "content": "Placing upper and lower slab rebar in zone B-04. Main bars HD13 @200 and distribution bars HD10 @250; spacer intervals verified."
-        },
-        {
-          "name": "3F B-04 rebar placement complete",
-          "content": "Slab rebar placement in zone B-04 is complete. 40mm cover confirmed; lap and development lengths inspected against the drawings."
-        },
-        {
-          "name": "3F slab ready-mix delivery",
-          "item": "Ready-mix concrete",
-          "spec": "25-24-150",
-          "unit": "m³",
-          "qty": "120"
-        },
-        {
-          "name": "3F concrete placement equipment",
-          "equip": "Concrete pump truck",
-          "spec": "02W",
-          "unit": "unit",
-          "qty": "1"
-        }
-      ]
-    },
-    "reportDemo": {
-      "title": "Automated daily work reports",
-      "desc": "AI analyses field records and uploaded documents to generate and fill in daily report entries, then routes them through a transparent approval flow.",
-      "steps": [
-        {
-          "name": "AI-generated drafts",
-          "desc": "Automatic analysis and extraction from accumulated field data"
-        },
-        {
-          "name": "Review and approval",
-          "desc": "Connected to your reporting and approval workflow"
-        }
-      ],
-      "ui": {
-        "nav": [
-          "Home",
-          "Projects",
-          "Safety",
-          "Organisation"
-        ],
-        "projectMenu": "Project management",
-        "logout": "Log out",
-        "breadcrumb": [
-          "Projects",
-          "Project management",
-          "Daily reports",
-          "New daily report"
-        ],
-        "sub": "Write and add a daily work report for the project.",
-        "tradeLabel": "Trade",
-        "tradePlaceholder": "Select a trade.",
-        "startHint": "Try selecting a trade.",
-        "nameLabel": "Report name",
-        "namePlaceholder": "Enter the report name.",
-        "nameHint": "Try entering a title.",
-        "reportName": "Daily report 2026-05-31",
-        "cancel": "Cancel",
-        "save": "Save draft",
-        "autoWrite": "AI auto-write",
-        "submit": "Submit report",
-        "signOwner": "Owner",
-        "signCheck": "Checked by",
-        "signOwnerName": "J. Lim",
-        "signCheckName": "G. Hong",
-        "dropText": "Upload a file to generate the daily report automatically.",
-        "formats": "(Supported: xlsx, docx, xls, doc, pdf, hwp, hwpx)",
-        "pick": "Choose file",
-        "addMaterial": "Add material",
-        "addEquip": "Add equipment"
-      },
-      "trades": [
-        "Broadcast and telecom electrical works",
-        "Information and communication works",
-        "Fire safety electrical works",
-        "Renewable and ancillary electrical works"
-      ],
-      "header": {
-        "project": "DP Smart Tower new construction",
-        "date": "2026.05.31",
-        "weather": "Rain, 29°C, 60% chance"
-      },
-      "sections": {
-        "work": "Work summary",
-        "labor": "Labour deployed",
-        "material": "Materials used",
-        "equip": "Equipment deployed",
-        "note": "Remarks"
-      },
-      "fields": {
-        "project": "Project",
-        "date": "Date",
-        "weather": "Weather",
-        "today": "Today's work",
-        "tomorrow": "Tomorrow's work",
-        "prev": "Previous",
-        "cur": "Today",
-        "total": "Cumulative",
-        "item": "Item",
-        "spec": "Spec",
-        "unit": "Unit",
-        "qty": "Quantity",
-        "equipName": "Equipment",
-        "equipWork": "Work performed",
-        "note": "Remarks"
-      },
-      "placeholders": {
-        "today": "Enter today's work.",
-        "tomorrow": "Enter tomorrow's work.",
-        "prev": "Enter previous headcount.",
-        "cur": "Enter today's headcount.",
-        "total": "Enter cumulative headcount.",
-        "item": "Enter the item name.",
-        "spec": "Enter the spec.",
-        "unit": "Enter the unit.",
-        "mPrev": "Enter previous quantity.",
-        "mCur": "Enter today's quantity.",
-        "mTotal": "Enter cumulative quantity.",
-        "equipName": "Enter the equipment name.",
-        "ePrev": "Enter previous count.",
-        "eCur": "Enter today's count.",
-        "eTotal": "Enter cumulative count.",
-        "equipWork": "Enter the work performed.",
-        "note": "Enter any remarks."
-      },
-      "confirm": {
-        "title": "AI daily report auto-write",
-        "desc": "AI will pull the field records for the selected date and trade and write the daily report automatically. Existing values will be overwritten and uploaded documents removed. Do you want to continue?",
-        "cancel": "Cancel",
-        "ok": "Confirm"
-      },
-      "loading": {
-        "title": "AI is writing...",
-        "desc": "AI is writing the daily work report...\nPlease wait a moment."
-      },
-      "mock": [
-        {
-          "today": "Ran RG-11 broadcast coaxial cable on level 8 and terminated the rack patch panels. Signal attenuation measured within spec.",
-          "tomorrow": "Continue coaxial cable runs in the sub-control room and terminate the broadcast panel.",
-          "labor": {
-            "prev": "12",
-            "cur": "14",
-            "total": "186"
-          },
-          "material": {
-            "item": "Coaxial cable RG-11",
-            "spec": "75Ω / 300 m reel",
-            "unit": "reel",
-            "prev": "6",
-            "cur": "4",
-            "total": "22"
-          },
-          "equip": {
-            "name": "Cable tray lift",
-            "spec": "3.5 m",
-            "prev": "1",
-            "cur": "1",
-            "total": "9",
-            "work": "Assisted cable pulling along ceiling trays"
-          },
-          "note": "Rooftop entry works deferred due to rain; indoor cabling only."
-        },
-        {
-          "today": "Completed Cat.6 UTP cabling and unit terminal box terminations on levels 5-7, with firestopping at conduit penetrations.",
-          "tomorrow": "UTP cabling on levels 8-10 and fibre fusion splicing in the MDF room.",
-          "labor": {
-            "prev": "9",
-            "cur": "11",
-            "total": "142"
-          },
-          "material": {
-            "item": "UTP Cat.6 cable",
-            "spec": "4P / 305 m box",
-            "unit": "box",
-            "prev": "8",
-            "cur": "6",
-            "total": "31"
-          },
-          "equip": {
-            "name": "Fibre fusion splicer",
-            "spec": "Core alignment",
-            "prev": "0",
-            "cur": "1",
-            "total": "4",
-            "work": "MDF fibre splice prep and loss measurement"
-          },
-          "note": "Two terminal box positions differed from the drawings and were adjusted after supervisor review."
-        },
-        {
-          "today": "Ran detector wiring and installed call point sets on basement level 1, with loop continuity testing against the panel.",
-          "tomorrow": "Smoke damper control wiring and emergency broadcast speakers on level 1.",
-          "labor": {
-            "prev": "7",
-            "cur": "8",
-            "total": "98"
-          },
-          "material": {
-            "item": "Heat-resistant HFIX cable",
-            "spec": "2.5 sq / 2C",
-            "unit": "reel",
-            "prev": "5",
-            "cur": "3",
-            "total": "18"
-          },
-          "equip": {
-            "name": "Elevated work platform",
-            "spec": "Electric 8 m",
-            "prev": "2",
-            "cur": "2",
-            "total": "16",
-            "work": "Ceiling detector wiring and mounting on B1"
-          },
-          "note": "Loop continuity test completed with the fire safety supervisor present; no defects found."
-        },
-        {
-          "today": "Installed rooftop PV mounting structures and ran string DC cabling. Open-circuit voltage measured per string.",
-          "tomorrow": "Inverter delivery and installation, combiner box wiring, and earth resistance testing.",
-          "labor": {
-            "prev": "6",
-            "cur": "9",
-            "total": "77"
-          },
-          "material": {
-            "item": "PV module",
-            "spec": "Monocrystalline 550 W",
-            "unit": "pcs",
-            "prev": "40",
-            "cur": "36",
-            "total": "212"
-          },
-          "equip": {
-            "name": "Cargo crane",
-            "spec": "5 t",
-            "prev": "1",
-            "cur": "1",
-            "total": "7",
-            "work": "Hoisting modules and mounting frames to the roof"
-          },
-          "note": "Hoisting paused for one hour in the afternoon due to sudden gusts, then resumed."
-        }
-      ]
-    },
-    "scheduleDemo": {
-      "title": "Schedule and cash-flow board",
-      "desc": "Visualise cash flow from your document data and manage the whole site at a glance with a trade / process / task schedule.",
-      "steps": [
-        {
-          "name": "Hierarchical scheduling",
-          "desc": "A schedule structured by trade, process and task"
-        },
-        {
-          "name": "Cash flow at a glance",
-          "desc": "Financial status as intuitive indicators"
-        },
-        {
-          "name": "One unified view",
-          "desc": "From notices through to outstanding work"
-        }
-      ],
-      "ui": {
-        "nav": [
-          "Home",
-          "Projects",
-          "Safety",
-          "Organisation"
-        ],
-        "menu": [
-          "Dashboard",
-          "Notifications",
-          "SigongTalk",
-          "To do",
-          "Attendance"
-        ],
-        "logout": "Log out",
-        "title": "Dashboard",
-        "sub": "Manage your organisation and project status at a glance.",
-        "projectLabel": "Select project",
-        "projectPlaceholder": "Select a project.",
-        "startHint": "Try selecting a project.",
-        "schedule": "Schedule",
-        "detail": "View details",
-        "back": "Back",
-        "fund": "Cash flow",
-        "empty": "No data to display.\nSelect a project first."
-      },
-      "projects": [
-        "DP Apartment Building 101"
-      ],
-      "attendance": {
-        "title": "Attendance",
-        "link": "Records",
-        "stamp": "2026-08-14 (Mon) 09:14:26",
-        "state": "Not clocked in",
-        "in": "Clock in",
-        "out": "Clock out",
-        "checkIn": "Clock in",
-        "checkOut": "Clock out"
-      },
-      "board": {
-        "title": "Notice board",
-        "link": "View all",
-        "empty": "No posts yet.",
-        "page": "1/1"
-      },
-      "detailView": {
-        "breadcrumb": [
-          "Projects",
-          "Project management",
-          "Schedule"
-        ],
-        "sub": "Review the project schedule.",
-        "status": "Active",
-        "print": "Print to PDF"
-      },
-      "table": {
-        "trade": "Trade",
-        "plan": "Schedule",
-        "start": "Start",
-        "end": "Due",
-        "days": "Days",
-        "months": [
-          "Jan",
-          "Feb",
-          "Mar",
-          "Apr",
-          "May"
-        ]
-      },
-      "rows": [
-        {
-          "trade": "Reinforced concrete",
-          "name": "B1F setting out",
-          "start": "2026/01/01",
-          "end": "2026/02/10",
-          "days": "41",
-          "task": "B1 setting out"
-        },
-        {
-          "trade": "",
-          "name": "B1F wall formwork",
-          "start": "2026/01/06",
-          "end": "2026/02/12",
-          "days": "38",
-          "task": "Wall formwork"
-        },
-        {
-          "trade": "",
-          "name": "3F rebar placement",
-          "start": "2026/01/22",
-          "end": "2026/02/20",
-          "days": "30",
-          "task": "3F slab rebar"
-        },
-        {
-          "trade": "",
-          "name": "Slab formwork",
-          "start": "2026/01/12",
-          "end": "2026/02/28",
-          "days": "48",
-          "task": "Slab formwork"
-        },
-        {
-          "trade": "",
-          "name": "Concrete pour",
-          "start": "2026/01/18",
-          "end": "2026/01/30",
-          "days": "13",
-          "task": "3F pour"
-        },
-        {
-          "trade": "Temporary works",
-          "name": "Temporary power",
-          "start": "2026/01/01",
-          "end": "2026/02/10",
-          "days": "41",
-          "task": "Power intake"
-        },
-        {
-          "trade": "",
-          "name": "Hoarding and safety",
-          "start": "2026/01/06",
-          "end": "2026/02/12",
-          "days": "38",
-          "task": "Panel install"
-        },
-        {
-          "trade": "Electrical works",
-          "name": "Feeder cabling",
-          "start": "2026/02/04",
-          "end": "2026/03/27",
-          "days": "52",
-          "task": "Feeder pulling"
-        },
-        {
-          "trade": "",
-          "name": "Unit conduit and wiring",
-          "start": "2026/02/18",
-          "end": "2026/04/02",
-          "days": "44",
-          "task": "Unit wiring"
-        },
-        {
-          "trade": "",
-          "name": "Substation delivery",
-          "start": "2026/03/12",
-          "end": "2026/04/16",
-          "days": "36",
-          "task": "Substation install"
-        },
-        {
-          "trade": "",
-          "name": "Earthing and lightning",
-          "start": "2026/03/04",
-          "end": "2026/04/30",
-          "days": "58",
-          "task": "Earthing works"
-        },
-        {
-          "trade": "Telecom works",
-          "name": "Building conduit",
-          "start": "2026/03/30",
-          "end": "2026/05/08",
-          "days": "40",
-          "task": "Conduit runs"
-        },
-        {
-          "trade": "",
-          "name": "MDF and terminal boxes",
-          "start": "2026/04/15",
-          "end": "2026/05/18",
-          "days": "34",
-          "task": "Terminal boxes"
-        },
-        {
-          "trade": "",
-          "name": "Fibre splicing",
-          "start": "2026/04/29",
-          "end": "2026/05/28",
-          "days": "30",
-          "task": "Fibre splicing"
-        }
-      ],
-      "charts": {
-        "billed": {
-          "title": "Billed to date and remaining",
-          "total": "Contract value: ₩10.0bn",
-          "billedLabel": "Billed: ₩5.84bn",
-          "restLabel": "Remaining: ₩4.16bn",
-          "billedPct": "58.4%",
-          "restPct": "41.6%"
-        },
-        "progress": {
-          "title": "Project progress",
-          "doneLabel": "Billed progress: 55%",
-          "planLabel": "Schedule progress: 40%"
-        },
-        "trend": {
-          "title": "Cumulative billing by period",
-          "contract": "Contract value: ₩10.0bn",
-          "axis": [
-            "2026.02.04",
-            "2026.03.02",
-            "2026.04.06",
-            "2026.05.01",
-            "2026.05.02"
-          ],
-          "values": [
-            12,
-            17,
-            22,
-            30,
-            36
-          ]
-        },
-        "cost": {
-          "title": "Progress against target cost",
-          "value": "66.36%",
-          "min": "0%",
-          "mid": "100%",
-          "max": "200%",
-          "rows": [
-            [
-              "Forecast construction cost",
-              "₩9.4bn"
-            ],
-            [
-              "Target cost at current progress",
-              "₩8.8bn"
-            ],
-            [
-              "Spent to date",
-              "₩5.84bn"
-            ],
-            [
-              "Current schedule progress",
-              "40%"
-            ]
-          ]
-        }
-      }
-    },
-    "copilot": {
-      "badge": "AI Copilot",
-      "title": "Regulations, drawings and field data in one place,\nsupporting both safety and daily work.",
-      "imageAlt": "Selecting a crack on a site drawing while AI presents similar cases, related regulations and a risk grade",
-      "stages": [
-        {
-          "stage": "Before work",
-          "title": "Safety preparation",
-          "points": [
-            "Drafts TBM and risk assessments",
-            "Surfaces the relevant standards and checks"
-          ]
-        },
-        {
-          "stage": "During work",
-          "title": "On-site decision support",
-          "points": [
-            "Looks up drawing locations and past history",
-            "Suggests likely causes and remedies"
-          ]
-        },
-        {
-          "stage": "After work",
-          "title": "Automated records and reports",
-          "points": [
-            "Drafts daily reports and field records",
-            "Generates reports and supporting documents"
-          ]
-        }
-      ],
-      "sourcesTitle": "The evidence behind every answer",
-      "sources": [
-        {
-          "title": "Official standards",
-          "desc": "Building code · safety standards ·\nstandard specifications"
-        },
-        {
-          "title": "Drawings and contracts",
-          "desc": "Drawings · bills of quantities · schedules"
-        },
-        {
-          "title": "Field records",
-          "desc": "Photos · voice notes ·\ndaily reports · defect history"
-        },
-        {
-          "title": "Past history",
-          "desc": "Construction · inspection ·\nremedial and approval records"
-        }
-      ]
-    },
-    "segments": {
-      "title": "Sites differ, but the problems of",
-      "titleAccent": "recording, inspection, reporting and evidence",
-      "titleTail": " are the same.",
-      "hub": {
-        "title": "Unified field records and documents",
-        "desc": "Photos · voice · drawings · checklists",
-        "flow": "Capture → organise by item →\nlink location and history → automate documents"
-      },
-      "left": [
-        {
-          "title": "Plant",
-          "desc": "Piping and equipment inspection"
-        },
-        {
-          "title": "Facility management",
-          "desc": "Defects · complaints · inspection history"
-        },
-        {
-          "title": "Fire safety and MEP",
-          "desc": "Statutory inspection reports"
-        },
-        {
-          "title": "Telecom",
-          "desc": "Base station and fibre inspection"
-        }
-      ],
-      "right": [
-        {
-          "title": "Building",
-          "desc": "Structure and finishing records"
-        },
-        {
-          "title": "Civil works",
-          "desc": "Road and bridge photo logs"
-        },
-        {
-          "title": "Safety and supervision",
-          "desc": "Checklists · inspection requests"
-        },
-        {
-          "title": "Public facilities",
-          "desc": "Landscape and playground inspection"
-        },
-        {
-          "title": "Energy",
-          "desc": "Solar and power equipment evidence"
-        }
-      ]
-    },
-    "results": {
-      "eyebrow": "Results",
-      "title": "Records are <accent>automated</accent>, reports are <accent>faster</accent>,<br></br>and risks are <accent>managed earlier</accent>",
-      "cards": {
-        "reportTime": {
-          "metric": "80%",
-          "text": "Less time spent writing records and reports"
-        },
-        "duplicateWork": {
-          "metric": "70%",
-          "text": "Less duplicate entry and manual cleanup"
-        },
-        "documentPrep": {
-          "metric": "60%",
-          "text": "Faster document and evidence preparation"
-        },
-        "sameDayDraft": {
-          "metric": "Same day",
-          "text": "Draft reports from field records"
-        }
-      }
-    },
-    "support": {
-      "title": "From <accent>site diagnosis to setup and training</accent>,<br></br>we help teams apply it quickly through <accent>dedicated step-by-step support</accent>.",
-      "steps": {
-        "diagnosis": {
-          "title": "Site diagnosis",
-          "subtitle": "Workflow and data analysis",
-          "desc": "Review current records and reports\nDefine scope and key goals",
-          "tag": "Scope defined"
-        },
-        "poc": {
-          "title": "PoC · scope",
-          "subtitle": "Validation with real data",
-          "desc": "Test automated photo and voice records\nConfirm rollout scope and schedule",
-          "tag": "Validated"
-        },
-        "setup": {
-          "title": "Setup",
-          "subtitle": "Site-specific configuration",
-          "desc": "Configure accounts, roles, and forms\nStructure drawings and existing data",
-          "tag": "One-time setup"
-        },
-        "training": {
-          "title": "Training · launch",
-          "subtitle": "User adoption support",
-          "desc": "Train admins, managers, and partners\nMonitor early operations and respond",
-          "tag": "Operations live"
-        }
-      }
-    },
     "ctaCards": {
-      "title": "Equip field experience with data.",
-      "subtitle": "Build a smarter jobsite with RENAME DP.",
-      "cards": {
-        "contact": {
-          "title": "Contact us",
-          "desc": "Discuss a rollout plan for your site",
-          "button": "Contact us"
-        },
-        "brochure": {
-          "title": "Download brochure",
-          "desc": "Get the service introduction",
-          "button": "Download"
-        }
-      },
       "brochureModal": {
         "title": "Request the service brochure",
         "desc": "Leave your email and our team will review your request and send you the service brochure.",
@@ -1336,244 +100,6 @@
           "privacyRequired": "Please agree to the collection and use of personal information."
         }
       }
-    },
-    "defectDemo": {
-      "title": "Defect repair requests",
-      "desc": "Location and time metadata makes the target unambiguous, and approval history is tracked for you.",
-      "steps": [
-        {
-          "name": "Defect location",
-          "desc": "Photo, location, and time pin down the target"
-        },
-        {
-          "name": "Approval process",
-          "desc": "Every approval step recorded automatically"
-        },
-        {
-          "name": "AI-written content",
-          "desc": "A request draft written from the defect photos"
-        }
-      ],
-      "ui": {
-        "breadcrumb": [
-          "Projects",
-          "Project management",
-          "Drawings",
-          "Repair requests",
-          "New request"
-        ],
-        "sub": "Add a defect repair request to the project.",
-        "path": [
-          "DP Apartment Building 101",
-          "Level 3, zone B-04",
-          "3F rebar placement"
-        ],
-        "stepNames": [
-          "Request\nphotos",
-          "Request\ndetails"
-        ],
-        "photoTitle": "Request photos",
-        "photoDesc": "Upload photos of the defect.",
-        "dropText": "Drag files here, or choose them directly.",
-        "formats": "(Supported: pdf, jpg)",
-        "pick": "Choose file",
-        "files": [
-          "defect-photo.jpg",
-          "defect-photo.jpg"
-        ],
-        "cancel": "Cancel",
-        "next": "Next",
-        "prev": "Back",
-        "add": "Add request",
-        "infoTitle": "Request details",
-        "infoDesc": "Enter the details for this request.",
-        "startHint": "Try clicking Choose file.",
-        "assignHint": "Try assigning an owner.",
-        "nav": [
-          "Home",
-          "Projects",
-          "Safety",
-          "Org"
-        ],
-        "projectMenu": "Project management",
-        "logout": "Log out"
-      },
-      "fields": {
-        "assign": "Assignee",
-        "assignPlaceholder": "Search for a person.",
-        "name": "Request name",
-        "type": "Defect type",
-        "content": "Request content",
-        "note": "Notes",
-        "notePlaceholder": "Enter any notes."
-      },
-      "people": [
-        {
-          "name": "J. Hong",
-          "email": "gdhong@rename.dp"
-        },
-        {
-          "name": "H. Kim",
-          "email": "hjkim@rename.dp"
-        }
-      ],
-      "loading": {
-        "title": "Writing request details…",
-        "desc": "AI is filling in the request details…\nThis will only take a moment."
-      },
-      "mock": {
-        "name": "3F B-04 slab soffit crack repair",
-        "type": "Structural · cracking",
-        "content": "A drying-shrinkage crack roughly 0.3mm wide and 1.2m long was found on the slab soffit in zone B-04. There is no sign of leakage, but a crack gauge should be installed to check for progression, followed by epoxy injection."
-      }
-    },
-    "talkDemo": {
-      "title": "Field messenger",
-      "titleBadge": "Talk",
-      "desc": "Talk in a channel dedicated to the project, share locations on the drawing, and circulate TBM notes for accurate collaboration.",
-      "steps": [
-        {
-          "name": "Channel collaboration",
-          "desc": "A dedicated channel per project"
-        },
-        {
-          "name": "AI-written TBM notes",
-          "desc": "Drafted from the day's work and weather"
-        },
-        {
-          "name": "Drawing location messages",
-          "desc": "Messages carry a location tag"
-        }
-      ],
-      "ui": {
-        "nav": [
-          "Home",
-          "Projects",
-          "Safety",
-          "Org"
-        ],
-        "logout": "Log out",
-        "menu": [
-          "Dashboard",
-          "Notifications",
-          "Field Talk",
-          "To do",
-          "Attendance"
-        ],
-        "crumbChat": [
-          "Chat rooms",
-          "Chat room"
-        ],
-        "crumbPlan": [
-          "Chat rooms",
-          "Chat room",
-          "Drawing"
-        ],
-        "subChat": "Talk with the people on this project.",
-        "subPlan": "Browse location messages on the drawing.",
-        "project": "DP Apartment Building 101",
-        "status": "Active",
-        "search": "Search",
-        "menuBtn": "Menu",
-        "inputPlaceholder": "Type a message.",
-        "startHint": "Try clicking the + button.",
-        "attachLocation": "Location message",
-        "attachTbm": "TBM note",
-        "tbmTitle": "2026 DP Apartment 101 TBM",
-        "tbmDate": "2026. 08. 14",
-        "msgListTitle": "Location messages",
-        "msgSearch": "Search",
-        "msgSearchPlaceholder": "Search messages.",
-        "addLocationMsg": "Add location message",
-        "pageLabel": "Page 1",
-        "toast": "Tap the spot on the drawing to place the location message.",
-        "toastCancel": "Cancel",
-        "backToChat": "Back to chat room",
-        "viewOnPlan": "View on drawing",
-        "locationMsgTitle": "Location message",
-        "pages": [
-          "Page 1",
-          "Page 2",
-          "Page 3"
-        ]
-      },
-      "modal": {
-        "title": "New location message",
-        "label": "Message",
-        "placeholder": "Type a message.",
-        "hint": "Click here to type a message.",
-        "cancel": "Cancel",
-        "confirm": "OK"
-      },
-      "chat": {
-        "author": "J. Hong",
-        "time": "12:00 PM",
-        "intro": "Showers are forecast this afternoon — let us wrap up the work at height early.",
-        "locationMsg": "Please check the crack on the slab soffit in zone B-04, level 3."
-      },
-      "tbm": {
-        "crumb": [
-          "Chat rooms",
-          "Chat room",
-          "Menu",
-          "TBM notes",
-          "TBM detail"
-        ],
-        "sub": "Review the details of this TBM note.",
-        "name": "2026 DP Apartment 101 TBM",
-        "signBtn": "Sign to confirm",
-        "overview": "TBM overview",
-        "projectLabel": "Project",
-        "dateLabel": "Date",
-        "authorLabel": "Author",
-        "date": "2026. 05. 20",
-        "author": "J. Hong",
-        "worksTitle": "Work planned today",
-        "workTag": "Work",
-        "works": [
-          "Level 3 slab rebar",
-          "External scaffold erection"
-        ],
-        "weatherTitle": "Weather",
-        "tempLabel": "Temperature",
-        "rainLabel": "Chance of rain",
-        "windLabel": "Wind",
-        "skyLabel": "Conditions",
-        "temp": "28°C",
-        "rain": "70%",
-        "wind": "6 m/s",
-        "sky": "Afternoon showers",
-        "safetyTitle": "Safety notes",
-        "safetyLabel": "Safety notes",
-        "safety": [
-          "Afternoon showers — 70% chance of rain. Announce the suspension threshold for external work at height after 2pm.",
-          "Wind limits at height — 6 m/s. Double-hook harnesses on scaffold; secure lightweight materials.",
-          "Waterproofing in rain — stop sheet work immediately, protect the cure, and report to the site manager.",
-          "Heat — 28°C. Ensure hydration and shaded rest areas for outdoor crews.",
-          "Confirm helmet, safety boots, and harness before entering the work area."
-        ],
-        "signTitle": "Confirmation signatures",
-        "noSign": "No signature yet.",
-        "signedAt": "2026. 05. 20 16:30",
-        "members": [
-          "J. Hong",
-          "H. Kim",
-          "A. Lee",
-          "Q. Park",
-          "G. Choi"
-        ],
-        "backToChat": "Back to chat room"
-      },
-      "sign": {
-        "title": "Confirm and sign this TBM note.",
-        "desc": "You cannot edit your confirmation after signing. Review the note, then sign to register it.",
-        "hint": "Tap here to sign.",
-        "resign": "Sign again",
-        "cancel": "Cancel",
-        "confirm": "OK"
-      },
-      "titleLead": "Field messenger",
-      "titleMark": "Sigong Talk"
     }
   },
   "productsPage": {
@@ -1589,151 +115,10 @@
           "cta": "Learn more"
         }
       }
-    },
-    "manufacturing": {
-      "hero": {
-        "tag": "Manufacturing DX · AX Solution",
-        "logoAlt": "digitalPresso",
-        "headingLogoSuffix": " builds",
-        "headingMid": "the first layer of measurement",
-        "headingLine2": "together with you",
-        "body": "We turn losses and gains that used to go unseen into digital signals, step by step — and let AI make the manufacturing floor predictable.",
-        "cta": "Contact Sales"
-      },
-      "problem": {
-        "heading": "If it isn't <accent>measured</accent>,<br></br><accent>losses stay invisible.</accent>",
-        "sub": "Unrecorded process data, unstandardized problem-solving routines, decisions tied to a veteran's tacit knowledge — all three repeat across every manufacturing site, never quite getting priced into the books.",
-        "cards": [
-          {
-            "title": "Unrecorded processes",
-            "subtitle": "Data that's neither measured nor entered",
-            "description": "If measurement never happens in the first place, no data is ever left behind."
-          },
-          {
-            "title": "Floor records that evaporate",
-            "subtitle": "Information left on paper or spoken aloud",
-            "description": "Paper documents go unsearched and get lost; verbal reports disappear along with memory."
-          },
-          {
-            "title": "Know-how tied to individuals",
-            "subtitle": "Tacit knowledge that walks out with veterans",
-            "description": "How a veteran solved a problem stays with the person, not the company — and leaves the moment they do."
-          }
-        ]
-      },
-      "solutionOverview": {
-        "tag": "Manufacturing DX · AX Solution",
-        "heading": "Every piece of data generated on the line, turned into<br></br><accent>a measurable asset</accent>.",
-        "body": "From operator checks to machine signals to quality results — we unify scattered data into a single operating layer and stack analytics and prediction on top, step by step."
-      },
-      "features": {
-        "tag": "DP Builder",
-        "heading": "Lock in <accent>the project's first agreement</accent><br></br>on a single canvas.",
-        "lead": "<strong>DP Builder</strong> is a collaboration canvas that turns ambiguous pre-sales conversations into a structured workflow. Customer requirements become visual nodes, customer and vendor draw the flow together on the same screen, and scope and intent align precisely before work begins.",
-        "points": [
-          {
-            "title": "Requirements as a picture",
-            "body": "Scattered documents and chat threads are structured into input, processing, and integration nodes."
-          },
-          {
-            "title": "Agreement on a single screen",
-            "body": "Customer and vendor draw together on the same canvas and speak with the same vocabulary."
-          },
-          {
-            "title": "Straight into the spec",
-            "body": "The agreed flow becomes the spec itself, removing the cost of reinterpretation after kickoff."
-          }
-        ]
-      },
-      "phases": {
-        "tag": "Phased digital transformation",
-        "heading": "We don't change everything at once.<br></br>We stack <accent>Measure → Analyze → Predict</accent>, in that order.",
-        "items": [
-          {
-            "n": "01",
-            "label": "PHASE 1",
-            "title": "Measure",
-            "sub": "Turn unstructured data into structured data",
-            "body": "Convert paper forms and verbal records from each process into data, and load them as data that can actually be used, not just stored. Information once scattered across paper and chat is aligned to a single source of truth.",
-            "bullets": [
-              "Digitization of paper forms by process",
-              "Collection of equipment signals and numeric data",
-              "Automatic logging of quality and defect data"
-            ]
-          },
-          {
-            "n": "02",
-            "label": "PHASE 2",
-            "title": "Analyze",
-            "sub": "Find losses in accumulated records",
-            "body": "As process data accumulates, teams can monitor the floor in real time from the office and quantitatively compare time spent on processes and issue handling. Repeating patterns and deviations from the average become visible in the data.",
-            "bullets": [
-              "Real-time operations dashboard",
-              "Issue timeline and handling-time analysis",
-              "Raw material and output trend reports by process"
-            ]
-          },
-          {
-            "n": "03",
-            "label": "PHASE 3",
-            "title": "Predict",
-            "sub": "Apply AI on top of accumulated data",
-            "body": "Using accumulated structured data, the system immediately suggests similar past cases when a new issue occurs and detects anomalies in raw materials and processes in advance. Voice and image recognition also reduce data-entry workload on the floor.",
-            "bullets": [
-              "Automatic matching of similar issues",
-              "Early warnings for quality anomalies",
-              "AI daily operating reports"
-            ]
-          }
-        ]
-      },
-      "results": {
-        "tag": "Expected Impact",
-        "heading": "Once data accumulates, <accent>losses shrink</accent><br></br>and decisions speed up.",
-        "stats": [
-          {
-            "value": "83",
-            "unit": "%",
-            "label": "Faster issue detection",
-            "sub": "30 min → within 5 min (target)"
-          },
-          {
-            "value": "0",
-            "unit": "hr",
-            "label": "Office re-entry",
-            "sub": "5 min → 0 min per item (target)"
-          },
-          {
-            "value": "10+",
-            "unit": "",
-            "label": "Measurable operating metrics",
-            "sub": "Versus pre-adoption"
-          },
-          {
-            "value": "Up to 72",
-            "unit": "%",
-            "label": "Estimated loss recovery rate",
-            "sub": "Recover up to 72% of estimated losses (target)"
-          }
-        ],
-        "note": "These figures are targets at the end of the pilot operation period and will vary depending on process characteristics and data maturity."
-      },
-      "contact": {
-        "tag": "Talk to us",
-        "headingLine1": "Ready to discuss",
-        "headingLine2": "manufacturing DX / AX adoption?",
-        "body": "We design a staged adoption scenario that matches your current data maturity. We typically reply within three business days.",
-        "cta": "Contact Sales"
-      }
     }
   },
   "newsPage": {
     "hero": {
-      "label": "News",
-      "headingLine1": "Stay Informed with",
-      "headingLine2": "Our Latest Updates",
-      "subtitleLine1": "Discover the latest news, innovations, and industry insights from our team.",
-      "subtitleLine2": "Stay ahead with important updates.",
       "tabs": {
         "all": "All",
         "company": "Company News",
@@ -1750,11 +135,7 @@
       "searchPlaceholder": "Search articles by name.",
       "viewButton": "View",
       "empty": "No news available yet.",
-      "countSuffix": "",
-      "pagination": {
-        "prev": "Previous",
-        "next": "Next"
-      }
+      "countSuffix": ""
     },
     "detail": {
       "sourceLabel": "Source: ",
@@ -1765,11 +146,6 @@
     "meta": {
       "title": "Blog",
       "description": "Product introductions, how-to guides, and customer stories for RenameDP, Sigongtalk, and RenameDX on the digitalPresso blog."
-    },
-    "hero": {
-      "label": "Blog",
-      "heading": "Stories from the field, by Digital Presso",
-      "subtitle": "From product introductions to how-to guides and customer stories — insights to help construction and manufacturing sites go digital."
     },
     "tabs": {
       "all": "All",
@@ -1791,11 +167,8 @@
   },
   "contact": {
     "title": "Contact Us",
-    "subtitle": "Leave us a message and we will get back to you as soon as possible.",
     "email": "digitalpresso@digitalpresso.ai",
     "address": "815, Daewangpangyo-ro, Sujeong-gu, Seongnam-si, Gyeonggi-do, Republic of Korea",
-    "logoAlt": "Digital Presso logo",
-    "buildingImageAlt": "Digital Presso office building",
     "form": {
       "inquiryType": {
         "label": "Inquiry Type",
@@ -1855,156 +228,17 @@
       "successMessage": "Your message has been sent successfully.",
       "successSubMessage": "We will get back to you as soon as possible.",
       "errorMessage": "An error occurred while sending. Please try again."
-    }
-  },
-  "aboutPage": {
-    "stats": {
-      "title": "Technical & Market Validation",
-      "cards": [
-        {
-          "value": "4.9M",
-          "suffix": "+",
-          "title": "Field AI Data Assets",
-          "desc": "Drawings, checklists, and other\nunstructured field documents"
-        },
-        {
-          "value": "300K",
-          "suffix": "+",
-          "title": "Document Recognition Data",
-          "desc": "Field document recognition and analysis data"
-        },
-        {
-          "value": "95%",
-          "suffix": "+",
-          "title": "Data Extraction Accuracy",
-          "desc": "Verified structuring performance on field documents and drawings"
-        },
-        {
-          "value": "7",
-          "suffix": "",
-          "title": "IP Secured",
-          "desc": "3 patents filed/registered,\n4 trademarks"
-        }
-      ]
     },
-    "validation": {
-      "title": "Key External Validation",
-      "cards": [
-        {
-          "title": "Korea Housing Environment Award",
-          "desc": "Recognized by KFCC and JoongAng Ilbo for AI innovation on construction sites",
-          "date": "2026.07"
-        },
-        {
-          "title": "Selected for NVIDIA Inception",
-          "desc": "Selected for a global AI program",
-          "date": "2026.07"
-        },
-        {
-          "title": "Selected for Startup Growth Technology R&D Program",
-          "desc": "Selected for the 2026 Didimdol\n3rd-round implementation plan",
-          "date": "2026.07"
-        },
-        {
-          "title": "KICT Family Company Certification",
-          "desc": "Korea Institute of Civil Engineering and Building Technology\nPartnership and commercialization base secured",
-          "date": "2026.01"
-        },
-        {
-          "title": "Certified Venture Company",
-          "desc": "Ministry of SMEs and Startups, innovation-growth type\nCertified venture company",
-          "date": "2026.01"
-        }
-      ]
-    },
-    "hero": {
-      "headingLine1": "Dynamic Integration,",
-      "headingLine2": "Pragmatic Innovation",
-      "body1": "We were founded to resolve asymmetry in information utilization between companies through innovation in data building and data management. Our technology is scalable across all industries that require digitization of physical assets, beyond construction information and logistics/distribution data tracking.",
-      "body2": "In particular, we provide solutions that support efficient data-driven decision-making and resource management to strengthen competitiveness across diverse industries.",
-      "cta": "Contact Us",
-      "secondaryCta": "Product Overview"
-    },
-    "team": {
-      "title": "Our Team",
-      "divisions": [
-        {
-          "name": "Business Strategy Division",
-          "departments": [
-            {
-              "title": "Management",
-              "items": [
-                "Set strategy and oversee overall operations",
-                "Define company vision and goals",
-                "Analyze and manage core business metrics",
-                "Evaluate performance and propose improvements"
-              ]
-            },
-            {
-              "title": "Sales",
-              "items": [
-                "Develop and execute sales strategies",
-                "Manage customers and discover new accounts",
-                "Set revenue targets and track outcomes",
-                "Identify opportunities through market and competitor analysis"
-              ]
-            },
-            {
-              "title": "CX·CS·Marketing",
-              "items": [
-                "Design customer experience and optimize touchpoints",
-                "Manage customer service quality",
-                "Plan and execute marketing strategies",
-                "Optimize with data-driven performance analysis"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "AI Service Development Division",
-          "departments": [
-            {
-              "title": "R&D",
-              "items": [
-                "Research and adopt new technologies",
-                "Experiment and develop for product/service innovation",
-                "Build prototypes aligned with market demand",
-                "Analyze and apply AI and emerging technology trends"
-              ]
-            },
-            {
-              "title": "Dev",
-              "items": [
-                "Develop software and systems",
-                "Write code, test, and debug",
-                "Analyze technical requirements and provide solutions",
-                "Improve systems for optimized performance"
-              ]
-            },
-            {
-              "title": "BX·UX·UI Design",
-              "items": [
-                "Design and maintain consistent brand experiences",
-                "Manage interface design guidelines",
-                "Build service experiences based on user journeys",
-                "Optimize design through insight-driven iteration"
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    "office": {
-      "title": "Our office",
-      "body1": "Even in the early stage, we work with confidence that every small step moves us forward.",
-      "body2": "Within freedom and responsibility, we lead our work proactively,\nproviding a flexible environment where creativity and collaboration thrive.",
-      "body3": "As we build innovation together, we take pride in contributing every day to the company's growth and progress.",
-      "captions": [
-        "Office",
-        "Lounge",
-        "Conference Room",
-        "Testbed Zone"
-      ]
+    "page": {
+      "chip": "Contact",
+      "lead": "Leave your questions or requests <br></br>and we'll get back to you quickly.",
+      "formTitle": "Let's find the right approach <br></br>for your site together",
+      "privacyMore": "Details",
+      "privacyMoreAria": "View the privacy policy (new tab)",
+      "submitting": "Sending…",
+      "doneTitle": "Your inquiry has been received",
+      "doneDesc": "We'll reply to the email you provided shortly.",
+      "again": "Write a new inquiry"
     }
   },
   "referencesPage": {
@@ -2064,839 +298,767 @@
         }
       ]
     },
-    "industries": {
-      "heading": "Applicable across diverse industries such as manufacturing, logistics, construction materials, and defect detection, improving operational efficiency and quality management at the same time.",
-      "alts": [
-        "Background showing a manufacturing site",
-        "Background showing a construction materials site",
-        "Background showing a logistics site",
-        "Background showing a semiconductor site"
-      ]
-    },
     "youtube": {
       "playSuffix": "play"
     }
   },
-  "privacyPolicyPage": {
-    "title": "개인정보처리방침",
-    "blocks": [
-      {
-        "type": "text",
-        "text": "회사명(이하 '회사'라 한다)는 개인정보 보호법 제30조에 따라 정보 주체의 개인정보를 보호하고 이와 관련한 고충을 신속하고 원활하게 처리할 수 있도록 하기 위하여 다음과 같이 개인정보 처리지침을 수립, 공개합니다."
-      },
-      {
-        "type": "articleTitle",
-        "text": "제1조 (개인정보의 처리목적)"
-      },
-      {
-        "type": "text",
-        "text": "회사는 다음의 목적을 위하여 개인정보를 처리합니다. 처리하고 있는 개인정보는 다음의 목적 이외의 용도로는 이용되지 않으며, 이용 목적이 변경되는 경우에는 개인정보보호법 제18조에 따라 별도의 동의를 받는 등 필요한 조치를 이행할 예정입니다."
-      },
-      {
-        "type": "text",
-        "text": "1. 홈페이지 회원 가입 및 관리"
-      },
-      {
-        "type": "text",
-        "text": "회원 가입 의사 확인, 회원제 서비스 제공에 따른 본인 식별·인증, 회원자격 유지·관리, 제한적 본인확인제 시행에 따른 본인확인, 서비스 부정 이용 방지, 만 14세 미만 아동의 개인정보처리 시 법정대리인의 동의 여부 확인, 각종 고지·통지, 고충 처리 등을 목적으로 개인정보를 처리합니다."
-      },
-      {
-        "type": "text",
-        "text": "2. 재화 또는 서비스 제공"
-      },
-      {
-        "type": "text",
-        "text": "물품 배송, 서비스 제공, 계약서 및 청구서 발송, 콘텐츠 제공, 맞춤서비스 제공, 본인인증, 연령인증, 요금 결제 및 정산, 채권추심 등을 목적으로 개인정보를 처리합니다."
-      },
-      {
-        "type": "text",
-        "text": "3. 고충 처리"
-      },
-      {
-        "type": "text",
-        "text": "민원인의 신원 확인, 민원사항 확인, 사실조사를 위한 연락·통지, 처리 결과 통보 등의 목적으로 개인정보를 처리합니다."
-      },
-      {
-        "type": "articleTitle",
-        "text": "제2조 (개인정보의 처리 및 보유기간)"
-      },
-      {
-        "type": "text",
-        "text": "① 회사는 법령에 따른 개인정보 보유, 이용 기간 또는 정보주체로부터 개인정보를 수집 시에 동의 받은 개인정보 보유, 이용 기간 내에서 개인정보를 처리, 보유합니다."
-      },
-      {
-        "type": "text",
-        "text": "② 각각의 개인정보 처리 및 보유 기간은 다음과 같습니다."
-      },
-      {
-        "type": "text",
-        "text": "1. 홈페이지 회원 가입 및 관리 : 사업자/단체 홈페이지 탈퇴 시까지"
-      },
-      {
-        "type": "text",
-        "text": "다만, 다음의 사유에 해당하는 경우에는 해당 사유 종료 시까지"
-      },
-      {
-        "type": "text",
-        "text": "1) 관계 법령 위반에 따른 수사, 조사 등이 진행 중인 경우에는 해당 수사, 조사 종료 시까지"
-      },
-      {
-        "type": "text",
-        "text": "2) 홈페이지 이용에 따른 채권 및 채무관계 잔존 시에는 해당 채권, 채무 관계 정산 시까지"
-      },
-      {
-        "type": "text",
-        "text": "2. 재화 또는 서비스 제공 : 재화·서비스 공급완료 및 요금결제·정산 완료 시까지"
-      },
-      {
-        "type": "text",
-        "text": "다만, 다음의 사유에 해당하는 경우에는 해당 기간 종료 시까지"
-      },
-      {
-        "type": "text",
-        "text": "1) 「전자상거래 등에서의 소비자 보호에 관한 법률」에 따른 표시·광고, 계약내용 및 이행 등 거래에 관한 기록"
-      },
-      {
-        "type": "text",
-        "text": "- 표시·광고에 관한 기록 : 6월"
-      },
-      {
-        "type": "text",
-        "text": "- 계약 또는 청약 철회, 대금결제, 재화 등의 공급기록 : 5년"
-      },
-      {
-        "type": "text",
-        "text": "- 소비자 불만 또는 분쟁 처리에 관한 기록 : 3년"
-      },
-      {
-        "type": "text",
-        "text": "2) 「통신비밀보호법」 제41조에 따른 통신사실확인자료 보관"
-      },
-      {
-        "type": "text",
-        "text": "- 가입자 전기통신일시, 개시·종료 시간, 상대방 가입자 번호, 사용도수, 발신기지국 위치추적자료 : 1년"
-      },
-      {
-        "type": "text",
-        "text": "- 컴퓨터 통신, 인터넷 로그 기록자료, 접속지 추적자료 : 3개월"
-      },
-      {
-        "type": "articleTitle",
-        "text": "제3조 (개인정보의 제3자 제공)"
-      },
-      {
-        "type": "text",
-        "text": "① 회사는 정보주체의 개인정보를 제1조(개인정보의 처리목적)에서 명시한 범위 내에서만 처리하며, 정보주체의 동의, 법률의 특별한 규정 등 개인정보 보호법 제17조 및 제 18조에 해당하는 경우에만 개인정보를 제3자에게 제공하고 그 외에는 정보주체의 개인정보를 제3자에게 제공하지 않습니다."
-      },
-      {
-        "type": "text",
-        "text": "② 회사는 원활한 서비스 제공을 위해 다음의 경우 개인정보보호법 제17조 제1항 제1호에 따라 정보주체의 동의를 얻어 필요 최소한의 범위로만 개인정보를 제3자에게 제공할 수 있습니다."
-      },
-      {
-        "type": "text",
-        "text": "- 개인정보를 제공받는 자 : <예) (주) OOO 카드>"
-      },
-      {
-        "type": "text",
-        "text": "- 제공받는 자의 개인정보 이용목적 : <예) 이벤트 공동개최 등 업무제휴 및 제휴 신용카드 발급>"
-      },
-      {
-        "type": "text",
-        "text": "- 제공하는 개인정보 항목 : <예) 성명, 주소, 전화번호, 이메일주소, 카드결제계좌정보>"
-      },
-      {
-        "type": "text",
-        "text": "- 제공받는 자의 보유, 이용기간 : <예) 신용카드 발급계약에 따른 거래기간동안>"
-      },
-      {
-        "type": "articleTitle",
-        "text": "제4조(개인정보처리의 위탁)"
-      },
-      {
-        "type": "text",
-        "text": "① 회사는 원활한 개인정보 업무처리를 위하여 다음과 같이 개인정보 처리업무를 위탁하고 있습니다."
-      },
-      {
-        "type": "text",
-        "text": "- 위탁업무 내용"
-      },
-      {
-        "type": "text",
-        "text": "- 위탁받는 자 (수탁자) : (주)아임웹"
-      },
-      {
-        "type": "text",
-        "text": "- 위탁하는 업무의 내용 : 쇼핑몰 호스팅 서비스의 시스템 제공, 모바일 앱 서비스, 마케팅 서비스 및 부가, 제휴서비스 제공 및 알림톡, 친구톡, 문자메시지 발송대행 서비스 등"
-      },
-      {
-        "type": "text",
-        "text": "- 위탁받는 자 (수탁자) : OOO PG"
-      },
-      {
-        "type": "text",
-        "text": "- 위탁하는 업무의 내용 : 결제 및 에스크로 업무"
-      },
-      {
-        "type": "text",
-        "text": "- 위탁받는 자 (수탁자) : OOO 택배"
-      },
-      {
-        "type": "text",
-        "text": "- 위탁하는 업무의 내용 : 상품 배송 업무"
-      },
-      {
-        "type": "text",
-        "text": "- 위탁받는 자 (수탁자) : OOO 고객센터"
-      },
-      {
-        "type": "text",
-        "text": "- 위탁하는 업무의 내용 : 고객상담 업무"
-      },
-      {
-        "type": "text",
-        "text": "- 위탁받는 자 (수탁자) : OOO"
-      },
-      {
-        "type": "text",
-        "text": "- 위탁하는 업무의 내용 : 본인확인 업무"
-      },
-      {
-        "type": "text",
-        "text": "- 재위탁사"
-      },
-      {
-        "type": "text",
-        "text": "- 재위탁받는 자(수탁자) : (주)아임웹 → 인포빕(유)"
-      },
-      {
-        "type": "text",
-        "text": "- 위탁하는 업무의 내용 : 문자메시지 발송, 카카오톡 알림톡(정보성 메시지) 발송 업무"
-      },
-      {
-        "type": "text",
-        "text": "- 재위탁받는 자(수탁자) : (주)아임웹 → (주)루나소프트"
-      },
-      {
-        "type": "text",
-        "text": "- 위탁하는 업무의 내용 : 문자메시지 발송, 카카오톡 알림톡(정보성 메시지) 및 친구톡 발송 업무"
-      },
-      {
-        "type": "text",
-        "text": "② 회사는 위탁계약 체결 시 개인정보 보호법 제25조에 따라 위탁업무 수행목적 외 개인정보 처리금지, 기술적·관리적 보호조치, 재위탁 제한, 수탁자에 대한 관리·감독, 손해배상 등 책임에 관한 사항을 계약서 등 문서에 명시하고, 수탁자가 개인정보를 안전하게 처리하는지를 감독하고 있습니다."
-      },
-      {
-        "type": "text",
-        "text": "③ 위탁업무의 내용이나 수탁자가 변경될 경우에는 지체없이 본 개인정보 처리방침을 통하여 공개하도록 하겠습니다."
-      },
-      {
-        "type": "articleTitle",
-        "text": "제5조(정보주체 및 법정대리인의 권리와 그 행사 방법)"
-      },
-      {
-        "type": "text",
-        "text": "① 정보주체는 회사에 대해 언제든지 다음 각 호의 개인정보 보호 관련 권리를 행사할 수 있습니다."
-      },
-      {
-        "type": "text",
-        "text": "1. 개인정보 열람 요구"
-      },
-      {
-        "type": "text",
-        "text": "2. 오류 등이 있을 경우 정정 요구"
-      },
-      {
-        "type": "text",
-        "text": "3. 삭제요구"
-      },
-      {
-        "type": "text",
-        "text": "4. 처리정지 요구"
-      },
-      {
-        "type": "text",
-        "text": "② 제1항에 따른 권리 행사는 회사에 대해 서면, 전화, 전자우편, 모사전송(FAX) 등을 통하여 하실 수 있으며 회사는 이에 대해 지체없이 조치하겠습니다."
-      },
-      {
-        "type": "text",
-        "text": "③ 정보주체가 개인정보의 오류 등에 대한 정정 또는 삭제를 요구한 경우에는 회사는 정정 또는 삭제를 완료할 때까지 당해 개인정보를 이용하거나 제공하지 않습니다."
-      },
-      {
-        "type": "text",
-        "text": "④ 제1항에 따른 권리 행사는 정보주체의 법정대리인이나 위임을 받은 자 등 대리인을 통하여 하실 수 있습니다. 이 경우 개인정보 보호법 시행규칙 별지 제11호 서식에 따른 위임장을 제출하셔야 합니다."
-      },
-      {
-        "type": "text",
-        "text": "⑤ 정보주체는 개인정보 보호법 등 관계 법령을 위반하여 회사가 처리하고 있는 정보주체 본인이나 타인의 개인정보 및 사생활을 침해하여서는 아니 됩니다."
-      },
-      {
-        "type": "articleTitle",
-        "text": "제6조(처리하는 개인정보 항목)"
-      },
-      {
-        "type": "text",
-        "text": "회사는 다음의 개인정보 항목을 처리하고 있습니다."
-      },
-      {
-        "type": "text",
-        "text": "1. 홈페이지 회원 가입 및 관리"
-      },
-      {
-        "type": "text",
-        "text": "필수항목 : <예) 성명, 생년월일, 아이디, 비밀번호, 주소, 전화번호, 성별, 이메일주소, 아이핀번호>"
-      },
-      {
-        "type": "text",
-        "text": "선택항목 : <예) 결혼 여부, 관심 분야>"
-      },
-      {
-        "type": "text",
-        "text": "2. 재화 또는 서비스 제공"
-      },
-      {
-        "type": "text",
-        "text": "필수항목 : <예) 성명, 생년월일, 아이디, 비밀번호, 주소, 전화번호, 이메일주소, 아이핀번호, 신용카드번호, 은행계좌정보 등 결제정보>"
-      },
-      {
-        "type": "text",
-        "text": "선택항목 : <관심분야, 과거 구매내역>"
-      },
-      {
-        "type": "articleTitle",
-        "text": "제7조(개인정보의 파기)"
-      },
-      {
-        "type": "text",
-        "text": "① 회사는 개인정보 보유 기간의 경과, 처리목적 달성 등 개인정보가 불필요하게 되었을 때에는 지체없이 해당 개인정보를 파기합니다."
-      },
-      {
-        "type": "text",
-        "text": "② 정보주체로부터 동의받은 개인정보 보유 기간이 경과하거나 처리목적이 달성되었음에도 불구하고 다른 법령에 따라 개인정보를 계속 보존하여야 하는 경우에는, 해당 개인정보를 별도의 데이터베이스(DB)로 옮기거나 보관장소를 달리하여 보존합니다."
-      },
-      {
-        "type": "text",
-        "text": "③ 개인정보 파기의 절차 및 방법은 다음과 같습니다."
-      },
-      {
-        "type": "text",
-        "text": "1. 파기 절차"
-      },
-      {
-        "type": "text",
-        "text": "회사는 파기 사유가 발생한 개인정보를 선정하고, 회사의 개인정보 보호책임자의 승인을 받아 개인정보를 파기합니다."
-      },
-      {
-        "type": "text",
-        "text": "2. 파기 방법"
-      },
-      {
-        "type": "text",
-        "text": "회사는 전자적 파일 형태로 기록·저장된 개인정보는 기록을 재생할 수 없도록 파기하며, 종이 문서에 기록·저장된 개인정보는 분쇄기로 분쇄하거나 소각하여 파기합니다."
-      },
-      {
-        "type": "articleTitle",
-        "text": "제8조(개인정보의 안전성 확보조치)"
-      },
-      {
-        "type": "text",
-        "text": "회사는 개인정보의 안전성 확보를 위해 다음과 같은 조치를 하고 있습니다."
-      },
-      {
-        "type": "text",
-        "text": "1. 관리적 조치 : 내부관리계획 수립 및 시행, 정기적 직원 교육 등"
-      },
-      {
-        "type": "text",
-        "text": "2. 기술적 조치 : 개인정보처리시스템 등의 접근 권한 관리, 접근통제시스템 설치, 고유 식별정보 등의 암호화, 보안프로그램 설치"
-      },
-      {
-        "type": "text",
-        "text": "3. 물리적 조치 : 전산실, 자료보관실 등의 접근통제"
-      },
-      {
-        "type": "articleTitle",
-        "text": "제9조(개인정보 자동 수집 장치의 설치∙운영 및 거부에 관한 사항)"
-      },
-      {
-        "type": "text",
-        "text": "① 회사는 이용자에게 개별적인 맞춤 서비스를 제공하기 위해 이용정보를 저장하고 수시로 불러오는 '쿠키(cookie)'를 사용합니다."
-      },
-      {
-        "type": "text",
-        "text": "② 쿠키는 웹사이트를 운영하는데 이용되는 서버(http)가 이용자의 컴퓨터 브라우저에 보내는 소량의 정보이며 이용자들의 PC 또는 모바일에 저장됩니다."
-      },
-      {
-        "type": "text",
-        "text": "③ 정보주체는 웹 브라우저 옵션 설정을 통해 쿠키 허용, 차단 등의 설정을 할 수 있습니다. 다만, 쿠키 저장을 거부할 경우 맞춤형 서비스 이용에 어려움이 발생할 수 있습니다."
-      },
-      {
-        "type": "text",
-        "text": "▶ 웹 브라우저에서 쿠키 허용/차단"
-      },
-      {
-        "type": "text",
-        "text": "- 크롬(Chrome) : 웹 브라우저 설정 > 개인정보 보호 및 보안 > 인터넷 사용기록 삭제"
-      },
-      {
-        "type": "text",
-        "text": "- 엣지(Edge) : 웹 브라우저 설정 > 쿠키 및 사이트 권한 > 쿠키 및 사이트 데이터 관리 및 삭제"
-      },
-      {
-        "type": "text",
-        "text": "▶ 모바일 브라우저에서 쿠키 허용/차단"
-      },
-      {
-        "type": "text",
-        "text": "- 크롬(Chrome) : 모바일 브라우저 설정 > 개인정보 보호 및 보안 > 인터넷 사용기록 삭제"
-      },
-      {
-        "type": "text",
-        "text": "- 사파리(Safari) : 모바일 기기 설정 > 사파리(Safari) > 고급 > 모든 쿠키 차단"
-      },
-      {
-        "type": "text",
-        "text": "- 삼성 인터넷 : 모바일 브라우저 설정 > 인터넷 사용 기록 > 인터넷 사용 기록 삭제"
-      },
-      {
-        "type": "text",
-        "text": "④ 회사는 서비스 이용과정에서 사용자가 방문한 각 서비스와 웹 사이트들에 대한 방문 및 이용형태, 인기 검색어, 보안접속 여부 등을 파악하여 이용자에게 최적화된 정보 제공을 위해 수집·이용하고 있습니다."
-      },
-      {
-        "type": "articleTitle",
-        "text": "제10조(개인정보 보호책임자)"
-      },
-      {
-        "type": "text",
-        "text": "① 회사는 개인정보 처리에 관한 업무를 총괄해서 책임지고, 개인정보 처리와 관련한 정보주체의 불만 처리 및 피해구제 등을 위하여 아래와 같이 개인정보 보호책임자를 지정하고 있습니다."
-      },
-      {
-        "type": "text",
-        "text": "▶ 개인정보 보호책임자"
-      },
-      {
-        "type": "text",
-        "text": "성명 : OOO"
-      },
-      {
-        "type": "text",
-        "text": "직책 : OOO"
-      },
-      {
-        "type": "text",
-        "text": "연락처 : <전화번호>, <이메일>, <팩스번호>"
-      },
-      {
-        "type": "text",
-        "text": "※ 개인정보 보호 담당부서로 연결됩니다."
-      },
-      {
-        "type": "text",
-        "text": "▶ 개인정보 보호 담당부서"
-      },
-      {
-        "type": "text",
-        "text": "부서명 : OOO 팀"
-      },
-      {
-        "type": "text",
-        "text": "연락처 : <전화번호>, <이메일>, <팩스번호>"
-      },
-      {
-        "type": "text",
-        "text": "② 정보주체께서는 회사의 서비스(또는 사업)을 이용하시면서 발생한 모든 개인정보 보호 관련 문의, 불만 처리, 피해구제 등에 관한 사항을 개인정보 보호책임자 및 담당부서로 문의하실 수 있습니다. 회사는 정보주체의 문의에 대해 지체없이 답변 및 처리해드릴 것입니다."
-      },
-      {
-        "type": "articleTitle",
-        "text": "제11조(개인정보 열람청구)"
-      },
-      {
-        "type": "text",
-        "text": "정보주체는 개인정보 보호법 제35조에 따른 개인정보의 열람 청구를 아래의 부서에 할 수 있습니다. 회사는 정보주체의 개인정보 열람 청구가 신속하게 처리되도록 노력하겠습니다."
-      },
-      {
-        "type": "text",
-        "text": "▶ 개인정보 열람청구 접수·처리 부서"
-      },
-      {
-        "type": "text",
-        "text": "부서명 : OOO"
-      },
-      {
-        "type": "text",
-        "text": "연락처 : <전화번호>, <이메일>, <팩스번호>"
-      },
-      {
-        "type": "articleTitle",
-        "text": "제12조(권익침해 구제 방법)"
-      },
-      {
-        "type": "text",
-        "text": "정보주체는 아래의 기관에 대해 개인정보 침해에 대한 피해구제, 상담 등을 문의하실 수 있습니다."
-      },
-      {
-        "type": "text",
-        "text": "1. 개인정보 분쟁조정위원회 : (국번없이) 1833-6972 (www.kopico.go.kr)"
-      },
-      {
-        "type": "text",
-        "text": "2. 개인정보침해신고센터 : (국번없이) 118 (privacy.kisa.or.kr)"
-      },
-      {
-        "type": "text",
-        "text": "3. 대검찰청 : (국번없이) 1301 (www.spo.go.kr)"
-      },
-      {
-        "type": "text",
-        "text": "4. 경찰청 : (국번없이) 182 (ecrm.police.go.kr/minwon/main)"
-      },
-      {
-        "type": "articleTitle",
-        "text": "제13조(개인정보 처리방침 시행 및 변경)"
-      },
-      {
-        "type": "text",
-        "text": "이 개인정보 처리방침은 20XX. X. X. 부터 적용됩니다."
+  "landing": {
+    "hero": {
+      "chip": "AI Field Record Automation",
+      "line1": "Snap it, scan it —",
+      "line2": "from site docs to robot data,",
+      "line3": "we handle it all",
+      "desc": "Photos and voice for construction, QR scans for manufacturing. <br></br>Today they become photo logs and shipping documents; <br></br>tomorrow, the data robots learn from.",
+      "cta": "Book a consultation"
+    },
+    "products": {
+      "label": "Services",
+      "more": "Explore the service",
+      "dp": {
+        "chip": "Construction",
+        "desc": "Pick a spot on the drawing and take a photo — <br></br>AI logs the construction record and drafts <br></br>the daily work report for you."
+      },
+      "dx": {
+        "chip": "Manufacturing",
+        "desc": "Record materials, work output and shipping tests by QR <br></br>to trace product history and pass on <br></br>shop-floor know-how."
       }
-    ]
+    },
+    "banner": {
+      "label": "Highlights",
+      "prev": "Previous slide",
+      "next": "Next slide",
+      "dots": "Choose a slide",
+      "dot": "Slide {n}",
+      "more": "Learn more",
+      "didimdol": {
+        "logoAlt": "TIPA Korea Technology and Information Promotion Agency for SMEs",
+        "title": "2026 <cyan>Startup Growth Technology</cyan> <br></br><cyan>Development Program (Didimdol)</cyan> <yellow>Selected</yellow>",
+        "desc": "We are building AI that records by voice alone — <br></br>no gloves off, even on sites with no connectivity."
+      },
+      "kwater": {
+        "logoAlt": "K-water Korea Water Resources Corporation",
+        "title": "2026 <cyan>K-Testbed</cyan> <br></br><cyan>Demonstration Company</cyan> <yellow>Selected</yellow>",
+        "desc": "We are validating RenameDP on pipeline repair and replacement records <br></br>at K-water's K-Testbed."
+      },
+      "smart": {
+        "logoAlt": "Ministry of SMEs and Startups",
+        "title": "2026 <cyan>Smart Manufacturing</cyan> <br></br><cyan>Supplier</cyan> <yellow>Selected</yellow>",
+        "desc": "Registered as a manufacturing AI supplier, <br></br>we help SME manufacturers build smart factories with Rename DX."
+      }
+    },
+    "why": {
+      "chip": "Why Us?",
+      "title": "Why digitalPresso",
+      "desc": "As an AI company automating construction and manufacturing field records, <br></br>we are reinventing construction logs, daily reports, and quality & traceability.",
+      "imageAlt": "A hard hat, smart glasses and a tablet on an office desk",
+      "stats": {
+        "report": {
+          "label": "Less time writing reports",
+          "note": "Based on KEPCO PoC"
+        },
+        "awards": {
+          "label": "Government & public selections and awards",
+          "note": "Cumulative as of Dec 2026"
+        }
+      }
+    },
+    "verify": {
+      "chip": "External validation",
+      "title": "Technology proven first by the public sector and industry",
+      "desc": "Our technology has been validated through public pilots, certifications and real contracts.",
+      "cards": {
+        "kwater": {
+          "meta": "2026.11 · K-water",
+          "title": "K-water <br></br>K-Testbed",
+          "desc": "Validating pipeline repair and replacement records <br></br>with RenameDP.",
+          "imageAlt": "Pipeline installation site"
+        },
+        "kalis": {
+          "meta": "2026.11 · KALIS",
+          "title": "KALIS <br></br>Certified Technology",
+          "desc": "Our construction record automation <br></br>was adopted as a certified technology.",
+          "imageAlt": "Site manager inspecting a steel structure with a tablet"
+        },
+        "smart": {
+          "meta": "2026.12 · Ministry of SMEs and Startups",
+          "title": "Smart Manufacturing <br></br>Supplier",
+          "desc": "Registered as a manufacturing AI supplier, we help SMEs build smart factories.",
+          "imageAlt": "Smart factory with a production dashboard"
+        },
+        "nvidia": {
+          "meta": "2026.07 · NVIDIA",
+          "title": "NVIDIA Inception",
+          "desc": "Recognized for our AI technology, we joined NVIDIA's startup program.",
+          "imageAlt": "Close-up of an AI chip"
+        }
+      }
+    },
+    "partners": {
+      "title": "Partners on the journey",
+      "desc": "We validate our technology with public institutions across construction, energy and manufacturing",
+      "logos": {
+        "kict": "KICT Korea Institute of Civil Engineering and Building Technology",
+        "kaia": "KAIA Korea Agency for Infrastructure Technology Advancement",
+        "kwater": "K-water Korea Water Resources Corporation",
+        "scs": "SCS",
+        "kalis": "Korea Authority of Land & Infrastructure Safety",
+        "koema": "KOEMA Korea Electrical Manufacturers Association",
+        "nvidia": "NVIDIA Inception Program"
+      }
+    },
+    "cta": {
+      "title": "Arm your field experience with data.",
+      "desc": "Build a smarter job site with digitalPresso today.",
+      "contact": {
+        "title": "Contact us",
+        "desc": "Talk to us about the right rollout for your site",
+        "button": "Get in touch"
+      },
+      "brochure": {
+        "title": "Download brochure",
+        "desc": "Get our service overview",
+        "button": "Download"
+      }
+    },
+    "toTop": "Back to top"
   },
-  "termsOfServicePage": {
-    "title": "Terms of Service",
-    "blocks": [
-      {
-        "type": "articleTitle",
-        "text": "제1조 목적"
-      },
-      {
-        "type": "text",
-        "text": "본 이용약관은 \"사이트명\"(이하 \"사이트\")의 서비스의 이용조건과 운영에 관한 제반 사항 규정을 목적으로 합니다."
-      },
-      {
-        "type": "articleTitle",
-        "text": "제2조 용어의 정의"
-      },
-      {
-        "type": "text",
-        "text": "본 약관에서 사용되는 주요한 용어의 정의는 다음과 같습니다."
-      },
-      {
-        "type": "text",
-        "text": "① 회원 : 사이트의 약관에 동의하고 개인정보를 제공하여 회원등록을 한 자로서, 사이트와의 이용계약을 체결하고 사이트를 이용하는 이용자를 말합니다."
-      },
-      {
-        "type": "text",
-        "text": "② 이용계약 : 사이트 이용과 관련하여 사이트와 회원간에 체결 하는 계약을 말합니다."
-      },
-      {
-        "type": "text",
-        "text": "③ 회원 아이디(이하 \"ID\") : 회원의 식별과 회원의 서비스 이용을 위하여 회원별로 부여하는 고유한 문자와 숫자의 조합을 말합니다."
-      },
-      {
-        "type": "text",
-        "text": "④ 비밀번호 : 회원이 부여받은 ID와 일치된 회원임을 확인하고 회원의 권익 보호를 위하여 회원이 선정한 문자와 숫자의 조합을 말합니다."
-      },
-      {
-        "type": "text",
-        "text": "⑤ 운영자 : 서비스에 홈페이지를 개설하여 운영하는 운영자를 말합니다."
-      },
-      {
-        "type": "text",
-        "text": "⑥ 해지 : 회원이 이용계약을 해약하는 것을 말합니다."
-      },
-      {
-        "type": "articleTitle",
-        "text": "제3조 약관 외 준칙"
-      },
-      {
-        "type": "text",
-        "text": "운영자는 필요한 경우 별도로 운영정책을 공지 안내할 수 있으며, 본 약관과 운영정책이 중첩될 경우 운영정책이 우선 적용됩니다."
-      },
-      {
-        "type": "articleTitle",
-        "text": "제4조 이용계약 체결"
-      },
-      {
-        "type": "text",
-        "text": "① 이용계약은 회원으로 등록하여 사이트를 이용하려는 자의 본 약관 내용에 대한 동의와 가입신청에 대하여 운영자의 이용승낙으로 성립합니다."
-      },
-      {
-        "type": "text",
-        "text": "② 회원으로 등록하여 서비스를 이용하려는 자는 사이트 가입신청 시 본 약관을 읽고 아래에 있는 \"동의합니다\"를 선택하는 것으로 본 약관에 대한 동의 의사 표시를 합니다."
-      },
-      {
-        "type": "articleTitle",
-        "text": "제5조 서비스 이용 신청"
-      },
-      {
-        "type": "text",
-        "text": "① 회원으로 등록하여 사이트를 이용하려는 이용자는 사이트에서 요청하는 제반정보(이용자ID,비밀번호, 닉네임 등)를 제공해야 합니다."
-      },
-      {
-        "type": "text",
-        "text": "② 타인의 정보를 도용하거나 허위의 정보를 등록하는 등 본인의 진정한 정보를 등록하지 않은 회원은 사이트 이용과 관련하여 아무런 권리를 주장할 수 없으며, 관계 법령에 따라 처벌받을 수 있습니다."
-      },
-      {
-        "type": "articleTitle",
-        "text": "제6조 개인정보처리방침"
-      },
-      {
-        "type": "text",
-        "text": "사이트 및 운영자는 회원가입 시 제공한 개인정보 중 비밀번호를 가지고 있지 않으며 이와 관련된 부분은 사이트의 개인정보처리방침을 따릅니다. 운영자는 관계 법령이 정하는 바에 따라 회원등록정보를 포함한 회원의 개인정보를 보호하기 위하여 노력합니다."
-      },
-      {
-        "type": "text",
-        "text": "회원의 개인정보보호에 관하여 관계법령 및 사이트가 정하는 개인정보처리방침에 정한 바에 따릅니다."
-      },
-      {
-        "type": "text",
-        "text": "단, 회원의 귀책 사유로 인해 노출된 정보에 대해 운영자는 일체의 책임을 지지 않습니다. 운영자는 회원이 미풍양속에 저해되거나 국가안보에 위배되는 게시물 등 위법한 게시물을 등록 · 배포할 경우 관련 기관의 요청이 있을 시 회원의 자료를 열람 및 해당 자료를 관련 기관에 제출할 수 있습니다."
-      },
-      {
-        "type": "articleTitle",
-        "text": "제7조 운영자의 의무"
-      },
-      {
-        "type": "text",
-        "text": "① 운영자는 이용회원으로부터 제기되는 의견이나 불만이 정당하다고 인정할 경우에는 가급적 빨리 처리하여야 합니다. 다만, 개인적인 사정으로 신속한 처리가 곤란한 경우에는 사후에 공지 또는 이용회원에게 쪽지, 전자우편 등을 보내는 등 최선을 다합니다."
-      },
-      {
-        "type": "text",
-        "text": "② 운영자는 계속적이고 안정적인 사이트 제공을 위하여 설비에 장애가 생기거나 유실된 때에는 이를 지체 없이 수리 또는 복구할 수 있도록 사이트에 요구할 수 있습니다. 다만, 천재지변 또는 사이트나 운영자에 부득이한 사유가 있는 경우, 사이트 운영을 일시 정지할 수 있습니다."
-      },
-      {
-        "type": "articleTitle",
-        "text": "제8조 회원의 의무"
-      },
-      {
-        "type": "text",
-        "text": "① 회원은 본 약관에서 규정하는 사항과 운영자가 정한 제반 규정, 공지사항 및 운영정책 등 사이트가 공지하는 사항 및 관계 법령을 준수하여야 하며, 기타 사이트의 업무에 방해가 되는 행위, 사이트의 명예를 손상하는 행위를 해서는 안 됩니다."
-      },
-      {
-        "type": "text",
-        "text": "② 회원은 사이트의 명시적 동의가 없는 한 서비스의 이용 권한, 기타 이용계약상 지위를 타인에게 양도, 증여할 수 없으며, 이를 담보로 제공할 수 없습니다."
-      },
-      {
-        "type": "text",
-        "text": "③ 이용고객은 아이디 및 비밀번호 관리에 상당한 주의를 기울여야 하며, 운영자나 사이트의 동의 없이 제3자에게 아이디를 제공하여 이용하게 할 수 없습니다."
-      },
-      {
-        "type": "text",
-        "text": "④ 회원은 운영자와 사이트 및 제3자의 지적 재산권을 침해해서는 안 됩니다."
-      },
-      {
-        "type": "articleTitle",
-        "text": "제9조 서비스 이용 시간"
-      },
-      {
-        "type": "text",
-        "text": "① 서비스 이용 시간은 업무상 또는 기술상 특별한 지장이 없는 한 연중무휴 1일 24시간을 원칙으로 합니다. 단, 사이트는 시스템 정기점검, 증설 및 교체를 위해 사이트가 정한 날이나 시간에 서비스를 일시중단 할 수 있으며 예정된 작업으로 인한 서비스 일시 중단은 사이트의 홈페이지에 사전에 공지하오니 수시로 참고하시길 바랍니다."
-      },
-      {
-        "type": "text",
-        "text": "② 단, 사이트는 다음 경우에 대하여 사전 공지나 예고 없이 서비스를 일시적 혹은 영구적으로 중단할 수 있습니다."
-      },
-      {
-        "type": "text",
-        "text": "- 긴급한 시스템 점검, 증설, 교체, 고장 혹은 오동작을 일으키는 경우"
-      },
-      {
-        "type": "text",
-        "text": "- 국가비상사태, 정전, 천재지변 등의 불가항력적인 사유가 있는 경우"
-      },
-      {
-        "type": "text",
-        "text": "- 전기통신사업법에 규정된 기간통신사업자가 전기통신 서비스를 중지한 경우"
-      },
-      {
-        "type": "text",
-        "text": "- 서비스 이용의 폭주 등으로 정상적인 서비스 이용에 지장이 있는 경우"
-      },
-      {
-        "type": "text",
-        "text": "③ 전항에 의한 서비스 중단의 경우 사이트는 사전에 공지사항 등을 통하여 회원에게 통지합니다. 단, 사이트가 통제할 수 없는 사유로 발생한 서비스의 중단에 대하여 사전공지가 불가능한 경우에는 사후공지로 대신합니다."
-      },
-      {
-        "type": "articleTitle",
-        "text": "제10조 서비스 이용 해지"
-      },
-      {
-        "type": "text",
-        "text": "① 회원이 사이트와의 이용계약을 해지하고자 하는 경우에는 회원 본인이 온라인을 통하여 등록해지 신청을 하여야 합니다. 한편, 사이트 이용 해지와 별개로 사이트에 대한 이용계약 해지는 별도로 하셔야 합니다."
-      },
-      {
-        "type": "text",
-        "text": "② 해지 신청과 동시에 사이트가 제공하는 사이트 관련 프로그램이 회원 관리 화면에서 자동적으로 삭제됨으로 운영자는 더 이상 해지신청자의 정보를 볼 수 없습니다."
-      },
-      {
-        "type": "articleTitle",
-        "text": "제11조 서비스 이용 제한"
-      },
-      {
-        "type": "text",
-        "text": "회원은 다음 각호에 해당하는 행위를 하여서는 아니 되며 해당 행위를 한 경우에 사이트는 회원의 서비스 이용 제한 및 적법한 조치를 할 수 있으며 이용계약을 해지하거나 기간을 정하여 서비스를 중지할 수 있습니다."
-      },
-      {
-        "type": "text",
-        "text": "① 회원 가입시 혹은 가입 후 정보 변경 시 허위 내용을 등록하는 행위"
-      },
-      {
-        "type": "text",
-        "text": "② 타인의 사이트 이용을 방해하거나 정보를 도용하는 행위"
-      },
-      {
-        "type": "text",
-        "text": "③ 사이트의 운영진, 직원 또는 관계자를 사칭하는 행위"
-      },
-      {
-        "type": "text",
-        "text": "④ 사이트, 기타 제3자의 인격권 또는 지적재산권을 침해하거나 업무를 방해하는 행위"
-      },
-      {
-        "type": "text",
-        "text": "⑤ 다른 회원의 ID를 부정하게 사용하는 행위"
-      },
-      {
-        "type": "text",
-        "text": "⑥ 다른 회원에 대한 개인정보를 그 동의 없이 수집, 저장, 공개하는 행위"
-      },
-      {
-        "type": "text",
-        "text": "⑦ 범죄와 결부된다고 객관적으로 판단되는 행위"
-      },
-      {
-        "type": "text",
-        "text": "⑧ 기타 관련 법령에 위배되는 행위"
-      },
-      {
-        "type": "articleTitle",
-        "text": "제12조 게시물의 관리"
-      },
-      {
-        "type": "text",
-        "text": "① 사이트의 게시물과 자료의 관리 및 운영의 책임은 운영자에게 있습니다. 운영자는 항상 불량 게시물 및 자료에 대하여 모니터링을 하여야 하며, 불량 게시물 및 자료를 발견하거나 신고를 받으면 해당 게시물 및 자료를 삭제하고 이를 등록한 회원에게 주의를 주어야 합니다. 한편, 이용회원이 올린 게시물에 대해서는 게시자 본인에게 책임이 있으니 회원 스스로 본 이용약관에서 위배되는 게시물은 게재해서는 안 됩니다."
-      },
-      {
-        "type": "text",
-        "text": "② 정보통신윤리위원회 등 공공기관의 시정요구가 있는 경우 운영자는 회원의 사전동의 없이 게시물을 삭제하거나 이동 할 수 있습니다."
-      },
-      {
-        "type": "text",
-        "text": "③ 불량게시물의 판단기준은 다음과 같습니다."
-      },
-      {
-        "type": "text",
-        "text": "- 다른 회원 또는 제3자에게 심한 모욕을 주거나 명예를 손상하는 내용인 경우"
-      },
-      {
-        "type": "text",
-        "text": "- 공공질서 및 미풍양속에 위반되는 내용을 유포하거나 링크 시키는 경우"
-      },
-      {
-        "type": "text",
-        "text": "- 불법 복제 또는 해킹을 조장하는 내용인 경우"
-      },
-      {
-        "type": "text",
-        "text": "- 영리를 목적으로 하는 광고일 경우"
-      },
-      {
-        "type": "text",
-        "text": "- 범죄와 결부된다고 객관적으로 인정되는 내용일 경우"
-      },
-      {
-        "type": "text",
-        "text": "- 다른 이용자 또는 제3자와 저작권 등 기타 권리를 침해하는 경우"
-      },
-      {
-        "type": "text",
-        "text": "- 기타 관계 법령에 위배된다고 판단되는 경우"
-      },
-      {
-        "type": "text",
-        "text": "④ 사이트 및 운영자는 게시물 등에 대하여 제3자로부터 명예훼손, 지적재산권 등의 권리 침해를 이유로 게시중단 요청을 받은 경우 이를 임시로 게시 중단(전송중단)할 수 있으며, 게시중단 요청자와 게시물 등록자 간에 소송, 합의 기타 이에 준하는 관련 기관의 결정 등이 이루어져 사이트에 접수된 경우 이에 따릅니다."
-      },
-      {
-        "type": "articleTitle",
-        "text": "제13조 게시물의 보관"
-      },
-      {
-        "type": "text",
-        "text": "사이트 운영자가 불가피한 사정으로 본 사이트를 중단하게 될 경우, 회원에게 사전 공지를 하고 게시물의 이전이 쉽도록 모든 조치를 하기 위해 노력합니다."
-      },
-      {
-        "type": "articleTitle",
-        "text": "제14조 게시물에 대한 저작권"
-      },
-      {
-        "type": "text",
-        "text": "① 회원이 사이트 내에 게시한 게시물의 저작권은 게시한 회원에게 귀속됩니다. 또한 사이트는 게시자의 동의 없이 게시물을 상업적으로 이용할 수 없습니다. 다만 비영리 목적인 경우는 그러하지 아니하며, 또한 서비스 내의 게재권을 갖습니다."
-      },
-      {
-        "type": "text",
-        "text": "② 회원은 서비스를 이용하여 취득한 정보를 임의 가공, 판매하는 행위 등 서비스에 게재된 자료를 상업적으로 사용할 수 없습니다."
-      },
-      {
-        "type": "text",
-        "text": "③ 운영자는 회원이 게시하거나 등록하는 사이트 내의 내용물, 게시 내용에 대해 제12조 각호에 해당한다고 판단되는 경우 사전통지 없이 삭제하거나 이동 또는 등록 거부할 수 있습니다."
-      },
-      {
-        "type": "articleTitle",
-        "text": "제15조 손해배상"
-      },
-      {
-        "type": "text",
-        "text": "① 본 사이트의 발생한 모든 민, 형법상 책임은 회원 본인에게 1차적으로 있습니다."
-      },
-      {
-        "type": "text",
-        "text": "② 본 사이트로부터 회원이 받은 손해가 천재지변 등 불가항력적이거나 회원의 고의 또는 과실로 인하여 발생한 때에는 손해배상을 하지 않습니다."
-      },
-      {
-        "type": "articleTitle",
-        "text": "제16조 면책"
-      },
-      {
-        "type": "text",
-        "text": "① 운영자는 회원이 사이트의 서비스 제공으로부터 기대되는 이익을 얻지 못하였거나 서비스 자료에 대한 취사선택 또는 이용으로 발생하는 손해 등에 대해서는 책임이 면제됩니다."
-      },
-      {
-        "type": "text",
-        "text": "② 운영자는 본 사이트의 서비스 기반 및 타 통신업자가 제공하는 전기통신 서비스의 장애로 인한 경우에는 책임이 면제되며 본 사이트의 서비스 기반과 관련되어 발생한 손해에 대해서는 사이트의 이용약관에 준합니다"
-      },
-      {
-        "type": "text",
-        "text": "③ 운영자는 회원이 저장, 게시 또는 전송한 자료와 관련하여 일체의 책임을 지지 않습니다."
-      },
-      {
-        "type": "text",
-        "text": "④ 운영자는 회원의 귀책 사유로 인하여 서비스 이용의 장애가 발생한 경우에는 책임지지 아니합니다."
-      },
-      {
-        "type": "text",
-        "text": "⑤ 운영자는 회원 상호 간 또는 회원과 제3자 상호 간, 기타 회원의 본 서비스 내외를 불문한 일체의 활동(데이터 전송, 기타 커뮤니티 활동 포함)에 대하여 책임을 지지 않습니다."
-      },
-      {
-        "type": "text",
-        "text": "⑥ 운영자는 회원이 게시 또는 전송한 자료 및 본 사이트로 회원이 제공받을 수 있는 모든 자료들의 진위, 신뢰도, 정확성 등 그 내용에 대해서는 책임지지 아니합니다."
-      },
-      {
-        "type": "text",
-        "text": "⑦ 운영자는 회원 상호 간 또는 회원과 제3자 상호 간에 서비스를 매개로 하여 물품거래 등을 한 경우에 그로부터 발생하는 일체의 손해에 대하여 책임지지 아니합니다."
-      },
-      {
-        "type": "text",
-        "text": "⑧ 운영자는 운영자의 귀책 사유 없이 회원간 또는 회원과 제3자간에 발생한 일체의 분쟁에 대하여 책임지지 아니합니다."
-      },
-      {
-        "type": "text",
-        "text": "⑨ 운영자는 서버 등 설비의 관리, 점검, 보수, 교체 과정 또는 소프트웨어의 운용 과정에서 고의 또는 고의에 준하는 중대한 과실 없이 발생할 수 있는 시스템의 장애, 제3자의 공격으로 인한 시스템의 장애, 국내외의 저명한 연구기관이나 보안 관련 업체에 의해 대응 방법이 개발되지 아니한 컴퓨터 바이러스 등의 유포나 기타 운영자가 통제할 수 없는 불가항력적 사유로 인한 회원의 손해에 대하여 책임지지 않습니다."
-      },
-      {
-        "type": "articleTitle",
-        "text": "부칙"
-      },
-      {
-        "type": "text",
-        "text": "이 약관은 <사이트 개설일>부터 시행합니다."
+  "productDetail": {
+    "common": {
+      "consult": "Book a consultation",
+      "viewFeatures": "See key features",
+      "problemChip": "Problem",
+      "problemTag": "Problem {n}",
+      "solutionChip": "Solution",
+      "featuresChip": "Key features",
+      "featuresLabel": "Key features",
+      "customize": "Build your setup",
+      "effectsChip": "Expected impact",
+      "adoption": {
+        "chip": "Deployment",
+        "title": "Start the way <br></br><em>your site needs</em>",
+        "desc": "On a job site or in a factory — from ready-to-use cloud to on-site setups that keep data in-house, <br></br>pick the option that fits how you operate.",
+        "fitLabel": "Best for",
+        "note": "Pricing depends on site size, headcount and the features you need; we'll walk you through it in a consultation.",
+        "plans": {
+          "core": {
+            "en": "Core",
+            "title": "Cloud subscription",
+            "desc": "The fastest way to start: no installation, just create an account.",
+            "items": {
+              "1": "Start right away, nothing to install",
+              "2": "Use it anywhere on mobile and web",
+              "3": "Plans sized to your site and team",
+              "4": "New features delivered automatically"
+            },
+            "fit": "Small and mid-sized sites and factories that want to start fast"
+          },
+          "edge": {
+            "en": "Edge",
+            "title": "On-site subscription",
+            "desc": "An on-premise option where AI runs on an edge server at your site or office.",
+            "items": {
+              "1": "AI processing on your own servers",
+              "2": "Data stays in-house, never sent out",
+              "3": "Includes an edge workstation for AI",
+              "4": "Meets strict security requirements"
+            },
+            "fit": "Sites and factories that can't send data outside"
+          },
+          "glasses": {
+            "en": "Smart Glasses",
+            "title": "Smart glasses",
+            "desc": "A hands-free option that records exactly what you see while you work.",
+            "items": {
+              "1": "Records straight into the service",
+              "2": "Supplied below market price",
+              "3": "Added alongside a Core or Edge plan",
+              "4": "Capture with both hands free"
+            },
+            "fit": "Workers in trades and processes with heavy recording"
+          }
+        }
       }
-    ]
+    },
+    "dp": {
+      "hero": {
+        "chip": "Construction field record automation",
+        "line1": "Just take a photo —",
+        "line2": "construction records and reports",
+        "line3": "are created for you",
+        "desc": "Pick a location and trade on the drawing and shoot — <br></br>AI logs the construction record and even drafts the daily work report."
+      },
+      "problem": {
+        "title": "More records are required, <br></br>yet they still live in <em>group chats and camera rolls</em>",
+        "desc": "Mandatory video recording and tighter safety rules add more records every year, <br></br>but the people available to organize and report them stay the same.",
+        "cards": {
+          "1": {
+            "imageAlt": "A site office stacked with safety documents and binders",
+            "quote": "“What records do we have to submit this time?”",
+            "title": "Compliance records keep growing",
+            "desc": "With mandatory site video recording and stricter safety regulations, the records a site must keep and prove keep piling up."
+          },
+          "2": {
+            "imageAlt": "Group-chat photos on a smartphone resting on rebar",
+            "quote": "“Who posted that rebar photo, and where?”",
+            "title": "Photos are scattered everywhere",
+            "desc": "Construction photos end up across group chats and personal camera rolls, and only the person who took them knows where and what they show."
+          },
+          "3": {
+            "imageAlt": "A site office desk late at night with a daily report in progress",
+            "quote": "“The site work's done — now the paperwork starts.”",
+            "title": "Reports get rewritten every day",
+            "desc": "Every evening, the day's photos are gathered again and copied into daily reports and inspection documents."
+          },
+          "4": {
+            "imageAlt": "Cracks and leak stains on a new apartment wall marked with defect stickers",
+            "quote": "“How do we prove it was built right back then?”",
+            "title": "No evidence when defects or disputes arise",
+            "desc": "Without a record of when, where and how work was done, settling defect liability costs time and money."
+          }
+        }
+      },
+      "solution": {
+        "title": "Pick it on the drawing, shoot it, and <br></br><em>records and reports</em> are done",
+        "desc": "Crews just take photos, as easily as in a familiar messenger or camera roll. <br></br>Location, time and trade are captured together, and the records become the report.",
+        "steps": {
+          "1": {
+            "imageAlt": "Selecting a location on the drawing",
+            "title": "Choose location and trade on the drawing",
+            "desc": "Tap a location tag on the drawing and pick the trade. This sets where and for which work the record is kept."
+          },
+          "2": {
+            "imageAlt": "Mobile screen where AI filled in a draft after a photo",
+            "title": "Shoot, and AI writes the draft",
+            "desc": "When you take a photo, AI analyzes it and fills in a draft of the work done. Location, time and trade are saved automatically."
+          },
+          "3": {
+            "imageAlt": "AI-generated daily report screen",
+            "title": "Daily reports and documents, auto-completed",
+            "desc": "Accumulated records become drafts of daily reports and inspection documents. Just review and send."
+          }
+        }
+      },
+      "features": {
+        "title": "From photo to report, <br></br>site work in <em>one app</em>",
+        "tabs": {
+          "1": {
+            "tab": "Records & drawings",
+            "eyebrow": "01 · RECORD & DRAWING",
+            "title": "Construction records linked <br></br>to locations on the drawing",
+            "desc": "Every record is tied to a spot on the drawing — tap a location to see its full construction history.",
+            "imageAlt": "Construction records linked to drawing locations"
+          },
+          "2": {
+            "tab": "Auto daily reports",
+            "eyebrow": "02 · DAILY REPORT",
+            "title": "Daily reports written <br></br>from your records",
+            "desc": "AI analyzes the day's construction records and site data to complete the daily report.",
+            "imageAlt": "AI-generated daily report screen"
+          },
+          "3": {
+            "tab": "Defect repair requests",
+            "eyebrow": "03 · DEFECT REPAIR",
+            "title": "Defect repair management that <br></br>settles disputes transparently",
+            "desc": "Repair records backed by location and time metadata make responsibility clear.",
+            "imageAlt": "Defect repair request mobile screen"
+          },
+          "4": {
+            "tab": "Safety checks",
+            "eyebrow": "04 · SAFETY CHECK",
+            "title": "Safety checklists that <br></br>prevent serious accidents",
+            "desc": "Check each site's key hazards in advance and keep the results as legal evidence.",
+            "imageAlt": "Safety checklist and signature screen"
+          },
+          "5": {
+            "tab": "AI messenger & TBM",
+            "eyebrow": "05 · AI MESSENGER",
+            "title": "An AI messenger combining <br></br>location-based chat and safety",
+            "desc": "Talk in project channels and collaborate with messages pinned to drawing locations.",
+            "imageAlt": "AI messenger and TBM screen"
+          },
+          "6": {
+            "tab": "Document management",
+            "eyebrow": "06 · DOCUMENTS",
+            "title": "Project documents filled in <br></br>without manual entry",
+            "desc": "Manage key documents like construction ledgers and progress-payment claims in one place.",
+            "imageAlt": "Adding a project document"
+          },
+          "7": {
+            "tab": "Budget & schedule",
+            "eyebrow": "07 · SCHEDULE & BUDGET",
+            "title": "See project status <br></br>at a glance",
+            "desc": "Visualize cash flow from document data and track schedule progress on one screen.",
+            "imageAlt": "Budget chart and schedule screen"
+          }
+        }
+      },
+      "effects": {
+        "title": "Less time on paperwork, <br></br>more trust backed by evidence",
+        "desc": "Standardized evidence turns post-verification and dispute response into a system.",
+        "cards": {
+          "1": {
+            "category": "Reporting",
+            "title": "Less time writing reports",
+            "desc": "Site records become drafts of daily reports and inspection documents, so crews can focus on quality."
+          },
+          "2": {
+            "category": "Approvals",
+            "title": "Shorter approval wait times",
+            "desc": "Approvals that once meant carrying paper around finish inside the app — no more waiting from record to sign-off."
+          },
+          "3": {
+            "category": "Wasted time",
+            "title": "Time spent finding info and handling disputes",
+            "desc": "Construction professionals spend 35% of their time searching for data, resolving conflicts and redoing work. Keeping records in one place cuts this first."
+          },
+          "4": {
+            "category": "Rework",
+            "title": "Rework caused by communication and information issues",
+            "desc": "Nearly half of rework comes from wrong or hard-to-find information. Records tagged with location and time keep everyone on the same page."
+          }
+        },
+        "note": "90%: based on a KEPCO PoC · 96%: Korean Journal of Construction Engineering and Management Vol. 25 No. 3 (2024), test report approval 436 min → 13.8 min · 35%, 48%: Autodesk·FMI “Construction Disconnected” (2018) · Figures from external studies may vary by site."
+      }
+    },
+    "dx": {
+      "hero": {
+        "chip": "Manufacturing records & standardization",
+        "line1": "One QR scan,",
+        "line2": "and every product's history",
+        "line3": "is recorded automatically",
+        "desc": "Built for manufacturers who assemble parts into equipment. <br></br>From receiving materials to assembly, shipping tests and certificates, every scan on the floor <br></br>connects into a single product history."
+      },
+      "problem": {
+        "title": "Manufacturing records still live <br></br>on <em>paper and in people's heads</em>",
+        "desc": "When the parts, assembly steps and test results for one machine are scattered across different places, <br></br>tracing a single defect takes days.",
+        "cards": {
+          "1": {
+            "imageAlt": "A factory office desk scattered with papers and binders",
+            "quote": "“Which LOT of parts went into that machine?”",
+            "title": "Records are scattered",
+            "desc": "Receiving in Excel, work in handwritten logs, tests on separate forms. Pulling together one product's history means digging through many documents."
+          },
+          "2": {
+            "imageAlt": "Parts boxes with hold tags on a material shelf",
+            "quote": "“We still don't know how many machines are affected.”",
+            "title": "Defect tracing is slow",
+            "desc": "When one parts LOT has a problem, finding every machine it went into takes ages — and shipped units are easy to miss."
+          },
+          "3": {
+            "imageAlt": "Paper test reports and test equipment on a shipping test bench",
+            "quote": "“Testing's done, but the certificate isn't.”",
+            "title": "Certificates are rewritten every time",
+            "desc": "Shipping test results and photos are gathered again and copied into certificates for each machine, with mistakes creeping in along the way."
+          },
+          "4": {
+            "imageAlt": "An expert's hands tightening a bolt with a torque wrench, next to a notebook",
+            "quote": "“Only the foreman knows that.”",
+            "title": "Know-how lives only in people",
+            "desc": "Field know-how like fastening torque and replacement order lives in veterans' heads, so newcomers have to ask every time."
+          }
+        }
+      },
+      "solution": {
+        "title": "<em>One scan</em> on the floor, <br></br>and Rename DX connects the rest",
+        "desc": "Workers simply scan QR codes and take photos as usual. <br></br>Records link automatically from materials → work → tests → shipping into one product history.",
+        "steps": {
+          "1": {
+            "imageAlt": "Material QR scan screen",
+            "title": "Scan the QR",
+            "desc": "Point at the QR on a material label <br></br>to identify the item and LOT instantly"
+          },
+          "2": {
+            "imageAlt": "Material details screen",
+            "title": "Check the material",
+            "desc": "Storage location, current stock <br></br>and recent movements at a glance"
+          },
+          "3": {
+            "imageAlt": "Receiving registration screen",
+            "title": "Register with a photo",
+            "desc": "The label photo automatically checks <br></br>that item and LOT match"
+          },
+          "4": {
+            "imageAlt": "Receiving complete screen",
+            "title": "History links automatically",
+            "desc": "The LOT is linked automatically <br></br>to the history of the machine it goes into"
+          },
+          "5": {
+            "imageAlt": "Equipment history screen",
+            "title": "View equipment history",
+            "desc": "Parts, assembly, tests and photos <br></br>under a single serial number"
+          }
+        }
+      },
+      "features": {
+        "title": "From receiving to shipping, <br></br>everything the floor needs <em>in one place</em>",
+        "tabs": {
+          "1": {
+            "tab": "Inventory & movements",
+            "eyebrow": "01 · INVENTORY",
+            "title": "Stock and movements by warehouse, <br></br>in real time",
+            "desc": "Materials received by QR update inventory instantly, and you're alerted before stock falls below safety levels.",
+            "imageAlt": "Inventory dashboard by warehouse"
+          },
+          "2": {
+            "tab": "Work guides",
+            "eyebrow": "02 · WORK GUIDE",
+            "title": "Standard work guides for <br></br>the same quality from anyone",
+            "desc": "Each assembly step shows the materials, tools and sequence with photos, drawings and video.",
+            "imageAlt": "Standard work guide on a tablet"
+          },
+          "3": {
+            "tab": "Production",
+            "eyebrow": "03 · PRODUCTION",
+            "title": "Process progress by work order <br></br>on one screen",
+            "desc": "See which process each serial is in and where defects occurred, straight from field records and photos.",
+            "imageAlt": "Production management by work order"
+          },
+          "4": {
+            "tab": "LOT & serial tracing",
+            "eyebrow": "04 · TRACEABILITY",
+            "title": "Find affected machines <br></br>from a single defective LOT",
+            "desc": "A tree view shows the links from parts to machines (backward) and machines to parts (forward).",
+            "imageAlt": "LOT and serial tracing tree"
+          },
+          "5": {
+            "tab": "Shipping certificates",
+            "eyebrow": "05 · CERTIFICATE",
+            "title": "Field records become <br></br>shipping certificates",
+            "desc": "Test results and photos are gathered automatically into a certificate, approved on the same screen. Test items and forms can be configured to fit each company.",
+            "imageAlt": "Shipping certificate screen"
+          },
+          "6": {
+            "tab": "Digital twin",
+            "eyebrow": "06 · DIGITAL TWIN",
+            "title": "See where materials and machines are <br></br>on the floor plan",
+            "desc": "Map warehouses, assembly lines, test rooms and shipping areas on the factory plan and follow material flow.",
+            "imageAlt": "Factory digital twin screen"
+          },
+          "7": {
+            "tab": "On-premise AI chatbot",
+            "eyebrow": "07 · ON-PREMISE AI",
+            "title": "AI trained on your know-how <br></br>answers from your own servers",
+            "desc": "AI trained on work manuals and field know-how answers questions, showing sources and related work guides.",
+            "imageAlt": "On-premise AI chatbot screen"
+          }
+        }
+      },
+      "effects": {
+        "title": "Less time recording, <br></br>a history you can trust",
+        "desc": "When field records become data, tracing, reporting and training all change.",
+        "cards": {
+          "1": {
+            "category": "Documentation",
+            "title": "Less time writing reports",
+            "desc": "Field records become drafts of daily reports and certificates, cutting copying time and input errors alike."
+          },
+          "2": {
+            "category": "Quality",
+            "title": "Lower defect rate",
+            "desc": "LOT and serial tracing plus required checks at each step catch defects before shipping and pinpoint the cause."
+          },
+          "3": {
+            "category": "Productivity",
+            "title": "Higher productivity",
+            "desc": "Standard work guides and an AI chatbot cut time spent waiting on veterans, so everyone works in the same order."
+          },
+          "4": {
+            "category": "Delivery",
+            "title": "Shorter lead times",
+            "desc": "Low-stock alerts and per-process progress reveal delays early and shorten the wait for certificates."
+          }
+        },
+        "note": "90%: based on a KEPCO PoC · 43.5%, 30%, 15.5%: Ministry of SMEs and Startups smart factory adoption survey"
+      }
+    }
+  },
+  "about": {
+    "hero": {
+      "chip": "Digital Presso",
+      "line1": "With data from the field,",
+      "line2": "we build <grad>industry's tomorrow</grad>",
+      "desc": "digitalPresso is an AI company that connects records scattered across construction and manufacturing sites into data, <br></br>helping teams make faster, more accurate decisions."
+    },
+    "overview": {
+      "chip": "Overview",
+      "title": "An AI company that knows the field, <br></br><em>digitalPresso</em>",
+      "lead1": "Construction sites and factories produce countless photos and documents every day, yet most end up scattered across group chats, camera rolls and paper logs. digitalPresso <b>structures these records by location, time and task</b>, and lets AI produce the reports and evidence so field teams can focus on their real work.",
+      "lead2": "We started as an in-house venture of KEPCO, built a construction field record automation service, and are now extending the same technology to manufacturing.",
+      "stats": {
+        "1": {
+          "unit": "",
+          "title": "Founded",
+          "desc": "Started as a KEPCO in-house venture"
+        },
+        "2": {
+          "unit": "",
+          "title": "Service areas",
+          "desc": "Construction · Manufacturing"
+        },
+        "3": {
+          "unit": "+",
+          "title": "Government & public selections and awards",
+          "desc": "As of Dec 2026"
+        },
+        "4": {
+          "unit": "+",
+          "title": "Intellectual property",
+          "desc": "3 patents · 4 trademarks"
+        }
+      }
+    },
+    "journey": {
+      "chip": "Our journey",
+      "title": "Starting from field problems, <br></br>moving toward <em>field data</em>",
+      "desc": "We began by reducing the work of recording, and have expanded step by step so those records become assets for AI.",
+      "steps": {
+        "1": {
+          "year": "2024",
+          "title": "Born on power sites",
+          "desc": "We began as a KEPCO in-house venture solving record-keeping on electrical construction sites, cutting report-writing time by 90% in a PoC."
+        },
+        "2": {
+          "year": "2025",
+          "title": "Across construction",
+          "desc": "Rename DP brought construction records, defect repair, safety checks and daily reports together for construction sites at large."
+        },
+        "3": {
+          "year": "2026",
+          "title": "Manufacturing & public validation",
+          "desc": "We entered manufacturing with Rename DX and validated our technology through the K-water K-Testbed and KALIS certified technology adoption."
+        },
+        "4": {
+          "year": "NEXT",
+          "title": "Training data <br></br>for Physical AI",
+          "desc": "We are extending the structured records built on site into training data that robots and Physical AI can learn from."
+        }
+      }
+    },
+    "vision": {
+      "chip": "Vision",
+      "title": "Dynamic Integration, <br></br><grad>Pragmatic Innovation</grad>",
+      "desc": "digitalPresso was founded to resolve the information asymmetry between companies <br></br>through innovation in building and managing data.",
+      "cards": {
+        "1": {
+          "en": "Dynamic Integration",
+          "title": "Bringing scattered information together",
+          "desc": "We connect records spread across sites, offices, partners and clients into one dataset, so everyone sees and decides on the same information."
+        },
+        "2": {
+          "en": "Pragmatic Innovation",
+          "title": "Innovation that works on site today",
+          "desc": "Not technology for its own sake — we create and manage data in ways field teams can use right away."
+        },
+        "3": {
+          "en": "Data-driven Decisions",
+          "title": "Decisions made with data",
+          "desc": "We support efficient decisions and resource management based on accumulated data, raising competitiveness in the field."
+        }
+      }
+    },
+    "team": {
+      "chip": "Team",
+      "title": "Two divisions that know <br></br><em>both the field and AI</em>",
+      "desc": "Business and technology move as one team, quickly turning customers' field problems into product.",
+      "divisions": {
+        "1": {
+          "name": "Business Strategy Division",
+          "units": {
+            "1": {
+              "tag": "Management",
+              "items": {
+                "1": "Strategy and overall operations",
+                "2": "Setting company vision and goals",
+                "3": "Analyzing and managing key metrics",
+                "4": "Performance review and improvement"
+              }
+            },
+            "2": {
+              "tag": "Sales",
+              "items": {
+                "1": "Sales strategy and execution",
+                "2": "Customer management and new accounts",
+                "3": "Revenue targets and tracking",
+                "4": "Market and competitor analysis"
+              }
+            },
+            "3": {
+              "tag": "CX·CS·Marketing",
+              "items": {
+                "1": "Customer experience design and touchpoints",
+                "2": "Customer service quality",
+                "3": "Marketing strategy and execution",
+                "4": "Data-driven performance optimization"
+              }
+            }
+          }
+        },
+        "2": {
+          "name": "AI Service Development Division",
+          "units": {
+            "1": {
+              "tag": "R&D",
+              "items": {
+                "1": "Researching and adopting new technology",
+                "2": "Experiments for product innovation",
+                "3": "Prototyping new products for market needs",
+                "4": "Tracking and applying AI trends"
+              }
+            },
+            "2": {
+              "tag": "Dev",
+              "items": {
+                "1": "Software and system development",
+                "2": "Coding, testing and debugging",
+                "3": "Analyzing requirements and proposing solutions",
+                "4": "Improving systems for performance"
+              }
+            },
+            "3": {
+              "tag": "BX·UX·UI Design",
+              "items": {
+                "1": "Brand experience and consistency",
+                "2": "Interface design guidelines",
+                "3": "Service experience based on user journeys",
+                "4": "Insight-driven design optimization"
+              }
+            }
+          }
+        }
+      }
+    },
+    "office": {
+      "chip": "Office",
+      "title": "Growing together with <br></br><em>autonomy and responsibility</em>",
+      "desc": "Everyone leads their own work with freedom and responsibility, <br></br>in a flexible environment where creativity and collaboration thrive.",
+      "photos": {
+        "1": {
+          "title": "Office",
+          "desc": "Where we work together",
+          "alt": "digitalPresso workspace"
+        },
+        "2": {
+          "title": "Lounge",
+          "desc": "A lounge shared by resident companies",
+          "alt": "Shared lounge"
+        },
+        "3": {
+          "title": "Conference Room",
+          "desc": "For customer and partner meetings",
+          "alt": "Conference room"
+        },
+        "4": {
+          "title": "Testbed Zone",
+          "desc": "Where we validate equipment and technology",
+          "alt": "Equipment testbed"
+        }
+      }
+    },
+    "history": {
+      "chip": "History",
+      "title": "The <em>record of our journey</em>",
+      "years": {
+        "2026": {
+          "1": {
+            "month": "12",
+            "text": "Won a <b>KRW 120M manufacturing AX (Rename DX) contract</b>"
+          },
+          "2": {
+            "month": "12",
+            "text": "<b>Selected as a supplier</b> for MSS smart manufacturing innovation (manufacturing AI)"
+          },
+          "3": {
+            "month": "11",
+            "text": "<b>Certified technology adoption</b> at the KALIS SME technology market"
+          },
+          "4": {
+            "month": "11",
+            "text": "<b>Selected for the K-water K-Testbed</b> demonstration"
+          },
+          "5": {
+            "month": "11",
+            "text": "Selected for FKI startup, KOEMA overseas market and KDN win-win support programs"
+          },
+          "6": {
+            "month": "11",
+            "text": "Joined GMEP 2026 (Berlin·Helsinki) and SLUSH 2026"
+          },
+          "7": {
+            "month": "10",
+            "text": "Signed a smart glasses MOU with Surrich International·M&lak (Shenzhen, China)"
+          },
+          "8": {
+            "month": "08",
+            "text": "Final selection for KICXUP Challenge & Local"
+          },
+          "9": {
+            "month": "07",
+            "text": "Selected for the MSS Startup Growth Technology Development Program (<b>Didimdol</b>)"
+          },
+          "10": {
+            "month": "07",
+            "text": "Joined <b>NVIDIA Inception</b>; won the 2026 Korea Residential Environment Award"
+          },
+          "11": {
+            "month": "06",
+            "text": "Selected as a resident of Pangyo Startup Zone, Gyeonggi CCEI"
+          },
+          "12": {
+            "month": "01",
+            "text": "<b>Certified as a venture company (innovative growth)</b>"
+          },
+          "13": {
+            "month": "01",
+            "text": "Selected as a KICT family company"
+          },
+          "14": {
+            "month": "01",
+            "text": "Selected for KISED global accelerating (linked to a Deutsche Bahn global PoC)"
+          }
+        },
+        "2025": {
+          "1": {
+            "month": "10",
+            "text": "Signed an AI demonstration agreement with Gwangju Metropolitan City"
+          },
+          "2": {
+            "month": "04",
+            "text": "<b>Selected for the 15th Youth Startup Academy</b> (KOSME)"
+          },
+          "3": {
+            "month": "01",
+            "text": "Selected as a startup by KIBO"
+          }
+        },
+        "2024": {
+          "1": {
+            "month": "10",
+            "text": "Launched the RENAME DP MVP; ran a KEPCO PoC"
+          },
+          "2": {
+            "month": "07",
+            "text": "<b>Signed an in-house venture MOU</b> with KEPCO"
+          },
+          "3": {
+            "month": "05",
+            "text": "<b>Founded digitalPresso Inc.</b>"
+          }
+        }
+      }
+    }
+  },
+  "pageHero": {
+    "news": {
+      "chip": "News",
+      "line1": "What's new at",
+      "line2": "digitalPresso",
+      "desc": "From company news to construction and manufacturing trends and AI stories — <br></br>the changes reshaping the field, all in one place."
+    },
+    "blog": {
+      "chip": "Blog",
+      "line1": "Stories changing the field",
+      "line2": "from Digital Presso",
+      "desc": "From service introductions to how-to guides and case studies — <br></br>writing that helps construction and manufacturing go digital."
+    }
   }
 }

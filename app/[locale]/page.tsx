@@ -1,23 +1,7 @@
 // app/[locale]/page.tsx
 
 import type { Metadata } from "next";
-import { HomeBlueprintSection } from '@/src/features/home/components/HomeBlueprintSection/HomeBlueprintSection';
-import { HomeReportSection } from '@/src/features/home/components/HomeReportSection/HomeReportSection';
-import { HomeScheduleSection } from '@/src/features/home/components/HomeScheduleSection/HomeScheduleSection';
-import { HomeCopilotSection } from '@/src/features/home/components/HomeCopilotSection/HomeCopilotSection';
-import { HomeSegmentSection } from '@/src/features/home/components/HomeSegmentSection/HomeSegmentSection';
-import { HomeResultSection } from '@/src/features/home/components/HomeResultSection/HomeResultSection';
-import { HomeSupportSection } from '@/src/features/home/components/HomeSupportSection/HomeSupportSection';
-import { HomeCtaCardsSection } from '@/src/features/home/components/HomeCtaCardsSection/HomeCtaCardsSection';
-import { HomeSafetySection } from '@/src/features/home/components/HomeSafetySection/HomeSafetySection';
-import { HomeRecordSection } from '@/src/features/home/components/HomeRecordSection/HomeRecordSection';
-import { HomeDefectSection } from '@/src/features/home/components/HomeDefectSection/HomeDefectSection';
-import { HomeTalkSection } from '@/src/features/home/components/HomeTalkSection/HomeTalkSection';
-import { HomeHero } from '@/src/features/home/components/HomeHero/HomeHero';
-import { HomePartnerCarousel } from '@/src/features/home/components/HomePartnerCarousel/HomePartnerCarousel';
-import { HomeHeroCarousel } from '@/src/features/home/components/HomeHeroCarousel/HomeHeroCarousel';
-import { HomePlatformSection } from '@/src/features/home/components/HomePlatformSection/HomePlatformSection';
-import { HomeProblemSection } from '@/src/features/home/components/HomeProblemSection/HomeProblemSection';
+import { LandingPage } from '@/src/features/home/components/Landing/LandingPage';
 import { buildPageMetadata, isAppLocale, type AppLocale } from '@/lib/seo';
 
 interface HomePageProps {
@@ -26,24 +10,24 @@ interface HomePageProps {
 
 const HOME_META: Record<AppLocale, { title: string; description: string }> = {
   ko: {
-    title: "디지털프레소(digitalPresso) | RENAME DP 현장 기록·안전·품질 관리 솔루션",
+    title: "디지털프레소(digitalPresso) | AI 현장기록 자동화 RENAME DP · RENAME DX",
     description:
-      "디지털프레소(digitalPresso)는 건설 현장 데이터를 AI로 자동 정리해 기록, 보고, 안전·품질 관리를 효율화하는 RENAME DP 솔루션을 제공합니다.",
+      "찍고 스캔하면, 현장서류부터 로봇학습데이터까지 책임집니다. 건설은 사진과 음성으로(RENAME DP), 제조는 QR 스캔으로(RENAME DX) 현장 기록을 자동화합니다.",
   },
   en: {
-    title: "digitalPresso (디지털프레소) | RENAME DP Field Record, Safety, and Quality Platform",
+    title: "digitalPresso (디지털프레소) | AI Field Record Automation — RENAME DP · RENAME DX",
     description:
-      "digitalPresso (디지털프레소) provides RENAME DP, an AI-powered platform that automates field records, reporting, and safety-quality operations for construction teams.",
+      "Snap it, scan it — from site paperwork to robot training data. digitalPresso automates field records with photos and voice for construction (RENAME DP) and QR scans for manufacturing (RENAME DX).",
   },
   zh: {
-    title: "digitalPresso（디지털프레소）| RENAME DP 现场记录·安全·质量管理解决方案",
+    title: "digitalPresso（디지털프레소）| AI现场记录自动化 RENAME DP · RENAME DX",
     description:
-      "digitalPresso（디지털프레소）提供 RENAME DP 解决方案，该方案利用人工智能自动整理施工现场数据，从而提升记录、报告以及安全与质量管理的效率。",
+      "拍一拍、扫一扫，从现场文件到机器人训练数据全部交给我们。建筑用照片和语音（RENAME DP），制造用二维码扫描（RENAME DX），实现现场记录自动化。",
   },
   ja: {
-    title: "digitalPresso (디지털프레소) | RENAME DP 現場記録・安全・品質管理プラットフォーム",
+    title: "digitalPresso (디지털프레소) | AI現場記録の自動化 RENAME DP · RENAME DX",
     description:
-      "digitalPresso（디지털프레소）のAIプラットフォームRENAME DPで、建設現場の記録・報告・安全品質管理を自動化し、業務効率を高めます。",
+      "撮ってスキャンするだけで、現場書類からロボット学習データまで。建設は写真と音声で（RENAME DP）、製造はQRスキャンで（RENAME DX）現場記録を自動化します。",
   },
 };
 
@@ -66,23 +50,7 @@ export async function generateMetadata({
 export default function HomePage() {
   return (
     <main>
-      <HomeHero />
-      <HomeProblemSection />
-      <HomePartnerCarousel />
-      <HomeResultSection />
-      <HomePlatformSection />
-      <HomeBlueprintSection />
-      <HomeSafetySection />
-      <HomeRecordSection />
-      <HomeDefectSection />
-      <HomeTalkSection />
-      <HomeReportSection />
-      <HomeScheduleSection />
-      <HomeCopilotSection />
-      <HomeSegmentSection />
-      <HomeSupportSection />
-      <HomeHeroCarousel />
-      <HomeCtaCardsSection />
+      <LandingPage />
     </main>
   );
 }

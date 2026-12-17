@@ -1,12 +1,17 @@
 // src/features/contact/components/ContactForm/ContactForm.tsx
+// Glass form on the contact hero (reference HTML ".ct-form"), posting to /api/contact.
 
 'use client';
 
 import { useState } from 'react';
-import { useForm, Controller } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { trackEvent } from '@/lib/analytics/gtag';
+import { ArrowRight, Check, Mail } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
+import { trackEvent } from '@/lib/analytics/gtag';
+import shared from '@/src/features/home/components/Landing/landing.module.css';
+import { richTags } from '@/src/features/home/components/Landing/landingUtils';
 import {
   contactFormSchema,
   type ContactFormData,
@@ -31,315 +36,190 @@ const SOURCE_TYPE_OPTIONS: { value: SourceType; labelKey: string }[] = [
   { value: SourceType.OTHER_CHANNEL, labelKey: 'other' },
 ];
 
-const PHONE_FORMAT_REGEX = /[^0-9]/g;
-
 function formatPhoneNumber(raw: string): string {
-  const digits = raw.replace(PHONE_FORMAT_REGEX, '');
+  const digits = raw.replace(/[^0-9]/g, '');
   if (digits.length <= 3) return digits;
   if (digits.length <= 7) return `${digits.slice(0, 3)}-${digits.slice(3)}`;
   return `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7, 11)}`;
 }
 
-function SuccessView({
-  message,
-  subMessage,
-}: {
-  message: string;
-  subMessage: string;
-}) {
-  return (
-    <div className={styles.successWrapper}>
-      <div className={styles.successIcon} aria-hidden="true">
-        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-          <circle cx="24" cy="24" r="24" fill="#2b7fff" fillOpacity="0.1" />
-          <path
-            d="M14 24L21 31L34 17"
-            stroke="#2b7fff"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </div>
-      <p className={styles.successMessage}>{message}</p>
-      <p className={styles.successSubMessage}>{subMessage}</p>
-    </div>
-  );
-}
-
-export function ContactForm() {
+export function ContactForm({ className, style }: { className?: string; style?: React.CSSProperties }) {
   const t = useTranslations('contact.form');
-  const [isSuccess, setIsSuccess] = useState(false);
+  const tp = useTranslations('contact.page');
+  const [isDone, setIsDone] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
     handleSubmit,
-    control,
-    formState: { errors, isSubmitting, isValid },
+    reset,
+    formState: { errors, isSubmitting },
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactFormSchema),
-    mode: 'onChange',
+    mode: 'onSubmit',
+    reValidateMode: 'onChange',
+    shouldFocusError: true,
+    defaultValues: { phone: '', privacyConsent: false },
   });
 
-  const getErrorMessage = (messageKey: string | undefined): string => {
-    switch (messageKey) {
-      case 'inquiryTypeRequired': return t('errors.inquiryTypeRequired');
-      case 'organizationRequired': return t('errors.organizationRequired');
-      case 'nameRequired':         return t('errors.nameRequired');
-      case 'emailRequired':        return t('errors.emailRequired');
-      case 'emailInvalid':         return t('errors.emailInvalid');
-      case 'sourceRequired':       return t('errors.sourceRequired');
-      case 'messageRequired':      return t('errors.messageRequired');
-      case 'privacyRequired':      return t('errors.privacyRequired');
-      default:                     return messageKey ?? '';
-    }
-  };
+  const errorText = (key: string | undefined) => (key ? t(`errors.${key}` as 'errors.nameRequired') : '');
+  const fieldClass = (bad: boolean, extra = '') =>
+    [styles.field, extra, bad ? styles.bad : ''].filter(Boolean).join(' ');
 
   const onSubmit = async (data: ContactFormData) => {
     setSubmitError(null);
-
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
-
-      if (!response.ok) {
-        throw new Error(`HTTP error: ${response.status}`);
-      }
-
+      if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
       trackEvent('generate_lead', { form: 'contact' });
-      setIsSuccess(true);
+      setIsDone(true);
     } catch {
       setSubmitError(t('errorMessage'));
     }
   };
 
-  if (isSuccess) {
-    return (
-      <SuccessView
-        message={t('successMessage')}
-        subMessage={t('successSubMessage')}
-      />
-    );
-  }
+  const startOver = () => {
+    reset();
+    setSubmitError(null);
+    setIsDone(false);
+  };
+
+  const phone = register('phone');
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit(onSubmit)} noValidate>
-      {/* 문의 유형 */}
-      <div className={styles.fieldGroup}>
-        <label className={styles.label}>
+    <form
+      className={`${styles.form}${className ? ` ${className}` : ''}`}
+      style={style}
+      onSubmit={handleSubmit(onSubmit)}
+      noValidate
+    >
+      <h2 className={styles.title}>{tp.rich('formTitle', richTags())}</h2>
+
+      <fieldset className={fieldClass(!!errors.inquiryType, styles.full)}>
+        <legend>
           {t('inquiryType.label')}
-          <span className={styles.required}>*</span>
-        </label>
-        <Controller
-          name="inquiryType"
-          control={control}
-          render={({ field }) => (
-            <div className={styles.chipGroup} role="group" aria-label={t('inquiryType.label')}>
-              {INQUIRY_TYPE_OPTIONS.map(({ value, labelKey }) => (
-                <button
-                  key={value}
-                  type="button"
-                  className={`${styles.chip} ${field.value === value ? styles.chipSelected : ''}`}
-                  onClick={() => field.onChange(value)}
-                  aria-pressed={field.value === value}
-                >
-                  {t(`inquiryType.options.${labelKey}`)}
-                </button>
-              ))}
-            </div>
-          )}
+          <i>*</i>
+        </legend>
+        <div className={styles.chips}>
+          {INQUIRY_TYPE_OPTIONS.map(({ value, labelKey }) => (
+            <label key={value} className={styles.chip}>
+              <input type="radio" value={value} {...register('inquiryType')} />
+              <span>{t(`inquiryType.options.${labelKey}`)}</span>
+            </label>
+          ))}
+        </div>
+        <p className={styles.error}>{errorText(errors.inquiryType?.message)}</p>
+      </fieldset>
+
+      <label className={fieldClass(!!errors.organization)}>
+        <span>
+          {t('organization.label')}
+          <i>*</i>
+        </span>
+        <input placeholder={t('organization.placeholder')} aria-invalid={!!errors.organization} {...register('organization')} />
+        <p className={styles.error}>{errorText(errors.organization?.message)}</p>
+      </label>
+
+      <label className={fieldClass(!!errors.name)}>
+        <span>
+          {t('name.label')}
+          <i>*</i>
+        </span>
+        <input placeholder={t('name.placeholder')} aria-invalid={!!errors.name} {...register('name')} />
+        <p className={styles.error}>{errorText(errors.name?.message)}</p>
+      </label>
+
+      <label className={fieldClass(!!errors.email)}>
+        <span>
+          {t('email.label')}
+          <i>*</i>
+        </span>
+        <span className={styles.withIcon}>
+          <Mail className={styles.inputIcon} strokeWidth={2} aria-hidden />
+          <input type="email" placeholder={t('email.placeholder')} aria-invalid={!!errors.email} {...register('email')} />
+        </span>
+        <p className={styles.error}>{errorText(errors.email?.message)}</p>
+      </label>
+
+      <label className={styles.field}>
+        <span>{t('phone.label')}</span>
+        <input
+          type="tel"
+          placeholder={t('phone.placeholder')}
+          {...phone}
+          onChange={(e) => {
+            e.target.value = formatPhoneNumber(e.target.value);
+            void phone.onChange(e);
+          }}
         />
-        {errors.inquiryType && (
-          <span className={styles.errorText} role="alert">
-            {getErrorMessage(errors.inquiryType.message)}
-          </span>
-        )}
-      </div>
+      </label>
 
-      {/* 소속 / 이름 */}
-      <div className={styles.row}>
-        <div className={styles.fieldGroup}>
-          <label htmlFor="contact-organization" className={styles.label}>
-            {t('organization.label')}
-            <span className={styles.required}>*</span>
-          </label>
-          <input
-            id="contact-organization"
-            type="text"
-            placeholder={t('organization.placeholder')}
-            className={styles.input}
-            aria-invalid={!!errors.organization}
-            {...register('organization')}
-          />
-          {errors.organization && (
-            <span className={styles.errorText} role="alert">
-              {getErrorMessage(errors.organization.message)}
-            </span>
-          )}
-        </div>
-
-        <div className={styles.fieldGroup}>
-          <label htmlFor="contact-name" className={styles.label}>
-            {t('name.label')}
-            <span className={styles.required}>*</span>
-          </label>
-          <input
-            id="contact-name"
-            type="text"
-            placeholder={t('name.placeholder')}
-            className={styles.input}
-            aria-invalid={!!errors.name}
-            {...register('name')}
-          />
-          {errors.name && (
-            <span className={styles.errorText} role="alert">
-              {getErrorMessage(errors.name.message)}
-            </span>
-          )}
-        </div>
-      </div>
-
-      {/* 이메일 / 연락처 */}
-      <div className={styles.row}>
-        <div className={styles.fieldGroup}>
-          <label htmlFor="contact-email" className={styles.label}>
-            {t('email.label')}
-            <span className={styles.required}>*</span>
-          </label>
-          <input
-            id="contact-email"
-            type="email"
-            placeholder={t('email.placeholder')}
-            className={styles.input}
-            aria-invalid={!!errors.email}
-            {...register('email')}
-          />
-          {errors.email && (
-            <span className={styles.errorText} role="alert">
-              {getErrorMessage(errors.email.message)}
-            </span>
-          )}
-        </div>
-
-        <div className={styles.fieldGroup}>
-          <label htmlFor="contact-phone" className={styles.label}>
-            {t('phone.label')}
-          </label>
-          <Controller
-            name="phone"
-            control={control}
-            render={({ field }) => (
-              <input
-                id="contact-phone"
-                type="tel"
-                placeholder={t('phone.placeholder')}
-                className={styles.input}
-                value={field.value ?? ''}
-                onChange={(e) => field.onChange(formatPhoneNumber(e.target.value))}
-              />
-            )}
-          />
-        </div>
-      </div>
-
-      {/* 유입 경로 */}
-      <div className={styles.fieldGroup}>
-        <label className={styles.label}>
+      <fieldset className={fieldClass(!!errors.source, styles.full)}>
+        <legend>
           {t('source.label')}
-          <span className={styles.required}>*</span>
-        </label>
-        <Controller
-          name="source"
-          control={control}
-          render={({ field }) => (
-            <div className={styles.chipGroup} role="group" aria-label={t('source.label')}>
-              {SOURCE_TYPE_OPTIONS.map(({ value, labelKey }) => (
-                <button
-                  key={value}
-                  type="button"
-                  className={`${styles.chip} ${field.value === value ? styles.chipSelected : ''}`}
-                  onClick={() => field.onChange(value)}
-                  aria-pressed={field.value === value}
-                >
-                  {t(`source.options.${labelKey}`)}
-                </button>
-              ))}
-            </div>
-          )}
-        />
-        {errors.source && (
-          <span className={styles.errorText} role="alert">
-            {getErrorMessage(errors.source.message)}
-          </span>
-        )}
-      </div>
+          <i>*</i>
+        </legend>
+        <div className={styles.chips}>
+          {SOURCE_TYPE_OPTIONS.map(({ value, labelKey }) => (
+            <label key={value} className={styles.chip}>
+              <input type="radio" value={value} {...register('source')} />
+              <span>{t(`source.options.${labelKey}`)}</span>
+            </label>
+          ))}
+        </div>
+        <p className={styles.error}>{errorText(errors.source?.message)}</p>
+      </fieldset>
 
-      {/* 문의 내용 */}
-      <div className={styles.fieldGroup}>
-        <label htmlFor="contact-message" className={styles.label}>
+      <label className={fieldClass(!!errors.message, styles.full)}>
+        <span>
           {t('message.label')}
-          <span className={styles.required}>*</span>
+          <i>*</i>
+        </span>
+        <textarea rows={5} placeholder={t('message.placeholder')} aria-invalid={!!errors.message} {...register('message')} />
+        <p className={styles.error}>{errorText(errors.message?.message)}</p>
+      </label>
+
+      <div className={fieldClass(!!errors.privacyConsent, `${styles.full} ${styles.agree}`)}>
+        <label>
+          <input type="checkbox" {...register('privacyConsent')} />
+          <span className={styles.box} aria-hidden="true" />
+          {t('privacy.label')}
+          <i>*</i>
         </label>
-        <textarea
-          id="contact-message"
-          placeholder={t('message.placeholder')}
-          className={styles.textarea}
-          rows={6}
-          aria-invalid={!!errors.message}
-          {...register('message')}
-        />
-        {errors.message && (
-          <span className={styles.errorText} role="alert">
-            {getErrorMessage(errors.message.message)}
-          </span>
-        )}
+        <Link href="/privacy-policy" target="_blank" rel="noopener" aria-label={tp('privacyMoreAria')}>
+          {tp('privacyMore')}
+        </Link>
+        <p className={styles.error}>{errorText(errors.privacyConsent?.message)}</p>
       </div>
 
-      {/* 개인정보 동의 */}
-      <div className={styles.privacyRow}>
-        <label className={styles.privacyLabel}>
-          <Controller
-            name="privacyConsent"
-            control={control}
-            render={({ field }) => (
-              <input
-                type="checkbox"
-                className={styles.checkbox}
-                checked={!!field.value}
-                onChange={(e) => field.onChange(e.target.checked)}
-              />
-            )}
-          />
-          <span className={styles.privacyText}>{t('privacy.label')}</span>
-          <span className={styles.required}>*</span>
-        </label>
-        {errors.privacyConsent && (
-          <span className={styles.errorText} role="alert">
-            {getErrorMessage(errors.privacyConsent.message)}
-          </span>
+      <div className={`${styles.full} ${styles.submit}`}>
+        {submitError && (
+          <p className={styles.submitError} role="alert">
+            {submitError}
+          </p>
         )}
+        <button className={`${shared.btn} ${shared.btnPrimary}`} type="submit" disabled={isSubmitting}>
+          {isSubmitting ? tp('submitting') : t('submit')}
+          <ArrowRight className={`${shared.ico} ${shared.arrow}`} strokeWidth={2.2} aria-hidden />
+        </button>
       </div>
 
-      {/* 제출 오류 메시지 */}
-      {submitError && (
-        <p className={styles.submitError} role="alert">
-          {submitError}
-        </p>
+      {isDone && (
+        <div className={styles.done} role="status">
+          <span className={styles.doneIcon}>
+            <Check strokeWidth={2.4} aria-hidden />
+          </span>
+          <h3>{tp('doneTitle')}</h3>
+          <p>{tp('doneDesc')}</p>
+          <button type="button" className={`${shared.btn} ${shared.btnGhost}`} onClick={startOver}>
+            {tp('again')}
+          </button>
+        </div>
       )}
-
-      <button
-        type="submit"
-        className={styles.submitButton}
-        disabled={!isValid || isSubmitting}
-      >
-        {isSubmitting ? '...' : t('submit')}
-      </button>
     </form>
   );
 }

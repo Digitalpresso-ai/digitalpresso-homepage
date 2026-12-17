@@ -1,0 +1,170 @@
+.verify {
+  background: var(--bg);
+  border-radius: var(--r-xl);
+  padding: clamp(56px, 3.3vw, 64px) var(--pad);
+  margin-top: var(--gut);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.head > span {
+  align-self: center;
+}
+
+.grid {
+  margin-top: clamp(40px, 3.5vw, 68px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  aspect-ratio: 420 / 500;
+  color: #fff;
+  background: #0a1220;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(22px, 1.6vw, 30px) clamp(20px, 1.25vw, 24px);
+  isolation: isolate;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(4, 9, 20, 0.82) 0%,
+    rgba(4, 9, 20, 0.55) 20%,
+    rgba(4, 9, 20, 0) 42%,
+    rgba(4, 9, 20, 0) 50%,
+    rgba(4, 9, 20, 0.6) 68%,
+    rgba(4, 9, 20, 0.94) 86%,
+    rgba(4, 9, 20, 0.97) 100%
+  );
+}
+
+.img {
+  z-index: -2;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.card:hover .img {
+  transform: scale(1.07);
+}
+
+.cardLink:hover {
+  translate: 0 -8px;
+  box-shadow: 0 30px 50px -24px rgba(9, 17, 30, 0.55);
+}
+
+.meta {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+  font-size: clamp(14px, 1.15vw, 22px);
+  color: rgba(255, 255, 255, 0.88);
+  letter-spacing: -0.01em;
+}
+
+.title {
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
+  margin: clamp(8px, 0.8vw, 14px) 0 0;
+  font-size: clamp(22px, 1.8vw, 34px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+
+.desc {
+  margin: 0;
+  font-weight: 500;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+  font-size: clamp(14px, 1.15vw, 22px);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.96);
+  letter-spacing: -0.02em;
+}
+
+.dots {
+  display: none;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: #c4ccd8;
+  transition: 0.3s;
+}
+
+.dots i.dotOn {
+  width: 20px;
+  background: var(--blue);
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card {
+    aspect-ratio: 4 / 4.2;
+  }
+}
+
+@media (max-width: 480px) {
+  .verify {
+    padding: 48px 0;
+  }
+
+  .head {
+    padding: 0 var(--pad);
+  }
+
+  /* Side-scrolling card track. Only horizontal: `overflow-x: auto` alone makes
+     overflow-y auto too, so the reveal offset / hover lift let the track move
+     up and down by a few pixels. */
+  .grid {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    padding: 0 var(--pad) 8px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Cards waiting off to the right would otherwise sit 28px lower (reveal
+     offset) and make the track taller than the cards: fade only here. */
+  .verify .grid > [data-r] {
+    transform: none;
+  }
+
+  .card {
+    flex: 0 0 78%;
+    aspect-ratio: 420 / 520;
+    scroll-snap-align: center;
+  }
+
+  .dots {
+    display: flex;
+  }
+}

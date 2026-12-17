@@ -1,10 +1,8 @@
 // app/[locale]/contact/page.tsx
 
 import type { Metadata } from "next";
-import { ContactInfoCard } from '@/src/features/contact/components/ContactInfoCard/ContactInfoCard';
-import { ContactForm } from '@/src/features/contact/components/ContactForm/ContactForm';
+import { ContactSection } from '@/src/features/contact/components/ContactSection/ContactSection';
 import { buildPageMetadata, isAppLocale, type AppLocale } from '@/lib/seo';
-import styles from './ContactPage.module.css';
 
 interface ContactPageProps {
   params: Promise<{ locale: string }>;
@@ -45,19 +43,14 @@ export async function generateMetadata({
     path: "/contact",
     title: content.title,
     description: content.description,
-    image: "/images/contact-building.png",
+    image: "/images/pages/contact/hero.webp",
   });
 }
 
 export default function ContactPage() {
   return (
-    <main className={styles.page}>
-      <div className={styles.inner}>
-        <div className={styles.grid}>
-          <ContactInfoCard />
-          <ContactForm />
-        </div>
-      </div>
+    <main>
+      <ContactSection />
     </main>
   );
 }

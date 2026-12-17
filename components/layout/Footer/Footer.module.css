@@ -1,106 +1,357 @@
+/* Figma: "Footer" 1079:8388 */
 .footer {
-  --footer-bg: #45464a;
-  --footer-text: #ffffff;
-  --footer-link-hover-opacity: 0.7;
-  --footer-transition: opacity 0.2s;
+  --footer-muted: #99a1af;
+  --footer-border: #6a7282;
+  --footer-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
 
-  background-color: var(--footer-bg);
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
+  gap: 32px;
+  padding: 0 64px 48px;
+  background: linear-gradient(180deg, #0a1628 0%, #0e1f38 100%);
+  color: #fff;
+  word-break: keep-all;
 }
 
-.inner {
-  max-width: 1280px;
-  width: 100%;
-  padding: 80px 64px;
+.top {
   display: flex;
-  gap: 120px;
   align-items: flex-start;
+  gap: 120px;
+  width: 100%;
+  max-width: 1280px;
+  padding-top: 80px;
 }
 
-/* Left: content area */
-.content {
-  flex: 1;
+/* ─── Brand ─── */
+.brand {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.logoLink {
+  align-self: flex-start;
+}
+
+.logo {
+  display: block;
+  width: 220px;
+  height: auto;
+}
+
+.copyright {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* ─── Nav ─── */
+.nav {
+  display: flex;
+  align-items: flex-start;
+  gap: 64px;
+}
+
+.heading {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  white-space: nowrap;
+}
+
+.hq {
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.address {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.address dt {
+  color: var(--footer-muted);
+}
+
+.address dd {
+  margin: 0;
+}
+
+.address a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.address a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.column {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.logo {
-  width: 264px;
-  height: auto;
-}
-
-.copyright {
-  color: var(--footer-text);
-  font-family: var(--font-noto-sans-kr), sans-serif;
-  font-size: 16px;
-  padding-left: 8px;
-}
-
-/* Right: nav area */
-.nav {
-  flex: 0 0 auto;
+.shortcutColumns {
   display: flex;
   gap: 64px;
 }
 
-.navColumn {
+.links {
   list-style: none;
   margin: 0;
   padding: 0;
   width: 130px;
   display: flex;
   flex-direction: column;
+  gap: 4px;
 }
 
-.navLink {
-  display: flex;
+.link {
+  position: relative;
+  display: inline-flex;
   align-items: center;
   height: 40px;
-  padding: 8px 4px;
-  border-radius: 4px;
-  color: var(--footer-text);
-  font-family: var(--font-noto-sans-kr), sans-serif;
+  padding: 0 4px;
   font-size: 16px;
+  line-height: 24px;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.88);
   text-decoration: none;
-  transition: var(--footer-transition);
+  transition: color 0.2s;
 }
 
-.navLink:hover {
-  opacity: var(--footer-link-hover-opacity);
+.link::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 6px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--footer-ease);
 }
 
-/* 800px ~ 1279px */
+.link:hover {
+  color: #fff;
+}
+
+.link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ─── Bottom bar ─── */
+.bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 16px;
+  width: 100%;
+  max-width: 1280px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.social {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.socialButton {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--footer-border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--footer-muted);
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    color 0.25s,
+    transform 0.25s var(--footer-ease);
+}
+
+.socialButton:hover {
+  background: #2f7bff;
+  border-color: #2f7bff;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+.contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 64px;
+  padding: 0 16px 0 24px;
+  border: 2px solid #fff;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+
+.contactArrow {
+  transition: transform 0.3s var(--footer-ease);
+}
+
+.contact:hover {
+  background: #fff;
+  color: #0d1726;
+}
+
+.contact:hover .contactArrow {
+  transform: translateX(4px);
+}
+
+.footer :focus-visible {
+  outline: 2px solid #5aa2ff;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ─── Responsive ─── */
 @media (max-width: 1279px) {
-  .inner {
-    gap: 48px;
-    padding: 60px 40px;
+  .footer {
+    padding: 0 40px 48px;
   }
 
-  .logo {
-    width: 200px;
+  .top {
+    flex-direction: column;
+    gap: 48px;
   }
 }
 
-/* ≤ 800px */
-@media (max-width: 799px) {
-  .inner {
-    flex-direction: column;
-    gap: 32px;
-    padding: 40px 20px;
+@media (max-width: 768px) {
+  .footer {
+    padding: 0 24px 40px;
+  }
+
+  .top {
+    padding-top: 56px;
   }
 
   .nav {
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 40px 48px;
+    width: 100%;
+  }
+
+  .hq {
+    grid-column: 1 / -1;
+    width: auto;
+  }
+
+  .address {
+    font-size: 16px;
+    gap: 12px 16px;
+  }
+
+  .shortcutColumns {
     gap: 24px;
   }
 
-  /* The fixed 130px column width (sized for the desktop layout) overflows
-     280px of available width alongside the 799px-tier's 64px gap; let each
-     column size to its own content instead, matching Figma's mobile spec. */
-  .navColumn {
+  .links {
     width: auto;
+  }
+
+  .bottom {
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  .contact {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer {
+    padding: 0 22px 36px;
+  }
+
+  .logo {
+    width: 170px;
+  }
+
+  .brand {
+    gap: 20px;
+  }
+
+  .copyright {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .nav {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 16px;
+  }
+
+  .heading {
+    font-size: 17px;
+  }
+
+  .shortcutColumns {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  /* Phones: centred row of icon buttons, full-width contact button below. */
+  .bottom {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .social {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .socialButton {
+    width: 48px;
+    height: 48px;
+  }
+
+  .contact {
+    flex: 1 0 100%;
+    justify-content: center;
+    margin-left: 0;
+    height: 48px;
+    font-size: 16px;
+    padding: 0 14px 0 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer *,
+  .footer *::after {
+    transition: none !important;
   }
 }

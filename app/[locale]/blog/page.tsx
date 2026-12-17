@@ -5,13 +5,15 @@ import {
   getPublishedBlogPosts,
 } from '@/backend/article/application/server-facade';
 import { BLOG_CATEGORIES, type BlogCategoryValue } from '@/backend/article/domain/articleKinds';
-import { BlogHero } from '@/src/features/blog/components/BlogHero/BlogHero';
+import shared from '@/src/features/home/components/Landing/landing.module.css';
+import { LandingMotion } from '@/src/features/home/components/Landing/LandingMotion';
+import { PageHero } from '@/src/features/home/components/Landing/PageHero';
+import { richTags } from '@/src/features/home/components/Landing/landingUtils';
+import { BlogList } from '@/src/features/blog/components/BlogList/BlogList';
 import {
   BlogCategoryNav,
   type BlogTab,
 } from '@/src/features/blog/components/BlogCategoryNav/BlogCategoryNav';
-import { BlogFeaturedPost } from '@/src/features/blog/components/BlogFeaturedPost/BlogFeaturedPost';
-import { BlogPostCard } from '@/src/features/blog/components/BlogPostCard/BlogPostCard';
 import { toBlogPostSummary } from '@/src/features/blog/lib/blogContent';
 import { buildPageMetadata, isAppLocale, type AppLocale } from '@/lib/seo';
 import styles from './BlogPage.module.css';
@@ -62,45 +64,36 @@ export default async function BlogPage({ params, searchParams }: Props) {
   } as Record<BlogTab, number>;
 
   const posts = entities.map((entity) => toBlogPostSummary(entity, locale));
-  const categoryLabel = (value: string) =>
-    isBlogCategory(value) ? t(`tabs.${value}`) : value;
-
-  // '전체' 탭에서만 첫 글(고정글 우선)을 크게 보여준다.
-  const featured = activeTab === 'all' ? posts[0] : undefined;
-  const gridPosts = featured ? posts.slice(1) : posts;
+  const th = await getTranslations({ locale, namespace: 'pageHero.blog' });
+  const categoryLabels = Object.fromEntries(
+    BLOG_CATEGORIES.map((value) => [value, t(`tabs.${value}`)]),
+  ) as Record<string, string>;
 
   return (
     <main className={styles.main}>
-      <BlogHero />
-      <div className={styles.inner}>
-        <BlogCategoryNav activeTab={activeTab} counts={counts} />
-
-        {posts.length === 0 ? (
-          <p className={styles.empty}>{t('empty')}</p>
-        ) : (
-          <>
-            {featured && (
-              <section className={styles.featured}>
-                <BlogFeaturedPost
-                  post={featured}
-                  categoryLabel={categoryLabel(featured.category)}
-                  featuredLabel={t('featured')}
-                  readMoreLabel={t('readMore')}
-                />
-              </section>
-            )}
-            {gridPosts.length > 0 && (
-              <ul className={styles.grid}>
-                {gridPosts.map((post) => (
-                  <li key={post.id}>
-                    <BlogPostCard post={post} categoryLabel={categoryLabel(post.category)} />
-                  </li>
-                ))}
-              </ul>
-            )}
-          </>
-        )}
-      </div>
+      <LandingMotion>
+        <div className={shared.frame}>
+          <PageHero
+            variant="blog"
+            image="/images/pages/blog/hero.webp"
+            titleId="blog-hero-title"
+            chip={th('chip')}
+            lines={[th('line1'), <span key="grad" className={shared.grad}>{th('line2')}</span>]}
+            desc={th.rich('desc', richTags())}
+          />
+        </div>
+        <div className={styles.inner}>
+          <BlogList
+            key={activeTab}
+            posts={posts}
+            nav={<BlogCategoryNav activeTab={activeTab} counts={counts} />}
+            categoryLabels={categoryLabels}
+            featuredLabel={t('featured')}
+            readMoreLabel={t('readMore')}
+            emptyLabel={t('empty')}
+          />
+        </div>
+      </LandingMotion>
     </main>
   );
 }
