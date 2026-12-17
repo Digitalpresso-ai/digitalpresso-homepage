@@ -1,7 +1,6 @@
 'use client';
 
 import { NewsArticleCard } from '../NewsArticleCard/NewsArticleCard';
-import { useIntersectionObserver } from '@/src/hooks/useIntersectionObserver';
 import type { NewsArticle, NewsCategory } from '../../types/article.types';
 import styles from './NewsArticleGrid.module.css';
 
@@ -12,9 +11,6 @@ interface NewsArticleGridProps {
   tagLabels: Record<NewsCategory, string>;
   /** 카드에 카테고리 태그를 노출할지 여부 ('전체' 탭에서만 true) */
   showTag: boolean;
-  hasNextPage: boolean;
-  isFetchingNextPage: boolean;
-  fetchNextPage: () => void;
 }
 
 export function NewsArticleGrid({
@@ -23,15 +19,8 @@ export function NewsArticleGrid({
   emptyText,
   tagLabels,
   showTag,
-  hasNextPage,
-  isFetchingNextPage,
-  fetchNextPage,
 }: NewsArticleGridProps) {
-  const sentinelRef = useIntersectionObserver(fetchNextPage, {
-    enabled: hasNextPage && !isFetchingNextPage,
-  });
-
-  if (articles.length === 0 && !isFetchingNextPage) {
+  if (articles.length === 0) {
     return <p className={styles.empty}>{emptyText}</p>;
   }
 
@@ -48,12 +37,6 @@ export function NewsArticleGrid({
           />
         ))}
       </div>
-      {isFetchingNextPage && (
-        <div className={styles.loading}>
-          <span className={styles.spinner} />
-        </div>
-      )}
-      <div ref={sentinelRef} className={styles.sentinel} />
     </div>
   );
 }

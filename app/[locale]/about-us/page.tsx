@@ -1,11 +1,7 @@
 // app/[locale]/about-us/page.tsx
 
 import type { Metadata } from "next";
-import { AboutStats } from "@/src/features/about/components/AboutStats/AboutStats";
-import { AboutValidation } from "@/src/features/about/components/AboutValidation/AboutValidation";
-import { AboutHero } from "@/src/features/about/components/AboutHero/AboutHero";
-import { AboutTeam } from "@/src/features/about/components/AboutTeam/AboutTeam";
-import { AboutOffice } from "@/src/features/about/components/AboutOffice/AboutOffice";
+import { AboutPage } from "@/src/features/about/components/AboutPage/AboutPage";
 import { buildPageMetadata, isAppLocale, type AppLocale } from "@/lib/seo";
 
 interface AboutUsPageProps {
@@ -47,18 +43,14 @@ export async function generateMetadata({
     path: "/about-us",
     title: content.title,
     description: content.description,
-    image: "/images/about-us1.png",
+    image: "/images/pages/about/hero.webp",
   });
 }
 
 export default function AboutUsPage() {
   return (
     <main>
-      <AboutHero />
-      <AboutStats />
-      <AboutValidation />
-      <AboutTeam />
-      <AboutOffice />
+      <AboutPage />
     </main>
   );
 }

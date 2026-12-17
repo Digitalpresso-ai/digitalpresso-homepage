@@ -4,7 +4,7 @@
   max-width: 1280px;
   width: 100%;
   margin: 0 auto;
-  padding: 16px 64px 80px;
+  padding: 16px 64px 0;
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -28,40 +28,36 @@
 /* ─── Tablet (800px – 1279px) ───────────────────────────── */
 @media (min-width: 800px) and (max-width: 1279px) {
   .gridWrapper {
-    padding: 16px 40px 64px;
+    padding: 16px 40px 0;
   }
 }
 
-/* ─── Infinite scroll ──────────────────────────────────── */
-.sentinel {
-  height: 1px;
+/* Cards fade up on every page change (reference design) */
+.grid > * {
+  animation: cardIn 0.5s cubic-bezier(0.22, 0.8, 0.24, 1) both;
 }
 
-.loading {
-  display: flex;
-  justify-content: center;
-  padding: 24px 0;
-}
-
-.spinner {
-  width: 32px;
-  height: 32px;
-  border: 3px solid #e5e7eb;
-  border-top-color: #2563eb;
-  border-radius: 50%;
-  animation: spin 0.7s linear infinite;
-}
-
-@keyframes spin {
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid > * {
+    animation: none;
   }
 }
 
 /* ─── Mobile (≤ 799px) ──────────────────────────────────── */
 @media (max-width: 799px) {
   .gridWrapper {
-    padding: 24px 20px 64px;
+    padding: 24px 20px 0;
     gap: 24px;
   }
 

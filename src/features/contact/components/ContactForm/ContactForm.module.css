@@ -1,286 +1,350 @@
-/* src/features/contact/components/ContactForm/ContactForm.module.css */
+/* Contact form — ported from the reference HTML (".ct-form / .ct-f / .ct-chip …"). */
 
 .form {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding: 48px 40px;
-  background-color: #ffffff;
-  border-radius: 16px;
-  align-self: stretch;
-}
-
-.row {
+  position: relative;
+  overflow: hidden;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
+  padding: clamp(28px, 2.6vw, 48px);
+  border-radius: var(--r-lg);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.6);
+  color: #fff;
 }
 
-.fieldGroup {
+.title {
+  grid-column: 1 / -1;
+  margin: 0 0 8px;
+  font-size: clamp(22px, 1.7vw, 32px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+}
+
+.field {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
-.label {
+.full {
+  grid-column: 1 / -1;
+}
+
+.field > span:first-child,
+.field legend {
+  padding: 0;
   font-size: 14px;
-  font-weight: 500;
-  color: var(--color-heading);
-  word-break: keep-all;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
 }
 
-.required {
-  color: var(--color-accent);
+.field i {
+  font-style: normal;
+  color: #7ab5ff;
   margin-left: 2px;
 }
 
-/* ---- 칩 선택 UI ---- */
+.field input:not([type="radio"]):not([type="checkbox"]),
+.field textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  outline: 0;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    box-shadow 0.2s;
+}
 
-.chipGroup {
+.field textarea {
+  resize: vertical;
+  min-height: 130px;
+  line-height: 1.6;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.field input:hover,
+.field textarea:hover {
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: #7ab5ff;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 3px rgba(90, 162, 255, 0.25);
+}
+
+.withIcon {
+  position: relative;
+  display: block;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+}
+
+.withIcon input {
+  padding-left: 42px !important;
+}
+
+/* ─── Chips (radio) ─── */
+.chips {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
 .chip {
-  padding: 8px 16px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--color-body);
-  background-color: #f7f8fa;
-  border: 1.5px solid #e2e5ec;
-  border-radius: 100px;
+  position: relative;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
-  word-break: keep-all;
-  line-height: 1.4;
 }
 
-.chip:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+.chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
 }
 
-.chipSelected {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-  background-color: rgba(43, 127, 255, 0.08);
-  font-weight: 600;
-}
-
-/* ---- 텍스트 입력 ---- */
-
-.input,
-.textarea {
-  width: 100%;
-  padding: 12px 16px;
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.05);
   font-size: 14px;
-  color: var(--color-heading);
-  background-color: #f7f8fa;
-  border: 1px solid #e2e5ec;
-  border-radius: 8px;
-  outline: none;
-  transition: border-color 0.15s ease;
-  font-family: inherit;
+  color: rgba(255, 255, 255, 0.88);
+  transition: 0.2s;
 }
 
-.input::placeholder,
-.textarea::placeholder {
-  color: rgba(0, 0, 0, 0.35);
+.chip:hover span {
+  border-color: rgba(255, 255, 255, 0.5);
 }
 
-.input:focus,
-.textarea:focus {
-  border-color: var(--color-accent);
-  background-color: #ffffff;
+.chip input:checked + span {
+  background: #fff;
+  border-color: #fff;
+  color: var(--ink);
+  font-weight: 700;
 }
 
-.input[aria-invalid='true'],
-.textarea[aria-invalid='true'] {
-  border-color: #e53935;
+.chip input:focus-visible + span {
+  outline: 2px solid #7ab5ff;
+  outline-offset: 2px;
 }
 
-.textarea {
-  resize: vertical;
-  min-height: 140px;
-  line-height: 1.6;
+/* ─── Agree ─── */
+.agree {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
 }
 
-.errorText {
-  font-size: 12px;
-  color: #e53935;
-  word-break: keep-all;
-}
-
-/* ---- 개인정보 동의 ---- */
-
-.privacyRow {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.privacyLabel {
+.agree label {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.9);
   cursor: pointer;
 }
 
-.checkbox {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  accent-color: var(--color-accent);
-  cursor: pointer;
+.agree input {
+  position: absolute;
+  opacity: 0;
 }
 
-.privacyText {
-  font-size: 14px;
-  color: var(--color-heading);
-  word-break: keep-all;
-  line-height: 1.5;
+.box {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  display: grid;
+  place-items: center;
+  transition: 0.2s;
 }
 
-/* ---- 제출 오류 ---- */
+.agree input:checked + .box {
+  background: var(--blue-l);
+  border-color: var(--blue-l);
+}
+
+.agree input:checked + .box::after {
+  content: "";
+  width: 5px;
+  height: 10px;
+  border: solid var(--ink);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.agree input:focus-visible + .box {
+  outline: 2px solid #7ab5ff;
+  outline-offset: 2px;
+}
+
+.agree > a {
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.65);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.agree .error {
+  flex-basis: 100%;
+}
+
+/* ─── Errors ─── */
+.error {
+  display: none;
+  margin: 0;
+  font-size: 13px;
+  color: #ffb4b4;
+}
+
+.bad .error {
+  display: block;
+}
+
+.bad input:not([type="radio"]):not([type="checkbox"]),
+.bad textarea {
+  border-color: #ff8a8a;
+}
+
+.bad .box {
+  border-color: #ff8a8a;
+}
+
+/* ─── Submit ─── */
+.submit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.submit button {
+  min-width: 180px;
+  justify-content: center;
+}
+
+.submit button[disabled] {
+  opacity: 0.7;
+  cursor: wait;
+}
 
 .submitError {
-  font-size: 13px;
-  color: #e53935;
-  word-break: keep-all;
-  padding: 10px 14px;
-  background-color: rgba(229, 57, 53, 0.06);
-  border-radius: 6px;
-  border-left: 3px solid #e53935;
+  margin: 0;
+  font-size: 14px;
+  color: #ffb4b4;
 }
 
-/* ---- 제출 버튼 ---- */
-
-.submitButton {
-  margin-top: 8px;
-  padding: 14px 32px;
-  font-size: 15px;
-  font-weight: 600;
-  color: #ffffff;
-  background-color: var(--color-accent);
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background-color 0.15s ease, opacity 0.15s ease;
-  align-self: flex-start;
-  word-break: keep-all;
-}
-
-.submitButton:hover:not(:disabled) {
-  background-color: #1a6ae0;
-}
-
-.submitButton:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* ---- 성공 화면 ---- */
-
-.successWrapper {
+/* ─── Done overlay ─── */
+.done {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  padding: 48px 40px;
-  background-color: #ffffff;
-  border-radius: 16px;
-  align-self: stretch;
-  min-height: 400px;
+  gap: 12px;
   text-align: center;
+  padding: 32px;
+  background: rgba(9, 17, 30, 0.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: doneIn 0.5s var(--ease) both;
 }
 
-.successIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+@keyframes doneIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-.successMessage {
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--color-heading);
-  word-break: keep-all;
+.doneIcon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--blue-l);
+  color: var(--ink);
 }
 
-.successSubMessage {
-  font-size: 14px;
-  color: var(--color-body);
-  word-break: keep-all;
+.doneIcon svg {
+  width: 30px;
+  height: 30px;
 }
 
-/* ---- Tablet ---- */
-@media (max-width: 800px) {
+.done h3 {
+  margin: 8px 0 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.done p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.done button {
+  margin-top: 12px;
+}
+
+@media (max-width: 768px) {
   .form {
-    padding: 40px 32px;
-    gap: 20px;
-  }
-
-  .successWrapper {
-    padding: 40px 32px;
-  }
-}
-
-/* ---- Mobile ---- */
-@media (max-width: 600px) {
-  .form {
-    padding: 32px 24px;
-    gap: 16px;
-  }
-
-  .row {
     grid-template-columns: 1fr;
-    gap: 16px;
   }
 
-  .successWrapper {
-    padding: 32px 24px;
-    min-height: 300px;
-  }
-
-  .submitButton {
+  .submit button {
     width: 100%;
-    text-align: center;
-  }
-
-  .chipGroup {
-    gap: 6px;
-  }
-
-  .chip {
-    font-size: 12px;
-    padding: 7px 13px;
   }
 }
 
-/* CJK layout fix (ja/zh): keep-all (tuned for Korean) can leave a long
-   unbroken sentence with nowhere to wrap in languages with few natural
-   word breaks. */
-:global(.locale-ja) .chip,
-:global(.locale-ja) .errorText,
-:global(.locale-ja) .label,
-:global(.locale-ja) .privacyText,
-:global(.locale-ja) .submitButton,
-:global(.locale-ja) .submitError,
-:global(.locale-ja) .successMessage,
-:global(.locale-ja) .successSubMessage {
-  word-break: normal;
-  overflow-wrap: anywhere;
-}
+@media (max-width: 480px) {
+  .form {
+    padding: 24px 18px;
+  }
 
-:global(.locale-zh) .chip,
-:global(.locale-zh) .errorText,
-:global(.locale-zh) .label,
-:global(.locale-zh) .privacyText,
-:global(.locale-zh) .submitButton,
-:global(.locale-zh) .submitError,
-:global(.locale-zh) .successMessage,
-:global(.locale-zh) .successSubMessage {
-  word-break: normal;
+  .chip span {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 13.5px;
+  }
 }

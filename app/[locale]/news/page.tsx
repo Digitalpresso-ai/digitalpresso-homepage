@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
-import {
-  QueryClient,
-  dehydrate,
-  HydrationBoundary,
-} from '@tanstack/react-query';
 import { getTranslations } from 'next-intl/server';
-import { NewsHero } from '@/src/features/news/components/NewsHero/NewsHero';
+import shared from '@/src/features/home/components/Landing/landing.module.css';
+import { LandingMotion } from '@/src/features/home/components/Landing/LandingMotion';
+import { PageHero } from '@/src/features/home/components/Landing/PageHero';
+import { richTags } from '@/src/features/home/components/Landing/landingUtils';
 import { NewsContent } from '@/src/features/news/components/NewsContent/NewsContent';
+import { mapCmsArticleToNewsArticle } from '@/src/features/news/mappers/article.mapper';
 import {
   getPublishedArticles,
   getArticleCounts,
@@ -25,7 +24,8 @@ const VALID_CATEGORIES: NewsCategory[] = [
   'technology',
 ];
 
-const PAGE_SIZE = 12;
+/** Upper bound for one fetch; the list is filtered and paged on the client. */
+const MAX_ARTICLES = 1000;
 
 const NEWS_META: Record<AppLocale, { title: string; description: string }> = {
   ko: {
@@ -67,33 +67,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function NewsPage({ params, searchParams }: Props) {
   const { locale } = await params;
   const { category, search } = await searchParams;
-  await getTranslations({ locale, namespace: 'newsPage.hero' });
+  const t = await getTranslations({ locale, namespace: 'pageHero.news' });
 
   // category 파라미터가 없거나 유효하지 않으면 '전체'(all)가 기본 탭이다.
   const activeTab: NewsTab = VALID_CATEGORIES.includes(category as NewsCategory)
     ? (category as NewsCategory)
     : 'all';
-
-  // 'all' 은 카테고리 필터 없이 전체 조회(undefined).
-  const fetchCategory = activeTab === 'all' ? undefined : activeTab;
-
   const searchQuery = search?.trim() || '';
 
-  const queryClient = new QueryClient();
-
-  const [, counts] = await Promise.all([
-    queryClient.prefetchInfiniteQuery({
-      queryKey: ['articles', 'infinite', { category: fetchCategory }],
-      queryFn: () =>
-        getPublishedArticles({
-          category: fetchCategory,
-          limit: PAGE_SIZE,
-          offset: 0,
-        }),
-      initialPageParam: 0,
+  const [entities, counts] = await Promise.all([
+    getPublishedArticles({
+      category: activeTab === 'all' ? undefined : activeTab,
+      limit: MAX_ARTICLES,
+      offset: 0,
     }),
     getArticleCounts(),
   ]);
+
+  // Cards only need summary fields; drop the article body from the client payload.
+  const articles = entities.map((entity) => ({
+    ...mapCmsArticleToNewsArticle(entity, locale),
+    bodyParagraphs: [],
+    bodyImages: [],
+  }));
 
   const company = counts.company ?? 0;
   const construction = counts.construction ?? 0;
@@ -107,14 +103,25 @@ export default async function NewsPage({ params, searchParams }: Props) {
 
   return (
     <main>
-      <NewsHero />
-      <HydrationBoundary state={dehydrate(queryClient)}>
+      <LandingMotion>
+        <div className={shared.frame}>
+          <PageHero
+            variant="news"
+            image="/images/pages/news/hero.webp"
+            titleId="news-hero-title"
+            chip={t('chip')}
+            lines={[t('line1'), <span key="grad" className={shared.grad}>{t('line2')}</span>]}
+            desc={t.rich('desc', richTags())}
+          />
+        </div>
         <NewsContent
-          initialCategory={activeTab}
+          key={`${activeTab}:${searchQuery}`}
+          articles={articles}
+          activeCategory={activeTab}
           articleCounts={articleCounts}
           searchQuery={searchQuery}
         />
-      </HydrationBoundary>
+      </LandingMotion>
     </main>
   );
 }

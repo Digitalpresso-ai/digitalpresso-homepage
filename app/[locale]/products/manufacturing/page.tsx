@@ -1,13 +1,7 @@
 // app/[locale]/products/manufacturing/page.tsx
 
 import type { Metadata } from "next";
-import { ManufacturingHero } from "@/src/features/products/components/ManufacturingHero/ManufacturingHero";
-import { ManufacturingProblem } from "@/src/features/products/components/ManufacturingProblem/ManufacturingProblem";
-import { ManufacturingSolutionOverview } from "@/src/features/products/components/ManufacturingSolutionOverview/ManufacturingSolutionOverview";
-import { ManufacturingPhases } from "@/src/features/products/components/ManufacturingPhases/ManufacturingPhases";
-import { ManufacturingFeatures } from "@/src/features/products/components/ManufacturingFeatures/ManufacturingFeatures";
-import { ManufacturingResults } from "@/src/features/products/components/ManufacturingResults/ManufacturingResults";
-import { ManufacturingContact } from "@/src/features/products/components/ManufacturingContact/ManufacturingContact";
+import { ProductDetailPage } from "@/src/features/products/components/ProductDetail/ProductDetailPage";
 import { buildPageMetadata, isAppLocale, type AppLocale } from "@/lib/seo";
 
 interface ManufacturingPageProps {
@@ -16,24 +10,24 @@ interface ManufacturingPageProps {
 
 const MANUFACTURING_META: Record<AppLocale, { title: string; description: string }> = {
   ko: {
-    title: "제조업 DX · AX 솔루션 | digitalPresso",
+    title: "Rename DX | 제조 현장 기록·표준화 - 디지털프레소",
     description:
-      "공정 데이터 자동 수집과 AI 분석으로 제조 현장의 생산성, 품질, 안전을 함께 끌어올리는 디지털프레소의 제조업 솔루션입니다.",
+      "QR 한 번이면 자재 입고부터 조립, 출하 시험, 성적서까지 제품의 모든 이력이 자동으로 남습니다. 제조 현장 기록·표준화 서비스 Rename DX.",
   },
   en: {
-    title: "Manufacturing DX · AX Solution | digitalPresso",
+    title: "Rename DX | Manufacturing Records & Standardization - digitalPresso",
     description:
-      "digitalPresso's manufacturing solution automates shop-floor data capture and applies AI analytics to lift productivity, quality, and safety together.",
+      "One QR scan records every product's history automatically — from receiving to assembly, shipping tests and certificates. Rename DX by digitalPresso.",
   },
   zh: {
-    title: "制造业数字化转型（DX）·自动化转型（AX）解决方案 | digitalPresso",
+    title: "Rename DX | 制造现场记录·标准化 - digitalPresso",
     description:
-      "digitalPresso的制造业解决方案，通过工艺数据的自动采集和AI分析，全面提升制造现场的生产效率、质量和安全性。",
+      "扫一次二维码，从物料入库到组装、出货检验、成绩书，产品的全部履历自动留存。digitalPresso的制造现场记录·标准化服务 Rename DX。",
   },
   ja: {
-    title: "製造業 DX・AX ソリューション | digitalPresso",
+    title: "Rename DX | 製造現場の記録・標準化 - digitalPresso",
     description:
-      "工程データの自動収集とAI分析により、製造現場の生産性・品質・安全を同時に高めるdigitalPressoの製造業ソリューションです。",
+      "QRひとつで、資材の入庫から組立、出荷試験、成績書まで製品のすべての履歴が自動で残ります。digitalPressoの製造現場記録・標準化サービス Rename DX。",
   },
 };
 
@@ -55,13 +49,7 @@ export async function generateMetadata({
 export default function ManufacturingPage() {
   return (
     <main>
-      <ManufacturingHero />
-      <ManufacturingProblem />
-      <ManufacturingSolutionOverview />
-      <ManufacturingPhases />
-      <ManufacturingFeatures />
-      <ManufacturingResults />
-      <ManufacturingContact />
+      <ProductDetailPage productKey="dx" />
     </main>
   );
 }
