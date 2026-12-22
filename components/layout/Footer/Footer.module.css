@@ -327,15 +327,11 @@
     gap: 4px;
   }
 
-  /* Phones: centred row of icon buttons, full-width contact button below. */
+  /* Phones: icon buttons on the left, full-width contact button below. */
   .bottom {
     flex-wrap: wrap;
+    justify-content: flex-start;
     gap: 12px;
-  }
-
-  .social {
-    width: 100%;
-    justify-content: center;
   }
 
   .socialButton {
