@@ -2,10 +2,11 @@
 
 /* ─── Wrapper ───────────────────────────────────────────── */
 .wrapper {
-  max-width: 1280px;
+  /* Same outer edges as the hero banner above (frame: max 1920, --gut gap). */
+  max-width: 1920px;
   width: 100%;
   margin: 0 auto;
-  padding: 48px 64px 0;
+  padding: 48px var(--gut, 24px) 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -216,7 +217,7 @@
 /* ─── Tablet + Mobile (≤ 1279px) ───────────────────────── */
 @media (max-width: 1279px) {
   .wrapper {
-    padding: 40px 40px 0;
+    padding: 40px var(--gut, 24px) 0;
     flex-direction: column;
     align-items: stretch;
     gap: 24px;
@@ -230,7 +231,7 @@
 /* ─── Mobile (≤ 799px) : 탭 대신 드롭다운 ────────────────── */
 @media (max-width: 799px) {
   .wrapper {
-    padding: 32px 20px 0;
+    padding: 32px var(--gut, 24px) 0;
   }
 
   /* 모바일에서는 탭을 숨기고 드롭다운을 노출 */
