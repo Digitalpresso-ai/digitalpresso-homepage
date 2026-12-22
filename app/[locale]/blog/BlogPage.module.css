@@ -3,9 +3,10 @@
 }
 
 .inner {
-  max-width: 1280px;
+  /* Same outer edges as the hero banner above (frame: max 1920, --gut gap). */
+  max-width: 1920px;
   margin: 0 auto;
-  padding: 48px 64px 120px;
+  padding: 48px var(--gut, 24px) 120px;
   display: flex;
   flex-direction: column;
   gap: 48px;
@@ -13,13 +14,13 @@
 
 @media (max-width: 1279px) {
   .inner {
-    padding: 32px 40px 96px;
+    padding: 32px var(--gut, 24px) 96px;
   }
 }
 
 @media (max-width: 799px) {
   .inner {
-    padding: 24px 20px 72px;
+    padding: 24px var(--gut, 24px) 72px;
     gap: 32px;
   }
 }
