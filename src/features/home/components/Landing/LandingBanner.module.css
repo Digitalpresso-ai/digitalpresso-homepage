@@ -264,21 +264,28 @@
 /* Mobile / small tablet: copy sits at the bottom of a tall card; the two
    logos stack (partner on top, digitalPresso below) so neither gets cut off. */
 @media (max-width: 768px) {
+  /* Height follows the tallest slide's content (per locale) instead of a
+     fixed min-height, so short slides don't leave a big empty band on top:
+     every slide sits in the same grid cell, and the cell grows to the
+     tallest one. Inactive slides are only faded out, so they still count. */
   .banner {
     height: auto;
-    min-height: 560px;
   }
 
   .slides {
-    min-height: 560px;
+    display: grid;
+    height: auto;
   }
 
   .slide {
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 1;
     align-items: flex-end;
   }
 
   .inner {
-    padding: 0 32px 72px;
+    padding: 48px 32px 96px;
     width: 100%;
   }
 
@@ -343,13 +350,8 @@
 }
 
 @media (max-width: 480px) {
-  .banner,
-  .slides {
-    min-height: 540px;
-  }
-
   .inner {
-    padding: 0 22px 76px;
+    padding: 40px 22px 92px;
   }
 
   .logos {
