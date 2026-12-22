@@ -247,15 +247,9 @@
   }
 }
 
-@media (max-width: 768px) {
-  .footer {
-    padding: 0 24px 40px;
-  }
-
-  .top {
-    padding-top: 56px;
-  }
-
+/* Tablet and below: the four-column nav (~900px) no longer fits beside the
+   page edges, so headquarters takes a full row and the link columns sit below. */
+@media (max-width: 1024px) {
   .nav {
     display: grid;
     grid-template-columns: auto 1fr;
@@ -268,17 +262,27 @@
     width: auto;
   }
 
-  .address {
-    font-size: 16px;
-    gap: 12px 16px;
-  }
-
   .shortcutColumns {
     gap: 24px;
   }
 
   .links {
     width: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 0 24px 40px;
+  }
+
+  .top {
+    padding-top: 56px;
+  }
+
+  .address {
+    font-size: 16px;
+    gap: 12px 16px;
   }
 
   .bottom {
