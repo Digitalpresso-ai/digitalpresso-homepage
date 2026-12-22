@@ -153,6 +153,22 @@ body {
   font-family: var(--font-noto-sans-sc), var(--font-pretendard), Arial, Helvetica, sans-serif;
 }
 
+/* CJK line breaking for every component (ja/zh). Components set
+   `word-break: keep-all` for Korean; for Japanese/Chinese that keeps a whole
+   sentence on one unbreakable line, so cards and grid columns get pushed
+   past the screen edge. `[class]` (0,2,0) outranks a CSS-module class.
+   ja also gets overflow-wrap: anywhere (almost no natural break points);
+   zh gets word-break: normal only — see the note on the guardrail below. */
+.locale-ja [class] {
+  word-break: normal;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+
+.locale-zh [class] {
+  word-break: normal;
+}
+
 /* CJK layout guardrail (ja/zh): keep-all/nowrap (tuned for Korean) and
    aggressive negative tracking can cause overflow with longer Japanese or
    Chinese copy.
